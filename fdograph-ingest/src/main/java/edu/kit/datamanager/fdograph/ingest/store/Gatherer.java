@@ -18,9 +18,10 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * What the stores hold on the inputs: a store is a SQLite file, and a fetch handed in by the
- * caller. Served off disk, fetching only what is missing, on virtual threads of which at most
- * {@code threads} are at work at once.
+ * Generic Gatherer taking care of gathering information and decide, whether to take them from a cache, i.e., a
+ * JSON store, or fetch them. The Gatherer is the same implementation for all supported kinds of information, i.e.,
+ * InfoTypes, OntologyTerms, ORCiDs, and PID Records. Different stores and fetch mechanisms are addressed by an
+ * individual Gatherer name, which is defined by the class using the Gatherer implementation.
  */
 @Component
 public class Gatherer {
@@ -41,12 +42,14 @@ public class Gatherer {
     public Map<String, Object> gather(
             String name, Collection<String> terms, Function<String, ?> fetch, int threads) {
         var wanted = new LinkedHashSet<>(terms);
+        //open the JSON store
         try (var store = new JsonStore(properties.storesDir().resolve(name + ".sqlite"))) {
-            //obtain list of missing terms
+            //try to load all terms from the cache
             var cached = store.load(wanted);
             var missing = new ArrayList<>(wanted);
+            //remove successfully loaded terms from missing list
             missing.removeAll(cached.keySet());
-            //All loaded? If not, gather missing terms.
+            //Something missing? If yes, gather missing terms.
             if (!missing.isEmpty()) {
                 log.info("Fetching {} missing of {} in {}", missing.size(), wanted.size(), name);
                 fetchMissing(store, missing, fetch, threads);
@@ -62,6 +65,13 @@ public class Gatherer {
         }
     }
 
+    /**Fetch missing terms in a multithreaded way and write results directly to the cache.
+     *
+     * @param store The JSON store where to write fetch results.
+     * @param missing The list of missing elements.
+     * @param fetch The fetch function to read a single element.
+     * @param threads The max. number of parallel threads used.
+     */
     private void fetchMissing(JsonStore store, Collection<String> missing, Function<String, ?> fetch, int threads) {
         var limit = new Semaphore(threads);
         var done = new java.util.concurrent.atomic.AtomicInteger();

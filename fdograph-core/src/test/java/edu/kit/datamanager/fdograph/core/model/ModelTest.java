@@ -52,8 +52,8 @@ class ModelTest {
                 Map.of("t/type", Props.ofName("resourceType"), "t/other", Props.ofName("other")),
                 Map.of("Dataset", Props.EMPTY, "x", Props.EMPTY));
 
-        var attributes = GraphWriter.distinctAttributes(List.of("fdo"), records, enrichment);
-        var infoTypes = GraphWriter.distinctInfoTypes(List.of("fdo"), records, enrichment);
+        var attributes = GraphWriter.collectAttributeNodes(List.of("fdo"), records, enrichment);
+        var infoTypes = GraphWriter.collectInfoTypeNodes(List.of("fdo"), records, enrichment);
 
         assertThat(attributes).hasSize(2);
         assertThat(attributes.getFirst()).containsEntry("attribute", "t/type\nDataset")

@@ -179,18 +179,25 @@ public class IngestService {
         return entries;
     }
 
-    /** Enrich values after raw gathering. */
+    /** Enrich values after raw gathering. The function walks though all enrichers, let them check to which values they
+     * are applicable and call them for these values. The result is written in a map where the key is the initial value
+     * and the value a ValueEntry holding the enricher and the enriched entry map.
+     *
+     * @param values A set of values to enrich.
+     *
+     * @return The enrichment result as map.
+     */
     @SuppressWarnings("unchecked")
     Map<String, ValueEntry> gatherValues(Set<String> values) {
         var gathered = new LinkedHashMap<String, ValueEntry>();
         for (ValueEnricher enricher : enrichers) {
-            System.out.println("ENRICH VALUE " + enricher.name() );
-            System.out.println("VALS "+ values);
             //Walk though all values and check if a) the value was not handled yet (not in gathered) and b) that the
             //current enricher supports the value (match namespace, i.e., starts with URL prefix)
             var claimed = values.stream()
                     .filter(value -> !gathered.containsKey(value) && enricher.matches(value))
                     .toList();
+            //Perform enrichment for all values the current enricher claimed and store in gathered to avoid
+            //handling them again
             gatherer.gather(enricher.name(), claimed, enricher::fetch, enricher.threads())
                     .forEach((value, entry) ->
                             gathered.put(value, new ValueEntry(enricher, (Map<String, Object>) entry)));

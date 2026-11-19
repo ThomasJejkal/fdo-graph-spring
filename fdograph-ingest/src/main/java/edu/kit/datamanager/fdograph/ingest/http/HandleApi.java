@@ -31,7 +31,8 @@ public class HandleApi {
         this.baseUrl = baseUrl;
     }
 
-    /** Fetch a single FDO record from handle.net As a result, a list of Attr will be returned for further processing.
+    /** Fetch a single FDO record from handle.net
+     *  As a result, a list of Attr will be returned for further processing.
      *
      * @param pid The PID of the FDO.
      *
