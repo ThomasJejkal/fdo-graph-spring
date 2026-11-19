@@ -1,0 +1,809 @@
+{
+  "https://orcid.org/0000-0001-8895-1289": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1643990460211
+      },
+      "name": {
+        "created-date": {
+          "value": 1643990460211
+        },
+        "last-modified-date": {
+          "value": 1643990460211
+        },
+        "given-names": {
+          "value": "Joshua"
+        },
+        "family-name": {
+          "value": "Heck"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-8895-1289"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-8895-1289/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-8895-1289/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1643990626758
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1643990626758
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1643990626758
+                },
+                "last-modified-date": {
+                  "value": 1643990626758
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-8895-1289",
+                    "path": "0000-0001-8895-1289",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Joshua Heck"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 16953627,
+                "department-name": "Inorganic Chemistry",
+                "role-title": null,
+                "start-date": {
+                  "year": {
+                    "value": "2019"
+                  },
+                  "month": {
+                    "value": "02"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "RWTH Aachen University",
+                  "address": {
+                    "city": "Aachen",
+                    "region": "Nordrhein-Westfalen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.1957.a",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-8895-1289/employment/16953627"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-8895-1289/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-2818-5890": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1493065462886
+      },
+      "name": {
+        "created-date": {
+          "value": 1493065462664
+        },
+        "last-modified-date": {
+          "value": 1493065462886
+        },
+        "given-names": {
+          "value": "Said"
+        },
+        "family-name": {
+          "value": "Fathalla"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-2818-5890"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-2818-5890/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-2818-5890/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-2818-5890/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4354-4353": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460759178688
+      },
+      "name": {
+        "created-date": {
+          "value": 1460759178688
+        },
+        "last-modified-date": {
+          "value": 1460759178688
+        },
+        "given-names": {
+          "value": "Sonja"
+        },
+        "family-name": {
+          "value": "Herres-Pawlis"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4354-4353"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4354-4353/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-4354-4353/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1758538088563
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1758538088563
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1758538088563
+                },
+                "last-modified-date": {
+                  "value": 1758538088563
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4354-4353",
+                    "path": "0000-0002-4354-4353",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Sonja Herres-Pawlis"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 31729603,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "RWTH Aachen University",
+                  "address": {
+                    "city": "Aachen",
+                    "region": "North Rhine-Westphalia",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04xfq0f34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4354-4353/employment/31729603"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4354-4353/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4366-3088": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1698228560687
+      },
+      "name": {
+        "created-date": {
+          "value": 1460759186035
+        },
+        "last-modified-date": {
+          "value": 1460759186035
+        },
+        "given-names": {
+          "value": "Pier Luigi"
+        },
+        "family-name": {
+          "value": "Buttigieg"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4366-3088"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4366-3088/other-names"
+      },
+      "biography": {
+        "created-date": {
+          "value": 1460759186037
+        },
+        "last-modified-date": {
+          "value": 1698228560687
+        },
+        "content": "I'm a senior data scientist, digital architect, and strategist.\n\nMy thematic foci are in ocean and biodiversity data (especially microbiome and biomolecular data), as well as their societal links. I contribute to the steering, strategy, and operations of multiple regional and international research data infrastructures and Actions within and related to the UN Decade of Ocean Science for Sustainable Development, including those addressing globally federated digital exchange and digital twinning. I also chair the Ocean Data and Information System Project of the Intergovernmental Oceanographic Commission (IOC) of UNESCO. \n\nMy additional focal areas include digital strategy and architecture development, interoperability approaches, semantic harmonisation, knowledge representation, and high-dimensional data analysis.",
+        "visibility": "public",
+        "path": "/0000-0002-4366-3088/biography"
+      },
+      "path": "/0000-0002-4366-3088/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1698228627176
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1698228627176
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1698228627176
+                },
+                "last-modified-date": {
+                  "value": 1698228627176
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 21579685,
+                "department-name": null,
+                "role-title": null,
+                "start-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": null
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Alfred Wegener Institute for Polar and Marine Research",
+                  "address": {
+                    "city": "Bremerhaven",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/032e6b942",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/21579685"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1698228590132
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1594403258584
+                },
+                "last-modified-date": {
+                  "value": 1698228590132
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 12102848,
+                "department-name": "Helmholtz Metadata Collaboration - Earth and Environment",
+                "role-title": "Digital Knowledge Steward & Senior Data Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "2020"
+                  },
+                  "month": {
+                    "value": "06"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "GEOMAR Helmholtz-Zentrum f\u00fcr Ozeanforschung Kiel",
+                  "address": {
+                    "city": "Kiel",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/501100003153",
+                    "disambiguation-source": "FUNDREF"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/12102848"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1594403289298
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1405594253898
+                },
+                "last-modified-date": {
+                  "value": 1594403289298
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 364398,
+                "department-name": "HGF-MPG Bridge-group for deep sea ecology and technology",
+                "role-title": "Senior Data Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "2012"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2020"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Alfred-Wegener-Institut f\u00fcr Polar und Meeresforschung",
+                  "address": {
+                    "city": "Bremerhaven",
+                    "region": "Bremen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "84597",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/364398"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1471528962989
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1405594091050
+                },
+                "last-modified-date": {
+                  "value": 1471528962989
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 364389,
+                "department-name": "Organic Geochemistry",
+                "role-title": "Post-doctoral research associate",
+                "start-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "03"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "11"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "Center for Marine Environmental Sciences (MARUM)",
+                  "address": {
+                    "city": "Bremen",
+                    "region": "Bremen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/364389"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4366-3088/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-9647-8839": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460762591385
+      },
+      "name": {
+        "created-date": {
+          "value": 1460762591385
+        },
+        "last-modified-date": {
+          "value": 1460762591385
+        },
+        "given-names": {
+          "value": "Alexander"
+        },
+        "family-name": {
+          "value": "Hoffmann"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-9647-8839"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-9647-8839/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-9647-8839/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1758563081848
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1758563081848
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1758563081848
+                },
+                "last-modified-date": {
+                  "value": 1758563081848
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-9647-8839",
+                    "path": "0000-0002-9647-8839",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Alexander Hoffmann"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 31738964,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "RWTH Aachen University",
+                  "address": {
+                    "city": "Aachen",
+                    "region": "North Rhine-Westphalia",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04xfq0f34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-9647-8839/employment/31738964"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-9647-8839/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-2017-4414": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460764048770
+      },
+      "name": {
+        "created-date": {
+          "value": 1460764048770
+        },
+        "last-modified-date": {
+          "value": 1460764048770
+        },
+        "given-names": {
+          "value": "Peter"
+        },
+        "family-name": {
+          "value": "Baeuerle"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-2017-4414"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-2017-4414/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-2017-4414/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0003-2017-4414/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-4485-8159": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1518158807501
+      },
+      "name": {
+        "created-date": {
+          "value": 1518158807279
+        },
+        "last-modified-date": {
+          "value": 1518158807501
+        },
+        "given-names": {
+          "value": "Sylvia"
+        },
+        "family-name": {
+          "value": "Vanderheiden-Schroen"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-4485-8159"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-4485-8159/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-4485-8159/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1724932435847
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1724932435847
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1518159188401
+                },
+                "last-modified-date": {
+                  "value": 1724932435847
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-4485-8159",
+                    "path": "0000-0003-4485-8159",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Sylvia Vanderheiden-Schroen"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5351223,
+                "department-name": "IBCS-FMS",
+                "role-title": "Technician",
+                "start-date": {
+                  "year": {
+                    "value": "2004"
+                  },
+                  "month": {
+                    "value": "07"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruher Institut f\u00fcr Technologie",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "150232",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0003-4485-8159/employment/5351223"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0003-4485-8159/employments"
+    }
+  }
+}

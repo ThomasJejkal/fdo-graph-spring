@@ -1,0 +1,315 @@
+{
+  "https://dx.doi.org/10.14272/CRQVKDBVTVUHKQ-OMBJQYCLSA-N/CHMO0000470": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/crqvkdbvtvuhkq-ombjqyclsa-n/chmo0000470",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Schissler",
+        "given": "Christoph"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "abstract": "dataset for mass spectrometry (MS) HRMS (H5C88H54N8): calcd 1227.4857, found 1227.4876.",
+    "DOI": "10.14272/CRQVKDBVTVUHKQ-OMBJQYCLSA-N/CHMO0000470",
+    "publisher": "chemotion.net",
+    "title": "mass spectrometry (MS) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/CRQVKDBVTVUHKQ-OMBJQYCLSA-N/CHMO0000470",
+    "copyright": "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "version": "1"
+  },
+  "https://dx.doi.org/10.14272/IKYAJDXLFUIGJJ-GTJPDFRWSA-N.1": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/ikyajdxlfuigjj-gtjpdfrwsa-n.1",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Beck",
+        "given": "Janina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "abstract": "This dataset contains experimental data from a sample (InChI=1S/C21H14O3/c22-18-14-6-2-4-8-16(14)20(24)21-11-12(9-10-17(18)21)13-5-1-3-7-15(13)19(21)23/h1-8,10,12H,9,11H2/t12-,21+/m1/s1). The datasets from the following experiments are available: 1H nuclear magnetic resonance spectroscopy (1H NMR) 13C nuclear magnetic resonance spectroscopy (13C NMR) electron ionisation mass spectrometry (EI-MS) infrared absorption spectroscopy (IR)",
+    "DOI": "10.14272/IKYAJDXLFUIGJJ-GTJPDFRWSA-N.1",
+    "publisher": "chemotion.net",
+    "title": "C21H14O3",
+    "URL": "https://www.chemotion-repository.net/inchikey/IKYAJDXLFUIGJJ-GTJPDFRWSA-N.1",
+    "version": "1"
+  },
+  "https://dx.doi.org/10.14272/PLVZHOAUEJAYPS-FMQUCBEESA-N/CHMO0000604": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/plvzhoauejayps-fmqucbeesa-n/chmo0000604",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Gräßle",
+        "given": "Simone"
+      },
+      {
+        "family": "Wippert",
+        "given": "Nicolai"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "abstract": "dataset for heteronuclear single quantum coherence (HSQC)",
+    "DOI": "10.14272/PLVZHOAUEJAYPS-FMQUCBEESA-N/CHMO0000604",
+    "publisher": "chemotion-repository",
+    "title": "heteronuclear single quantum coherence (HSQC) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/PLVZHOAUEJAYPS-FMQUCBEESA-N/CHMO0000604",
+    "copyright": "Creative Commons Attribution Share Alike 4.0 International",
+    "version": "1"
+  },
+  "https://dx.doi.org/10.14272/BFJBMPFRZOBDQG-UHFFFAOYSA-N/CHMO0000596": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/bfjbmpfrzobdqg-uhfffaoysa-n/chmo0000596",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Šimek",
+        "given": "Helena"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "abstract": "dataset for distortionless enhancement with polarization transfer (DEPT)",
+    "DOI": "10.14272/BFJBMPFRZOBDQG-UHFFFAOYSA-N/CHMO0000596",
+    "publisher": "chemotion.net",
+    "title": "distortionless enhancement with polarization transfer (DEPT) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/BFJBMPFRZOBDQG-UHFFFAOYSA-N/CHMO0000596",
+    "copyright": "Creative Commons Attribution Share Alike 4.0 International",
+    "version": "1"
+  },
+  "https://dx.doi.org/10.14272/SJMISYYGKQCAKA-UHFFFAOYSA-N": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/sjmisyygkqcaka-uhfffaoysa-n",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Gräßle",
+        "given": "Simone"
+      }
+    ],
+    "contributor": [
+      {
+        "literal": "Karlsruhe Institute Of Technology, Institute Of Organic Chemistry (Stefan Bräse Group)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "abstract": "This is a molecule publication.",
+    "DOI": "10.14272/SJMISYYGKQCAKA-UHFFFAOYSA-N",
+    "publisher": "chemotion.net",
+    "title": "N-(2,6-difluorobenzyl)-9-isopropyl-9H-purin-6-amine",
+    "URL": "http://www.chemotion.net/inchikey/SJMISYYGKQCAKA-UHFFFAOYSA-N"
+  },
+  "https://dx.doi.org/10.14272/MKUFXENKLAEJKE-UHFFFAOYSA-N/Mass": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/mkufxenklaejke-uhfffaoysa-n/mass",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Vanderheiden-Schroen",
+        "given": "Sylvia"
+      },
+      {
+        "family": "Gräßle",
+        "given": "Simone"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "abstract": "dataset for Mass",
+    "DOI": "10.14272/MKUFXENKLAEJKE-UHFFFAOYSA-N/MASS",
+    "publisher": "chemotion.net",
+    "title": "Mass (, InChI=1S/C14H14N2O3/c1-9-7-11(8-10(2)15-9)14(17)12-5-3-4-6-13(12)16(18)19/h3-8,14,17H,1-2H3)",
+    "URL": "https://www.chemotion.net/inchikey/MKUFXENKLAEJKE-UHFFFAOYSA-N/Mass"
+  },
+  "https://dx.doi.org/10.14272/XJHPHMLSCVFADT-UHFFFAOYSA-N/CHMO0000630": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/xjhphmlscvfadt-uhfffaoysa-n/chmo0000630",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Liagre",
+        "given": "Chloé"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "abstract": "dataset for infrared absorption spectroscopy (IR) IR (ATR, ṽ) = 3162 (w), 1720 (vs), 1619 (w), 1565 (w), 1500 (s), 1476 (m), 1451 (m), 1408 (s), 1368 (w), 1351 (w), 1283 (w), 1254 (vs), 1169 (vs), 1139 (m), 1054 (s), 1031 (vs), 963 (vs), 950 (vs), 921 (s), 827 (s), 807 (vs), 761 (vs), 696 (m), 674 (m), 659 (w), 649 (m), 616 (w), 603 (m), 589 (m), 534 (w), 414 (s), 378 (m) cm–1.",
+    "DOI": "10.14272/XJHPHMLSCVFADT-UHFFFAOYSA-N/CHMO0000630",
+    "publisher": "chemotion.net",
+    "title": "infrared absorption spectroscopy (IR) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/XJHPHMLSCVFADT-UHFFFAOYSA-N/CHMO0000630",
+    "copyright": "Creative Commons Attribution Share Alike 4.0 International",
+    "version": "1"
+  },
+  "https://dx.doi.org/10.14272/VXNBSNYXVNPLRD-UHFFFAOYSA-N": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/vxnbsnyxvnplrd-uhfffaoysa-n",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Wessely",
+        "given": "Isabelle"
+      }
+    ],
+    "contributor": [
+      {
+        "literal": "Karlsruhe Institute Of Technology, Institute Of Organic Chemistry (Stefan Bräse Group)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "abstract": "This is a molecule publication.",
+    "DOI": "10.14272/VXNBSNYXVNPLRD-UHFFFAOYSA-N",
+    "publisher": "chemotion.net",
+    "title": "triphenylene-2,3,6,7,10,11-hexacarboxylic acid",
+    "URL": "http://www.chemotion.net/inchikey/VXNBSNYXVNPLRD-UHFFFAOYSA-N"
+  },
+  "https://dx.doi.org/10.14272/TVOSEASRHAEMSD-ZRKWFTTGSA-N/Mass/EI": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/tvoseasrhaemsd-zrkwfttgsa-n/mass/ei",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "literal": "Sabilla Zhong"
+      }
+    ],
+    "contributor": [
+      {
+        "literal": "Karlsruhe Institute Of Technology, Institute Of Organic Chemistry (Stefan Bräse Group)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "abstract": "This is a dataset.",
+    "DOI": "10.14272/TVOSEASRHAEMSD-ZRKWFTTGSA-N/MASS/EI",
+    "publisher": "chemotion.net",
+    "title": "Mass/EI - MS (EI, 70 eV) (Ethyl (2S,4S,6S)-4,6-bis(7-methyl-1H-indol-3-yl)-1-phenylpiperidine-2-carboxylate)",
+    "URL": "http://www.chemotion.net/inchikey/TVOSEASRHAEMSD-ZRKWFTTGSA-N/Mass/EI"
+  },
+  "https://dx.doi.org/10.57992/nmrxiv.p21.s118.d617": {
+    "type": "dataset",
+    "id": "https://doi.org/10.57992/nmrxiv.p21.s118.d617",
+    "language": "en",
+    "author": [
+      {
+        "family": "Namballa",
+        "given": "Hari K"
+      },
+      {
+        "family": "Dorogan",
+        "given": "Michael"
+      },
+      {
+        "family": "Gudipally",
+        "given": "Ashok R"
+      },
+      {
+        "family": "Okafor",
+        "given": "Sunday"
+      },
+      {
+        "family": "Gadhiya",
+        "given": "Satishkumar"
+      },
+      {
+        "family": "Harding",
+        "given": "Wayne W"
+      }
+    ],
+    "contributor": [
+      {
+        "family": "namballa",
+        "given": "hari krishna"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.57992/NMRXIV.P21.S118.D617",
+    "publisher": "nmrXiv",
+    "title": "1",
+    "URL": "https://www.nmrxiv.org/D617"
+  }
+}

@@ -1,0 +1,3504 @@
+{
+  "http://purl.obolibrary.org/obo/CHMO_0001709": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001709",
+    "lang": "en",
+    "description": [
+      "A method used to indicate the presence of a substance within a sample."
+    ],
+    "synonyms": [],
+    "annotation": {
+      "id": [
+        "CHMO:0001709"
+      ]
+    },
+    "label": "detection method",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0001709",
+    "obo_id": "CHMO:0001709",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A method used to indicate the presence of a substance within a sample.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000656": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000656",
+    "lang": "en",
+    "description": [
+      "A scatteing spectroscopy in which the Raman scattering of monochromatic light, usually from a laser in the visible, near infrared, or near ultraviolet range by a sample is detected."
+    ],
+    "synonyms": [
+      "Raman scattering spectrometry",
+      "Raman scattering spectroscopy",
+      "Raman spectrometry"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000656"
+      ]
+    },
+    "label": "Raman spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000656",
+    "obo_id": "CHMO:0000656",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A scatteing spectroscopy in which the Raman scattering of monochromatic light, usually from a laser in the visible, near infrared, or near ultraviolet range by a sample is detected.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000058",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000058"
+          },
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000733": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000733",
+    "lang": "en",
+    "description": [
+      "A nuclear magnetic resonance diffusumetry using pulsed-field gradients where the rate of decay of NMR signals in each component of a sample mixture is measured across a series of experiments. The rate of signal decay is proportional to the diffusion coefficient for each component."
+    ],
+    "synonyms": [
+      "diffusion NMR",
+      "diffusion ordered NMR spectroscopy",
+      "diffusion-edited NMR spectroscopy",
+      "diffusion-edited spectroscopy",
+      "diffusion-ordered NMR spectroscopy",
+      "diffusion-ordered nuclear magnetic resonance spectroscopy",
+      "DOSY NMR",
+      "diffusion ordered spectroscopy"
+    ],
+    "annotation": {
+      "acronym": [
+        "DOSY"
+      ],
+      "id": [
+        "CHMO:0000733"
+      ]
+    },
+    "label": "diffusion-ordered spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000733",
+    "obo_id": "CHMO:0000733",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A nuclear magnetic resonance diffusumetry using pulsed-field gradients where the rate of decay of NMR signals in each component of a sample mixture is measured across a series of experiments. The rate of signal decay is proportional to the diffusion coefficient for each component.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000563",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000563"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "DOSY NMR",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "diffusion ordered spectroscopy",
+        "scope": "hasExactSynonym",
+        "type": null,
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_36940": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_36940",
+    "lang": "en",
+    "description": [
+      "The stable isotope of fluorine with relative atomic mass 18.998403 and nuclear spin <small><sup>1</small></sup>/<small><sub>2</sub></small>."
+    ],
+    "synonyms": [
+      "(19)9F",
+      "(19)F",
+      "fluorine-19",
+      "fluorine-19"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "generalized_empirical_formula": [
+        "[19F]"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:36940"
+      ],
+      "inchi_key_string": [
+        "YCKRFDGAMUMZLT-IGMARMGPSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/F/i1+0"
+      ],
+      "mass": [
+        "18.998"
+      ],
+      "monoisotopic_mass": [
+        "18.9984"
+      ],
+      "smiles_string": [
+        "[19F]"
+      ]
+    },
+    "label": "fluorine-19 atom",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_36940",
+    "obo_id": "CHEBI:36940",
+    "in_subset": [
+      "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "fluorine-19",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "IUPAC",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(19)9F",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(19)F",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "fluorine-19",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "fluorine-19",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000480": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000480",
+    "lang": "en",
+    "description": [
+      "Mass spectrometry where the sample is ionised by electrons (energy 70 eV) which have been emitted from a glowing filament and accelerated through an electric field."
+    ],
+    "synonyms": [
+      "EI-MS",
+      "electron impact ionisation mass spectrometry",
+      "electron impact mass spectrometry",
+      "electron ionisation mass spectroscopy",
+      "electron ionization mass spectrometry",
+      "electron ionization mass spectroscopy",
+      "electron-impact ionisation mass spectrosopy",
+      "electron-impact ionization mass spectrosopy"
+    ],
+    "annotation": {
+      "has_alternative_id": [
+        "CHMO:0000479",
+        "FIX:0000089"
+      ],
+      "id": [
+        "CHMO:0000480"
+      ]
+    },
+    "label": "electron ionisation mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000480",
+    "obo_id": "CHMO:0000480",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Mass spectrometry where the sample is ionised by electrons (energy 70 eV) which have been emitted from a glowing filament and accelerated through an electric field.",
+        "oboXrefs": [
+          {
+            "database": "ISBN",
+            "id": "9780534981445",
+            "description": null,
+            "url": "https://www.worldcat.org/search?q=bn%3A9780534981445"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000225": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000225",
+    "lang": "en",
+    "description": [
+      "A method for determining structure by illuminating a sample with a continuous-wavelength light source and measuring the intensity and change in polarisation of the reflected light as a function of wavelength."
+    ],
+    "synonyms": [
+      "SE",
+      "spectral ellipsometry"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000225"
+      ]
+    },
+    "label": "spectroscopic ellipsometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000225",
+    "obo_id": "CHMO:0000225",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A method for determining structure by illuminating a sample with a continuous-wavelength light source and measuring the intensity and change in polarisation of the reflected light as a function of wavelength.",
+        "oboXrefs": [
+          {
+            "database": "ISBN",
+            "id": "978-3-540-74597-6",
+            "description": null,
+            "url": "https://www.worldcat.org/search?q=bn%3A978-3-540-74597-6"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_193038": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_193038",
+    "lang": "en",
+    "description": [],
+    "synonyms": [
+      "2,2,2-trideuterioacetonitrile",
+      "2,2,2-trideuterioacetonitrile",
+      "Acetonitril-d3",
+      "CD3CN",
+      "methyl-d3 cyanide"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "database_cross_reference": [
+        "cas:2206-26-0"
+      ],
+      "generalized_empirical_formula": [
+        "C2D3N"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:193038"
+      ],
+      "inchi_key_string": [
+        "WEVYAHXRMPXWCK-FIBGUPNXSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/C2H3N/c1-2-3/h1H3/i1D3"
+      ],
+      "mass": [
+        "44.071"
+      ],
+      "monoisotopic_mass": [
+        "44.04538"
+      ],
+      "smiles_string": [
+        "[2H]C([2H])([2H])C#N"
+      ]
+    },
+    "label": "acetonitrile-d3",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_193038",
+    "obo_id": "CHEBI:193038",
+    "in_subset": [
+      "2_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": [
+      {
+        "database": "cas",
+        "id": "2206-26-0",
+        "description": "cas",
+        "url": "https://commonchemistry.cas.org/detail?cas_rn=2206-26-0"
+      }
+    ],
+    "obo_synonym": [
+      {
+        "name": "2,2,2-trideuterioacetonitrile",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "SUBMITTER",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "2,2,2-trideuterioacetonitrile",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "submitter",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "Acetonitril-d3",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "submitter",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "CD3CN",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "submitter",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "methyl-d3 cyanide",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "submitter",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000796": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000796",
+    "lang": "en",
+    "description": [
+      "A method where a sample mixture is first separated by high-performance liquid chromatography before being converted into ions which are characterised by their mass-to-charge ratio and relative abundance."
+    ],
+    "synonyms": [
+      "HPLC-MS",
+      "high performance liquid chromatography mass spectrometry",
+      "high performance liquid chromatography mass spectroscopy",
+      "high performance liquid chromatography-mass spectrometry",
+      "high performance liquid chromatography-mass spectroscopy"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000796"
+      ]
+    },
+    "label": "high-performance liquid chromatography-mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000796",
+    "obo_id": "CHMO:0000796",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A method where a sample mixture is first separated by high-performance liquid chromatography before being converted into ions which are characterised by their mass-to-charge ratio and relative abundance.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_78217": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_78217",
+    "lang": "en",
+    "description": [
+      "A deuterated compound that is acetone in which all six hydrogen atoms are replaced by deuterium."
+    ],
+    "synonyms": [
+      "((2)H6)propan-2-one",
+      "((2)H6)propan-2-one",
+      "(2H6)Acetone",
+      "(CD3)2CO",
+      "2-Propanone-1,1,1,3,3,3-D6",
+      "Acetone-d6",
+      "Perdeuteroacetone",
+      "hexadeuteroacetone"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "database_cross_reference": [
+        "cas:666-52-4",
+        "reaxys:1702935",
+        "wikipedia.en:Deuterated_acetone"
+      ],
+      "generalized_empirical_formula": [
+        "C3D6O"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:78217"
+      ],
+      "inchi_key_string": [
+        "CSCPPACGZOOCGX-WFGJKAKNSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/C3H6O/c1-3(2)4/h1-2H3/i1D3,2D3"
+      ],
+      "mass": [
+        "64.117"
+      ],
+      "monoisotopic_mass": [
+        "64.07953"
+      ],
+      "smiles_string": [
+        "[2H]C([2H])([2H])C(=O)C([2H])([2H])[2H]"
+      ]
+    },
+    "label": "acetone d6",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_78217",
+    "obo_id": "CHEBI:78217",
+    "in_subset": [
+      "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": [
+      {
+        "database": "cas",
+        "id": "666-52-4",
+        "description": "cas",
+        "url": "https://commonchemistry.cas.org/detail?cas_rn=666-52-4"
+      },
+      {
+        "database": "reaxys",
+        "id": "1702935",
+        "description": "reaxys",
+        "url": null
+      },
+      {
+        "database": "wikipedia.en",
+        "id": "Deuterated_acetone",
+        "description": "wikipedia.en",
+        "url": null
+      }
+    ],
+    "obo_synonym": [
+      {
+        "name": "((2)H6)propan-2-one",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "IUPAC",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "((2)H6)propan-2-one",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(2H6)Acetone",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chemidplus",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(CD3)2CO",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "nist",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "2-Propanone-1,1,1,3,3,3-D6",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "nist",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "Acetone-d6",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chemidplus",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "Perdeuteroacetone",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "nist",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "hexadeuteroacetone",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000690": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000690",
+    "lang": "en",
+    "description": [
+      "A thermal analysis \"in which the mass [of a sample] is measured as a function of temperature\"."
+    ],
+    "synonyms": [
+      "TG analysis",
+      "TG measurements",
+      "thermal gravimetric analysis",
+      "thermo-gravimetric analysis",
+      "thermogravimetric (TG) analyses",
+      "thermogravimetric (TG) analysis",
+      "thermogravimetric (TGA) analysis",
+      "thermogravimetric analysis",
+      "TGA"
+    ],
+    "annotation": {
+      "acronym": [
+        "TG"
+      ],
+      "id": [
+        "CHMO:0000690"
+      ]
+    },
+    "label": "thermogravimetry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000690",
+    "obo_id": "CHMO:0000690",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A thermal analysis \"in which the mass [of a sample] is measured as a function of temperature\".",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "TGA",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000739": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000739",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the energy states of 31P nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."
+    ],
+    "synonyms": [
+      "31P NMR Spectroscopy",
+      "31P NMR spectrometry",
+      "31P NMR spectroscopy",
+      "31P NMR",
+      "31P nuclear magnetic resonance spectrometry",
+      "31P-NMR"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000739"
+      ]
+    },
+    "label": "31P nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000739",
+    "obo_id": "CHMO:0000739",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of 31P nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.",
+        "oboXrefs": [
+          {
+            "database": "CHEBI",
+            "id": "37971",
+            "description": null,
+            "url": "http://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:37971"
+          },
+          {
+            "database": "FIX",
+            "id": "0000138",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000138"
+          },
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_37971": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_37971",
+    "lang": "en",
+    "description": [
+      "The stable isotope of phosphorus with relative atomic mass 30.973762 and nuclear spin <small><sup>1</small></sup>/<small><sub>2</sub></small>."
+    ],
+    "synonyms": [
+      "(31)15P",
+      "(31)P",
+      "phosphorus-31",
+      "phosphorus-31"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "generalized_empirical_formula": [
+        "[31P]"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:37971"
+      ],
+      "inchi_key_string": [
+        "OAICVXFJPJFONN-IGMARMGPSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/P/i1+0"
+      ],
+      "mass": [
+        "30.974"
+      ],
+      "monoisotopic_mass": [
+        "30.97376"
+      ],
+      "smiles_string": [
+        "[31P]"
+      ]
+    },
+    "label": "phosphorus-31 atom",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_37971",
+    "obo_id": "CHEBI:37971",
+    "in_subset": [
+      "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "phosphorus-31",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "IUPAC",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(31)15P",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(31)P",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "phosphorus-31",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "phosphorus-31",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000603": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000603",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and the nuclei to which they are covalently bound. In HMQC the magnetisation of both nuclei is allowed to evolve over time."
+    ],
+    "synonyms": [
+      "HMQC NMR",
+      "HMQC"
+    ],
+    "annotation": {
+      "database_cross_reference": [
+        "FIX:0000149"
+      ],
+      "id": [
+        "CHMO:0000603"
+      ]
+    },
+    "label": "heteronuclear multiple quantum coherence",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000603",
+    "obo_id": "CHMO:0000603",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and the nuclei to which they are covalently bound. In HMQC the magnetisation of both nuclei is allowed to evolve over time.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000149",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000149"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001071": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001071",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear three-dimensional NMR experiment in which the proton signals of a 2D TOCSY spectrum are dispersed along a third frequency axis according to the chemical shift of their covalently bound heteronuclei."
+    ],
+    "synonyms": [
+      "3D HSQC-TOCSY",
+      "3D TOCSY-HSQC",
+      "HSQC-TOCSY",
+      "TOCSY-HSQC"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0001071"
+      ]
+    },
+    "label": "heteronuclear single quantum coherence total correlation spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0001071",
+    "obo_id": "CHMO:0001071",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear three-dimensional NMR experiment in which the proton signals of a 2D TOCSY spectrum are dispersed along a third frequency axis according to the chemical shift of their covalently bound heteronuclei.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000152",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000152"
+          },
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000601": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000601",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and nuclei which are 2\u20133 bonds removed."
+    ],
+    "synonyms": [
+      "HMBC NMR",
+      "HMBC"
+    ],
+    "annotation": {
+      "database_cross_reference": [
+        "FIX:0000180"
+      ],
+      "id": [
+        "CHMO:0000601"
+      ]
+    },
+    "label": "heteronuclear multiple bond coherence",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000601",
+    "obo_id": "CHMO:0000601",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and nuclei which are 2\u20133 bonds removed.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000180",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000180"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0002339": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0002339",
+    "lang": "en",
+    "description": [
+      "A mass detection method where the sample (usually a large organic molecule or biomolecule) is vaporised and ionised using a high-energy pulsed laser. The sample is held in a matrix (such as crystallised dihydrobenzoic acid) to protect it from direct laser illumination and to separate the sample molecules. The ions are then characterised by two time-of-flight mass-to-charge analysers (where the ions are accelerated to the same (known) kinetic energy and the time taken for each ion to reach a detector at a known distance is measured) in sequence. The first isolates precursor ions of choice using a velocity filter, and the second detects the fragment ions."
+    ],
+    "synonyms": [
+      "MALDI-TOF/TOF"
+    ],
+    "annotation": {
+      "created_by": [
+        "https://orcid.org/0000-0001-5985-7429"
+      ],
+      "creation_date": [
+        "2009-09-03T11:37:53Z"
+      ],
+      "id": [
+        "CHMO:0002339"
+      ]
+    },
+    "label": "matrix-assisted laser desorption\u2013ionisation tandem time-of-flight detection",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0002339",
+    "obo_id": "CHMO:0002339",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A mass detection method where the sample (usually a large organic molecule or biomolecule) is vaporised and ionised using a high-energy pulsed laser. The sample is held in a matrix (such as crystallised dihydrobenzoic acid) to protect it from direct laser illumination and to separate the sample molecules. The ions are then characterised by two time-of-flight mass-to-charge analysers (where the ions are accelerated to the same (known) kinetic energy and the time taken for each ion to reach a detector at a known distance is measured) in sequence. The first isolates precursor ions of choice using a velocity filter, and the second detects the fragment ions.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000598": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000598",
+    "lang": "en",
+    "description": [
+      "A pulsed nuclear magnetic resonance spectroscopy in which a second frequency dimension is employed to disperse the signals and reveal correlations between interacting nuclei."
+    ],
+    "synonyms": [
+      "2D NMR spectrometry",
+      "2D NMR spectroscopy",
+      "2D nuclear magnetic resonance spectrometry",
+      "2D nuclear magnetic resonance",
+      "two-dimensional NMR",
+      "two-dimensional nuclear magnetic resonance spectrometry",
+      "two-dimensional nuclear magnetic resonance spectroscopy",
+      "2D NMR"
+    ],
+    "annotation": {
+      "acronym": [
+        "2-D NMR"
+      ],
+      "id": [
+        "CHMO:0000598"
+      ]
+    },
+    "label": "two-dimensional nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000598",
+    "obo_id": "CHMO:0000598",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A pulsed nuclear magnetic resonance spectroscopy in which a second frequency dimension is employed to disperse the signals and reveal correlations between interacting nuclei.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000056",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000056"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "2D NMR",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000563": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000563",
+    "lang": "en",
+    "description": [
+      "A secondary ion mass spectrometry in which the sample (which is held in a liquid matrix) is bombarded with a stream of primary noble gas atoms."
+    ],
+    "synonyms": [
+      "fast atom bombardment mass spectrometry",
+      "fast atom bombardment mass spectroscopy",
+      "fast-atom bombardment mass spectroscopy",
+      "liquid secondary ion mass spectrometry",
+      "liquid secondary ion mass spectroscopy",
+      "FAB mass spectrometry",
+      "FAB-MS",
+      "FABMS",
+      "LSI-MS",
+      "LSIMS",
+      "MS (FAB)"
+    ],
+    "annotation": {
+      "acronym": [
+        "FAB",
+        "FAB-SIMS"
+      ],
+      "database_cross_reference": [
+        "FIX:0000086"
+      ],
+      "id": [
+        "CHMO:0000563"
+      ]
+    },
+    "label": "fast-atom bombardment mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000563",
+    "obo_id": "CHMO:0000563",
+    "in_subset": null,
+    "obo_definition_citation": null,
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000086",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000086"
+      }
+    ],
+    "obo_synonym": [
+      {
+        "name": "FAB mass spectrometry",
+        "scope": "hasExactSynonym",
+        "type": null,
+        "xrefs": []
+      },
+      {
+        "name": "FAB-MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "FABMS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "LSI-MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "LSIMS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "MS (FAB)",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000773": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000773",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where luminesence (the emission of visible light) from molecules irradiated with light, is detected as a function of wavelength."
+    ],
+    "synonyms": [
+      "PL spectrometry",
+      "PL spectroscopy",
+      "photoluminescence (PL) spectroscopy",
+      "photoluminescence spectrometry"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000773"
+      ]
+    },
+    "label": "photoluminescence spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000773",
+    "obo_id": "CHMO:0000773",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where luminesence (the emission of visible light) from molecules irradiated with light, is detected as a function of wavelength.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000235",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000235"
+          },
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000323": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000323",
+    "lang": "en",
+    "description": [
+      "Spectroscopy based on the differential absorption of left- and right-handed circularly polarised light by a sample."
+    ],
+    "synonyms": [
+      "CD spectrometry",
+      "CD spectroscopy",
+      "circular dichrosim spectrometry",
+      "direct transmittance circular dichroism"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000323"
+      ]
+    },
+    "label": "circular dichroism spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000323",
+    "obo_id": "CHMO:0000323",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy based on the differential absorption of left- and right-handed circularly polarised light by a sample.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000043",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000043"
+          },
+          {
+            "database": "ISBN",
+            "id": "0-19-280031-0",
+            "description": null,
+            "url": "https://www.worldcat.org/search?q=bn%3A0-19-280031-0"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000610": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000610",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed, based on the nuclear Overhauser enhancement (NOE) effect in which correlations are seen between nuclei that are spatially proximate within a molecule (\u2a7d6 \u00c5 apart). Spin-locking is employed to ensure that correlation between spins, which are close in space but have zero NOE, are seen. This technique is used for molecules whose tumbling regime lies at the border of positive and negative NOE responses."
+    ],
+    "synonyms": [
+      "CAMELPSIN",
+      "ROESY NMR",
+      "ROESY",
+      "cross-relaxation appropriate for minimolecules emulated by locked spins",
+      "rOesy",
+      "rotating frame Overhauser effect spectrometry",
+      "rotating frame Overhauser enhancement spectrometry",
+      "rotating frame Overhauser enhancement spectroscopy",
+      "rotational Overhauser effect spectroscopy"
+    ],
+    "annotation": {
+      "database_cross_reference": [
+        "FIX:0000150"
+      ],
+      "id": [
+        "CHMO:0000610"
+      ]
+    },
+    "label": "rotating frame Overhauser effect spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000610",
+    "obo_id": "CHMO:0000610",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed, based on the nuclear Overhauser enhancement (NOE) effect in which correlations are seen between nuclei that are spatially proximate within a molecule (\u2a7d6 \u00c5 apart). Spin-locking is employed to ensure that correlation between spins, which are close in space but have zero NOE, are seen. This technique is used for molecules whose tumbling regime lies at the border of positive and negative NOE responses.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000150",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000150"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001009": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001009",
+    "lang": "en",
+    "description": [
+      "A liquid\u2013solid chromatography in which the stationary phase consists of very small particles and the inlet pressure is relatively high."
+    ],
+    "synonyms": [
+      "high performance liquid chromatography",
+      "high pressure liquid chromatography",
+      "high-pressure liquid chromatography",
+      "HPLC Assay",
+      "high-performance liquid chromatography assay"
+    ],
+    "annotation": {
+      "acronym": [
+        "HPLC"
+      ],
+      "has_alternative_id": [
+        "FIX:0000630"
+      ],
+      "id": [
+        "CHMO:0001009"
+      ]
+    },
+    "label": "high-performance liquid chromatography",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0001009",
+    "obo_id": "CHMO:0001009",
+    "in_subset": null,
+    "obo_definition_citation": null,
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "HPLC Assay",
+        "scope": "hasExactSynonym",
+        "type": null,
+        "xrefs": []
+      },
+      {
+        "name": "high-performance liquid chromatography assay",
+        "scope": "hasExactSynonym",
+        "type": null,
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000594": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000594",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the energy states of 11B nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."
+    ],
+    "synonyms": [
+      "11B NMR spectrometry",
+      "11B NMR spectroscopy",
+      "11B NMR",
+      "11B nuclear magnetic resonance spectrometry",
+      "11B-NMR"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000594"
+      ]
+    },
+    "label": "11B nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000594",
+    "obo_id": "CHMO:0000594",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of 11B nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.",
+        "oboXrefs": [
+          {
+            "database": "CHEBI",
+            "id": "52451",
+            "description": null,
+            "url": "http://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:52451"
+          },
+          {
+            "database": "FIX",
+            "id": "0001106",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0001106"
+          },
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000473": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000473",
+    "lang": "en",
+    "description": [
+      "Mass spectrometry where the sample is ionised by interaction (electron or proton transfer) with reagent (N2, O2, H2O) gaseous ions at atmospheric pressure. Reagent ions are produced by electron ionisation with electrons from a radioactive beta-source or a corona discharge."
+    ],
+    "synonyms": [
+      "APCI MS",
+      "APCI-MS",
+      "atmospheric pressure chemical ionisation mass spectroscopy",
+      "atmospheric pressure chemical ionization mass spectrometry",
+      "atmospheric pressure chemical ionization mass spectroscopy"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000473"
+      ]
+    },
+    "label": "atmospheric pressure chemical ionisation mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000473",
+    "obo_id": "CHMO:0000473",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Mass spectrometry where the sample is ionised by interaction (electron or proton transfer) with reagent (N2, O2, H2O) gaseous ions at atmospheric pressure. Reagent ions are produced by electron ionisation with electrons from a radioactive beta-source or a corona discharge.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000866",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000866"
+          },
+          {
+            "database": "ISBN",
+            "id": "978-0-470-51634-8",
+            "description": null,
+            "url": "https://www.worldcat.org/search?q=bn%3A978-0-470-51634-8"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/OBI_0000070": {
+    "iri": "http://purl.obolibrary.org/obo/OBI_0000070",
+    "lang": "en",
+    "description": [
+      "A planned process that has the objective to produce information about a material entity (the evaluant) by examining it."
+    ],
+    "synonyms": [],
+    "annotation": {
+      "IEDB alternative term": [
+        "any method"
+      ],
+      "ISA alternative term": [
+        "study assay"
+      ],
+      "alternative label": [
+        "measuring",
+        "scientific observation"
+      ],
+      "definition source": [
+        "OBI branch derived"
+      ],
+      "editor note": [
+        "12/3/12: BP: the reference to the 'physical examination' is included to point out that a prediction is not an assay, as that does not require physical examiniation.",
+        "Discussion on OBI call 2023-05-01 resulted in an agreement to revise the textual definition of 'assay'.  https://github.com/obi-ontology/obi/issues/1683."
+      ],
+      "editor preferred term": [
+        "assay"
+      ],
+      "example of usage": [
+        "Assay the wavelength of light emitted by excited Neon atoms. Count of geese flying over a house."
+      ],
+      "has curation status": [
+        "http://purl.obolibrary.org/obo/IAO_0000122"
+      ],
+      "term editor": [
+        "PlanAndPlannedProcess Branch"
+      ]
+    },
+    "label": "assay",
+    "ontology_name": "obi",
+    "ontology_prefix": "OBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/obi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "OBI_0000070",
+    "obo_id": "OBI:0000070",
+    "in_subset": null,
+    "obo_definition_citation": null,
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000792": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000792",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the sample absorbs radiation in the range ultraviolet to near-infrared (190\u20132000 nm) resulting in electronic transitions within the sample."
+    ],
+    "synonyms": [
+      "UV-VIS-NIR spectrophotometry",
+      "UV-VIS-NIR",
+      "UV-Vis-NIR absorption spectroscopy",
+      "UV-Vis-NIR spectroscopy",
+      "UV-Vis-NIR",
+      "UV-vis-NIR absorption spectroscopy",
+      "UV-visible-near IR absorption spectroscopy",
+      "UV-visible-near IR spectroscopy",
+      "ultraviolet-visible-near infrared absorption spectroscopy",
+      "ultraviolet-visible-near infrared spectrophotometry",
+      "ultraviolet-visible-near infrared spectroscopy"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000792"
+      ]
+    },
+    "label": "ultraviolet-visible-near infrared spectrophotometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000792",
+    "obo_id": "CHMO:0000792",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the sample absorbs radiation in the range ultraviolet to near-infrared (190\u20132000 nm) resulting in electronic transitions within the sample.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0002399": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0002399",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and the 13C nuclei to which they are covalently bound. The magnetisation of both the proton and the 13C nucleus is allowed to evolve over time."
+    ],
+    "synonyms": [
+      "13C-1H HMQC",
+      "13C\u20131H HMQC",
+      "1H-13C HMQC",
+      "1H-13C heteronuclear multiple quantum coherence",
+      "1H\u201313C HMQC"
+    ],
+    "annotation": {
+      "created_by": [
+        "https://orcid.org/0000-0001-5985-7429"
+      ],
+      "creation_date": [
+        "2009-09-16T11:27:48Z"
+      ],
+      "database_cross_reference": [
+        "FIX:0000475"
+      ],
+      "id": [
+        "CHMO:0002399"
+      ]
+    },
+    "label": "1H\u201313C heteronuclear multiple quantum coherence",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0002399",
+    "obo_id": "CHMO:0002399",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and the 13C nuclei to which they are covalently bound. The magnetisation of both the proton and the 13C nucleus is allowed to evolve over time.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000475",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000475"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_36934": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_36934",
+    "lang": "en",
+    "description": [
+      "The stable isotope of nitrogen with relative atomic mass 15.000109. The least abundant (0.368 atom percent) isotope of naturally occurring nitrogen."
+    ],
+    "synonyms": [
+      "(15)7N",
+      "(15)N",
+      "nitrogen, isotope of mass 15",
+      "nitrogen-15",
+      "nitrogen-15"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "database_cross_reference": [
+        "cas:14390-96-6"
+      ],
+      "generalized_empirical_formula": [
+        "[15N]"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:36934"
+      ],
+      "inchi_key_string": [
+        "QJGQUHMNIGDVPM-OUBTZVSYSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/N/i1+1"
+      ],
+      "mass": [
+        "15.0"
+      ],
+      "monoisotopic_mass": [
+        "15.00011"
+      ],
+      "smiles_string": [
+        "[15N]"
+      ]
+    },
+    "label": "nitrogen-15 atom",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_36934",
+    "obo_id": "CHEBI:36934",
+    "in_subset": [
+      "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": [
+      {
+        "database": "cas",
+        "id": "14390-96-6",
+        "description": "cas",
+        "url": "https://commonchemistry.cas.org/detail?cas_rn=14390-96-6"
+      }
+    ],
+    "obo_synonym": [
+      {
+        "name": "nitrogen-15",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "IUPAC",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(15)7N",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(15)N",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "nitrogen, isotope of mass 15",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chemidplus",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "nitrogen-15",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "nitrogen-15",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000497": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000497",
+    "lang": "en",
+    "description": [
+      "A mass spectrometry in which a sample mixture is first separated by gas chromatography."
+    ],
+    "synonyms": [
+      "gas chromatography mass spectrometry",
+      "gas chromatography mass spectroscopy",
+      "gas chromatography with mass spectrometric detection",
+      "gas chromatography-mass spectroscopy",
+      "gas chromatography/mass spectrometry",
+      "GC MS",
+      "GC/MS",
+      "GCMS",
+      "gas chromatography/mass spectrometry (GC/MS)"
+    ],
+    "annotation": {
+      "acronym": [
+        "GC-MS"
+      ],
+      "has_alternative_id": [
+        "FIX:0000921"
+      ],
+      "id": [
+        "CHMO:0000497"
+      ]
+    },
+    "label": "gas chromatography-mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000497",
+    "obo_id": "CHMO:0000497",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A mass spectrometry in which a sample mixture is first separated by gas chromatography.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "GC MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "GC/MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "GCMS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "gas chromatography/mass spectrometry (GC/MS)",
+        "scope": "hasExactSynonym",
+        "type": null,
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001076": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001076",
+    "lang": "en",
+    "description": [
+      "A type of elemental analysis accomplished by combustion of the sample at 1200 \u00b0C in a stream of unreactive gas and excess oxygen and collection of the products (CO2, H2O and NOx). The masses of these combustion products can be used to calculate the composition of the unknown sample."
+    ],
+    "synonyms": [
+      "C, H, N analysis",
+      "C, H, N elemental analysis",
+      "C,H,N analysis",
+      "CHN analysis"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0001076"
+      ]
+    },
+    "label": "carbon, hydrogen and nitrogen elemental analysis",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0001076",
+    "obo_id": "CHMO:0001076",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of elemental analysis accomplished by combustion of the sample at 1200 \u00b0C in a stream of unreactive gas and excess oxygen and collection of the products (CO2, H2O and NOx). The masses of these combustion products can be used to calculate the composition of the unknown sample.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001149": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001149",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and 15N nuclei which are 2 to 3 bonds removed."
+    ],
+    "synonyms": [
+      "15N-1H HMBC",
+      "1H-15N HMBC"
+    ],
+    "annotation": {
+      "created_by": [
+        "https://orcid.org/0000-0001-5985-7429"
+      ],
+      "creation_date": [
+        "2009-03-11T05:08:24Z"
+      ],
+      "database_cross_reference": [
+        "FIX:0001023"
+      ],
+      "id": [
+        "CHMO:0001149"
+      ]
+    },
+    "label": "1H\u201315N heteronuclear multiple bond coherence",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0001149",
+    "obo_id": "CHMO:0001149",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and 15N nuclei which are 2 to 3 bonds removed.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0001023",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0001023"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000596": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000596",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.The 13C NMR signals are enhanced by transferring 1H magnetisation to 13C nuclei and the phase of the signals reflects the multiplicity i.e. CH, CH2 or CH3). Separate methyl, methylene and methine spectra may be obtained."
+    ],
+    "synonyms": [
+      "DEPT NMR",
+      "DEPT",
+      "distortionless enhancement by polarisation transfer",
+      "distortionless enhancement by polarization transfer",
+      "distortionless enhancement with polarisation transfer",
+      "distortionless enhancement with polarization transfer"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000596"
+      ]
+    },
+    "label": "distortionless enhancement with polarization transfer",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000596",
+    "obo_id": "CHMO:0000596",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.The 13C NMR signals are enhanced by transferring 1H magnetisation to 13C nuclei and the phase of the signals reflects the multiplicity i.e. CH, CH2 or CH3). Separate methyl, methylene and methine spectra may be obtained.",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000459",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000459"
+          },
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000593": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000593",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the energy states of 1H nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."
+    ],
+    "synonyms": [
+      "1H NMR spectroscopy",
+      "1H NMR",
+      "1H nuclear magnetic resonance spectrometry",
+      "1H-NMR spectrometry",
+      "1H-NMR spectroscopy",
+      "1H-NMR",
+      "proton NMR",
+      "proton nuclear magnetic resonance spectroscopy"
+    ],
+    "annotation": {
+      "database_cross_reference": [
+        "FIX:0000134"
+      ],
+      "id": [
+        "CHMO:0000593"
+      ]
+    },
+    "label": "1H nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000593",
+    "obo_id": "CHMO:0000593",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of 1H nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000134",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000134"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000577": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000577",
+    "lang": "en",
+    "description": [
+      "Mass spectrometry involving multiple mass-selection steps, with some form of fragmentation occurring between each stage. Sample ionisation is achieved by forcing a solution (usually in an organic solvent) of the sample through a small heated capillary (at a flow rate of 1\u201310 uL min-1) into an electric field to produce a very fine mist of charged droplets."
+    ],
+    "synonyms": [
+      "ESI-MS/MS",
+      "ESI-MS2",
+      "electrospray ionisation tandem mass spectroscopy",
+      "electrospray ionization tandem mass spectroscopy"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000577"
+      ]
+    },
+    "label": "electrospray ionisation tandem mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000577",
+    "obo_id": "CHMO:0000577",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Mass spectrometry involving multiple mass-selection steps, with some form of fragmentation occurring between each stage. Sample ionisation is achieved by forcing a solution (usually in an organic solvent) of the sample through a small heated capillary (at a flow rate of 1\u201310 uL min-1) into an electric field to produce a very fine mist of charged droplets.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/OBI_0000011": {
+    "iri": "http://purl.obolibrary.org/obo/OBI_0000011",
+    "lang": "en",
+    "description": [
+      "A process that realizes a plan which is the concretization of a plan specification."
+    ],
+    "synonyms": [],
+    "annotation": {
+      "curator note": [
+        "6/11/9: Edited at workshop. Used to include: is initiated by an agent",
+        "This class merges the previously separated objective driven process and planned process, as they the separation proved hard to maintain. (1/22/09, branch call)"
+      ],
+      "definition source": [
+        "branch derived"
+      ],
+      "editor note": [
+        "'Plan' includes a future direction sense. That can be problematic if plans are changed during their execution. There are however implicit contingencies for protocols that an agent has in his mind that can be considered part of the plan, even if the agent didn't have them in mind before. Therefore, a planned process can diverge from what the agent would have said the plan was before executing it, by adjusting to problems encountered during execution (e.g. choosing another reagent with equivalent properties, if the originally planned one has run out.)",
+        "We are only considering successfully completed planned processes. A plan may be modified, and details added during execution. For a given planned process, the associated realized plan specification is the one encompassing all changes made during execution. This means that all processes in which an agent acts towards achieving some objectives is a planned process."
+      ],
+      "editor preferred term": [
+        "obsolete planned process"
+      ],
+      "example of usage": [
+        "Injecting mice with a vaccine in order to test its efficacy"
+      ],
+      "has curation status": [
+        "http://purl.obolibrary.org/obo/IAO_0000122"
+      ],
+      "has obsolescence reason": [
+        "http://purl.obolibrary.org/obo/IAO_0000228"
+      ],
+      "term editor": [
+        "Bjoern Peters"
+      ],
+      "term replaced by": [
+        "http://purl.obolibrary.org/obo/COB_0000035"
+      ]
+    },
+    "label": "obsolete planned process",
+    "ontology_name": "obi",
+    "ontology_prefix": "OBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/obi.owl",
+    "is_obsolete": true,
+    "term_replaced_by": "COB_0000035",
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "OBI_0000011",
+    "obo_id": "OBI:0000011",
+    "in_subset": null,
+    "obo_definition_citation": null,
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000599": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000599",
+    "lang": "en",
+    "description": [
+      "A homonuclear two-dimensional nuclear magnetic resonance spectroscopy that reveals correlations between nuclei which are J-coupled (usually <=3 bonds apart)."
+    ],
+    "synonyms": [
+      "correlated spectrometry",
+      "correlated spectroscopy",
+      "correlation spectrometry"
+    ],
+    "annotation": {
+      "acronym": [
+        "COSY"
+      ],
+      "id": [
+        "CHMO:0000599"
+      ]
+    },
+    "label": "correlation spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000599",
+    "obo_id": "CHMO:0000599",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A homonuclear two-dimensional nuclear magnetic resonance spectroscopy that reveals correlations between nuclei which are J-coupled (usually <=3 bonds apart).",
+        "oboXrefs": [
+          {
+            "database": "FIX",
+            "id": "0000543",
+            "description": null,
+            "url": "http://purl.obolibrary.org/obo/FIX_0000543"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001181": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001181",
+    "lang": "en",
+    "description": [
+      "A type of homonuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between nuclei which are J-coupled (usually <= 3 bonds apart). Thermal signals in the resulting 1H spectra are then removed, whilst keeping the signals from para-hydrogen-derived protons intact."
+    ],
+    "synonyms": [
+      "1H-1H OPSY-COSY"
+    ],
+    "annotation": {
+      "created_by": [
+        "https://orcid.org/0000-0001-5985-7429"
+      ],
+      "creation_date": [
+        "2009-03-19T10:26:55Z"
+      ],
+      "id": [
+        "CHMO:0001181"
+      ]
+    },
+    "label": "1H-1H only para-hydrogen spectroscopy correlation spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0001181",
+    "obo_id": "CHMO:0001181",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of homonuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between nuclei which are J-coupled (usually <= 3 bonds apart). Thermal signals in the resulting 1H spectra are then removed, whilst keeping the signals from para-hydrogen-derived protons intact.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://doi.org/10.1039/b616307f",
+            "description": null,
+            "url": "https://doi.org/10.1039/b616307f"
+          },
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_41981": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_41981",
+    "lang": "en",
+    "description": [],
+    "synonyms": [
+      "((2)H2)water",
+      "D2O",
+      "DEUTERATED WATER",
+      "Deuteriumoxid",
+      "[OD2]",
+      "deuterium oxide",
+      "dideuterium oxide",
+      "dideuterium oxide",
+      "heavy water",
+      "schweres Wasser"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "database_cross_reference": [
+        "cas:7789-20-0",
+        "gmelin:97",
+        "molbase:1647",
+        "pdb-ccd:DOD"
+      ],
+      "generalized_empirical_formula": [
+        "D2O"
+      ],
+      "has_alternative_id": [
+        "CHEBI:29373",
+        "CHEBI:41979"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:41981"
+      ],
+      "inchi_key_string": [
+        "XLYOFNOQVPJJNP-ZSJDYOACSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/H2O/h1H2/i/hD2"
+      ],
+      "mass": [
+        "20.027"
+      ],
+      "monoisotopic_mass": [
+        "20.02312"
+      ],
+      "smiles_string": [
+        "[2H]O[2H]"
+      ]
+    },
+    "label": "dideuterium oxide",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_41981",
+    "obo_id": "CHEBI:41981",
+    "in_subset": [
+      "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": [
+      {
+        "database": "cas",
+        "id": "7789-20-0",
+        "description": "cas",
+        "url": "https://commonchemistry.cas.org/detail?cas_rn=7789-20-0"
+      },
+      {
+        "database": "gmelin",
+        "id": "97",
+        "description": "gmelin",
+        "url": null
+      },
+      {
+        "database": "molbase",
+        "id": "1647",
+        "description": "molbase",
+        "url": "http://www.molbase.com/en/index.php?app=search&search_keyword=1647"
+      },
+      {
+        "database": "pdb-ccd",
+        "id": "DOD",
+        "description": "pdb-ccd",
+        "url": null
+      }
+    ],
+    "obo_synonym": [
+      {
+        "name": "dideuterium oxide",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "IUPAC",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "((2)H2)water",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "D2O",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "DEUTERATED WATER",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "pdb-ccd",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "Deuteriumoxid",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "[OD2]",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "molbase",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "deuterium oxide",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chemidplus",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "dideuterium oxide",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "heavy water",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "nist",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "schweres Wasser",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000485": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000485",
+    "lang": "en",
+    "description": [
+      "Mass spectrometry where the sample is ionised by forcing a solution (usually in an organic solvent) of the sample through a small heated capillary (at a flow rate of 1\u201310 L min-1) into an electric field to produce a very fine mist of charged droplets. When the ions are analysed using their mass-to-charge ratios the exact mass is determined as opposed to the nominal mass (the number of protons and neutrons)."
+    ],
+    "synonyms": [
+      "HR ESI-MS",
+      "HR-ESI-MS",
+      "HRESIMS",
+      "high resolution electrospray ionisation mass spectrometry",
+      "high resolution electrospray ionisation mass spectroscopy",
+      "high resolution electrospray ionization mass spectroscopy"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000485"
+      ]
+    },
+    "label": "high-resolution electrospray ionisation mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000485",
+    "obo_id": "CHMO:0000485",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Mass spectrometry where the sample is ionised by forcing a solution (usually in an organic solvent) of the sample through a small heated capillary (at a flow rate of 1\u201310 L min-1) into an electric field to produce a very fine mist of charged droplets. When the ions are analysed using their mass-to-charge ratios the exact mass is determined as opposed to the nominal mass (the number of protons and neutrons).",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000158": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000158",
+    "lang": "en",
+    "description": [
+      "A method for determining structure by directing a beam of X-rays at a powdered solid sample and detecting the positions and intensities of the diffracted X-rays as a pattern of spots on a photographic plate."
+    ],
+    "synonyms": [
+      "PXD",
+      "PXRD",
+      "X-ray powder diffraction",
+      "XRPD",
+      "powder XRD"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000158"
+      ]
+    },
+    "label": "powder X-ray diffraction",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000158",
+    "obo_id": "CHMO:0000158",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A method for determining structure by directing a beam of X-rays at a powdered solid sample and detecting the positions and intensities of the diffracted X-rays as a pattern of spots on a photographic plate.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000499": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000499",
+    "lang": "en",
+    "description": [
+      "Spectrometry where the ionic species associated with the peaks in an ion mobility spectrum are identified by a mass spectrometer."
+    ],
+    "synonyms": [
+      "IMS MS",
+      "IMS-MS",
+      "IMS/MS",
+      "IMSMS",
+      "ion mobility spectrometry mass spectrometry",
+      "ion mobility spectrometry-mass spectrometry",
+      "ion mobility spectroscopy mass spectroscopy",
+      "ion mobility spectroscopy-mass spectroscopy"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000499"
+      ]
+    },
+    "label": "ion mobility spectrometry-mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000499",
+    "obo_id": "CHMO:0000499",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectrometry where the ionic species associated with the peaks in an ion mobility spectrum are identified by a mass spectrometer.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://doi.org/10.1039/b815384c",
+            "description": null,
+            "url": "https://doi.org/10.1039/b815384c"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000524": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000524",
+    "lang": "en",
+    "description": [
+      "A mass spectrometry in which a sample mixture is first separated by liquid chromatography."
+    ],
+    "synonyms": [
+      "iquid chromatography/mass spectrometry",
+      "liquid chromatography mass spectrometry",
+      "LC MS",
+      "LC/MS",
+      "LCMS",
+      "liquid chromatography/mass spectrometry (LC/MS)"
+    ],
+    "annotation": {
+      "acronym": [
+        "LC-MS"
+      ],
+      "has_alternative_id": [
+        "FIX:0000924"
+      ],
+      "id": [
+        "CHMO:0000524"
+      ]
+    },
+    "label": "liquid chromatography-mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000524",
+    "obo_id": "CHMO:0000524",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A mass spectrometry in which a sample mixture is first separated by liquid chromatography.",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "LC MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "LC/MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "LCMS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "liquid chromatography/mass spectrometry (LC/MS)",
+        "scope": "hasExactSynonym",
+        "type": null,
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000053": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000053",
+    "lang": "en",
+    "description": [
+      "A chemical imaging in which spatially resolved mass spectra of a sample are collected during microscopy to visualise the spatial distribution of compounds by their molecular masses."
+    ],
+    "synonyms": [
+      "imaging MS",
+      "I-MS",
+      "IMS"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000053"
+      ]
+    },
+    "label": "imaging mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000053",
+    "obo_id": "CHMO:0000053",
+    "in_subset": null,
+    "obo_definition_citation": null,
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "I-MS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      },
+      {
+        "name": "IMS",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001147": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001147",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and the 15N nuclei to which they are covalently bound. Only the magnetisation of the 15N nucleus is allowed to evolve."
+    ],
+    "synonyms": [
+      "1H-15N HSQC"
+    ],
+    "annotation": {
+      "created_by": [
+        "https://orcid.org/0000-0001-5985-7429"
+      ],
+      "creation_date": [
+        "2009-03-11T05:05:26Z"
+      ],
+      "id": [
+        "CHMO:0001147"
+      ]
+    },
+    "label": "1H\u201315N heteronuclear single quantum coherence",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0001147",
+    "obo_id": "CHMO:0001147",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and the 15N nuclei to which they are covalently bound. Only the magnetisation of the 15N nucleus is allowed to evolve.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000889": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000889",
+    "lang": "en",
+    "description": [
+      "A type of NMR spectroscopy where (J/scalar) couplings between 31P and 1H nuclei are cancelled by applying radio frequency radiation to saturate or otherwise manipulate the 1H spins such that no evolution of the coupling occurs."
+    ],
+    "synonyms": [
+      "31P{1H}-NMR spectroscopy",
+      "31P{1H}-NMR"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000889"
+      ]
+    },
+    "label": "proton-decoupled 31P nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0000889",
+    "obo_id": "CHMO:0000889",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of NMR spectroscopy where (J/scalar) couplings between 31P and 1H nuclei are cancelled by applying radio frequency radiation to saturate or otherwise manipulate the 1H spins such that no evolution of the coupling occurs.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000613": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000613",
+    "lang": "en",
+    "description": [
+      "this is what is usually meant nowadays by NMR.",
+      "Spectroscopy where the energy states of spin-active nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."
+    ],
+    "synonyms": [
+      "NMR spectrometry",
+      "NMR spectroscopy",
+      "NMR",
+      "nuclear magnetic resonance spectrometry",
+      "nuclear magnetic resonance spectroscopy",
+      "pulsed nuclear magnetic resonance spectrometry"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0000613"
+      ]
+    },
+    "label": "pulsed nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000613",
+    "obo_id": "CHMO:0000613",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of spin-active nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHEBI_36928": {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_36928",
+    "lang": "en",
+    "description": [],
+    "synonyms": [
+      "(13)6C",
+      "(13)C",
+      "carbon, isotope of mass 13",
+      "carbon-13 atom",
+      "carbon-13",
+      "carbon-13"
+    ],
+    "annotation": {
+      "charge": [
+        0.0
+      ],
+      "database_cross_reference": [
+        "cas:14762-74-4"
+      ],
+      "generalized_empirical_formula": [
+        "[13C]"
+      ],
+      "has_obo_namespace": [
+        "chebi_ontology"
+      ],
+      "id": [
+        "CHEBI:36928"
+      ],
+      "inchi_key_string": [
+        "OKTJSMMVPCPJKN-OUBTZVSYSA-N"
+      ],
+      "inchi_string": [
+        "InChI=1S/C/i1+1"
+      ],
+      "mass": [
+        "13.003"
+      ],
+      "monoisotopic_mass": [
+        "13.00335"
+      ],
+      "smiles_string": [
+        "[13C]"
+      ]
+    },
+    "label": "carbon-13 atom",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_36928",
+    "obo_id": "CHEBI:36928",
+    "in_subset": [
+      "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": [
+      {
+        "database": "cas",
+        "id": "14762-74-4",
+        "description": "cas",
+        "url": "https://commonchemistry.cas.org/detail?cas_rn=14762-74-4"
+      }
+    ],
+    "obo_synonym": [
+      {
+        "name": "carbon-13",
+        "scope": "hasExactSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "IUPAC",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(13)6C",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "(13)C",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "carbon, isotope of mass 13",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chemidplus",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "carbon-13 atom",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chemidplus",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "carbon-13",
+        "scope": "hasRelatedSynonym",
+        "type": null,
+        "xrefs": [
+          {
+            "database": null,
+            "id": "chebi",
+            "description": null,
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "carbon-13",
+        "scope": "hasRelatedSynonym",
+        "type": "IUPAC NAME",
+        "xrefs": [
+          {
+            "database": null,
+            "id": "iupac",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000482": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000482",
+    "lang": "en",
+    "description": [
+      "Spectrometry where the sample is ionised by electrospray ionization. The ions are then characterised by their mass-to-charge ratio and relative abundance."
+    ],
+    "synonyms": [
+      "ES-MS",
+      "ESI MS",
+      "ESI-MS",
+      "ESI-mass spectrometry",
+      "ESIMS",
+      "ESMS",
+      "MS (EI)",
+      "electrospray ionisation mass spectroscopy",
+      "electrospray ionization mass spectrometry",
+      "electrospray ionization mass spectroscopy",
+      "electrospray mass spectrometry"
+    ],
+    "annotation": {
+      "has_alternative_id": [
+        "FIX:0000079"
+      ],
+      "id": [
+        "CHMO:0000482"
+      ]
+    },
+    "label": "electrospray ionisation mass spectrometry",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000482",
+    "obo_id": "CHMO:0000482",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectrometry where the sample is ionised by electrospray ionization. The ions are then characterised by their mass-to-charge ratio and relative abundance.",
+        "oboXrefs": [
+          {
+            "database": "ISBN",
+            "id": "9780470516348",
+            "description": null,
+            "url": "https://www.worldcat.org/search?q=bn%3A9780470516348"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001148": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001148",
+    "lang": "en",
+    "description": [
+      "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and 13C nuclei which are 2 to 3 bonds removed."
+    ],
+    "synonyms": [
+      "13C-1H HMBC",
+      "1H-13C HMBC"
+    ],
+    "annotation": {
+      "created_by": [
+        "https://orcid.org/0000-0001-5985-7429"
+      ],
+      "creation_date": [
+        "2009-03-11T05:06:51Z"
+      ],
+      "database_cross_reference": [
+        "FIX:0001024"
+      ],
+      "id": [
+        "CHMO:0001148"
+      ]
+    },
+    "label": "1H\u201313C heteronuclear multiple bond coherence",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHMO_0001148",
+    "obo_id": "CHMO:0001148",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A type of heteronuclear NMR spectroscopy where a second frequency dimension is employed to disperse the signals and reveal correlations between protons and 13C nuclei which are 2 to 3 bonds removed.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0001024",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0001024"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0000595": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000595",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."
+    ],
+    "synonyms": [
+      "13C NMR spectroscopy",
+      "13C NMR",
+      "13C nuclear magnetic resonance spectrometry",
+      "13C-NMR spectrometry",
+      "13C-NMR spectroscopy",
+      "C-NMR",
+      "carbon NMR"
+    ],
+    "annotation": {
+      "database_cross_reference": [
+        "FIX:0000135"
+      ],
+      "id": [
+        "CHMO:0000595"
+      ]
+    },
+    "label": "13C nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000595",
+    "obo_id": "CHMO:0000595",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000135",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000135"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  }
+}

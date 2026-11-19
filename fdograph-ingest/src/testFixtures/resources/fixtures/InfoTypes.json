@@ -1,0 +1,902 @@
+{
+  "21.T11148/076759916209e5d62bd5": {
+    "identifier": "21.T11148/076759916209e5d62bd5",
+    "name": "KernelInformationProfile",
+    "description": "Handle to the Kernel Information type profile; serves as pointer to profile in DTR. Address of DTR federation expected to be global (common) knowledge. (context : KernelInformation)\n",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/3626040cadcac1571685",
+        "issuer": "DTR"
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "ORCID",
+          "name": "Ulrich Schwardmann, GWDG",
+          "details": "0000-0001-6337-8674"
+        }
+      ],
+      "creationDate": "2019-04-01T10:43:55.869Z",
+      "lastModificationDate": "2024-03-23T17:50:46.873Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "",
+        "value": "",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "KernelInformationProfile",
+        "identifier": "21.T11148/3626040cadcac1571685",
+        "representationsAndSemantics": [
+          {
+            "expression": "",
+            "value": "",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3626040cadcac1571685": {
+          "pattern": "^([0-9,A-Z,a-z])+(\\.([0-9,A-Z,a-z])+)*\\/([!-~])+$",
+          "type": "string",
+          "description": "Handle-Identifier-ASCII@21.T11148/3626040cadcac1571685"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "KernelInformationProfile@21.T11148/076759916209e5d62bd5",
+      "$ref": "#/definitions/21.T11148_3626040cadcac1571685"
+    }
+  },
+  "21.T11148/1a73af9e7ae00182733b": {
+    "identifier": "21.T11148/1a73af9e7ae00182733b",
+    "name": "contact",
+    "description": "A web-resolvable pointer to an institution or a person responsible for the digital object.",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Text",
+          "name": "Andreas Pfeil",
+          "details": "Andreas Pfeil, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2022-01-17T10:19:55.295Z",
+      "lastModificationDate": "2022-01-17T10:27:36.366Z"
+    },
+    "expectedUses": [
+      "Increases trust in the data, as there is someone who can be contacted if any questions about the data arise."
+    ],
+    "representationsAndSemantics": [
+      {
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "contact",
+        "identifier": "21.T11148/e0efc41346cda4ba84ca",
+        "representationsAndSemantics": [
+          {
+            "obligation": "Mandatory",
+            "repeatable": "Yes",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_e0efc41346cda4ba84ca": {
+          "pattern": "^http(s)?:(\\/\\/([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?$",
+          "type": "string",
+          "description": "URL@21.T11148/e0efc41346cda4ba84ca"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "digitalObjectLocation@21.T11148/b8457812905b83046284",
+      "$ref": "#/definitions/21.T11148_e0efc41346cda4ba84ca"
+    }
+  },
+  "21.T11148/1c699a5d1b4ad3ba4956": {
+    "identifier": "21.T11148/1c699a5d1b4ad3ba4956",
+    "name": "digitalObjectType",
+    "description": "Handle points to type definition in DTR for this type of object. Distinguishing metadata from data objects is a client decision within a particular usage context, which may to some extent rely on the digitalObjectType value provided. (context : KernelInformation)\n",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/3626040cadcac1571685",
+        "issuer": "DTR"
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "ORCID",
+          "name": "Ulrich Schwardmann, GWDG",
+          "details": "0000-0001-6337-8674"
+        }
+      ],
+      "creationDate": "2019-04-01T11:01:52.469Z",
+      "lastModificationDate": "2024-03-23T18:21:45.690Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "",
+        "value": "",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "digitalObjectType",
+        "identifier": "21.T11148/3626040cadcac1571685",
+        "representationsAndSemantics": [
+          {
+            "expression": "",
+            "value": "",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3626040cadcac1571685": {
+          "pattern": "^([0-9,A-Z,a-z])+(\\.([0-9,A-Z,a-z])+)*\\/([!-~])+$",
+          "type": "string",
+          "description": "Handle-Identifier-ASCII@21.T11148/3626040cadcac1571685"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "digitalObjectType@21.T11148/1c699a5d1b4ad3ba4956",
+      "$ref": "#/definitions/21.T11148_3626040cadcac1571685"
+    }
+  },
+  "21.T11148/29f92bd203dd3eaa5a1f": {
+    "identifier": "21.T11148/29f92bd203dd3eaa5a1f",
+    "name": "dateCreated",
+    "description": "Date/time of object creation. (context : KernelInformation)\n",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/3bfb2839a6967114bc3e",
+        "issuer": "DTR"
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "ORCID",
+          "name": "Ulrich Schwardmann, GWDG",
+          "details": "0000-0001-6337-8674"
+        }
+      ],
+      "creationDate": "2019-04-01T11:46:52.598Z",
+      "lastModificationDate": "2024-03-23T17:55:03.942Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "",
+        "value": "",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "dateCreated",
+        "identifier": "21.T11148/1f586ca9a6acbda92809",
+        "representationsAndSemantics": [
+          {
+            "expression": "",
+            "value": "",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_1f586ca9a6acbda92809": {
+          "pattern": "^([0-9]{4})(-)?([0][1-9]|1[0-2])(-)?([0-2][0-9]|3[0-1]) ([0-1][0-9]|2[0-3])(:)?([0-5][0-9])(:)?([0-5][0-9](\\.[0-9]*)?)( UTC)?$",
+          "type": "string",
+          "description": "date-time-handle-utc@21.T11148/1f586ca9a6acbda92809"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "dateCreated@21.T11148/29f92bd203dd3eaa5a1f",
+      "$ref": "#/definitions/21.T11148_1f586ca9a6acbda92809"
+    }
+  },
+  "21.T11148/2f314c8fe5fb6a0063a8": {
+    "identifier": "21.T11148/2f314c8fe5fb6a0063a8",
+    "name": "licenseURL",
+    "description": "URL referring to a license. E.g. https://www.apache.org/licenses/LICENSE-2.0, https://creativecommons.org/licenses/by-nd/4.0/legalcode",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Handle",
+          "name": "21.T11148/97a37cc7ae18266fd8e3",
+          "details": "Jan Schweikert, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2022-01-27T10:59:24.654Z",
+      "lastModificationDate": "2025-06-12T13:14:18.821Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "Format",
+        "value": "uri",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Both"
+      }
+    ],
+    "properties": [
+      {
+        "name": "licenseURL",
+        "identifier": "21.T11148/e0efc41346cda4ba84ca",
+        "representationsAndSemantics": [
+          {
+            "expression": "Format",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^http(s)?:(\\/\\/([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "licenseURL": {
+              "type": "string",
+              "pattern": "^http(s)?:(\\/\\/([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?$"
+            }
+          },
+          "required": [
+            "licenseURL"
+          ]
+        }
+      ],
+      "description": "URL referring to a license. E.g. https://www.apache.org/licenses/LICENSE-2.0, https://creativecommons.org/licenses/by-nd/4.0/legalcode",
+      "title": "Validation schema for type 'licenseURL' with the PID '21.T11148/2f314c8fe5fb6a0063a8'",
+      "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+  },
+  "21.T11148/397d831aa3a9d18eb52c": {
+    "identifier": "21.T11148/397d831aa3a9d18eb52c",
+    "name": "dateModified",
+    "description": "Last date/time of object modification. Mandatory if applicable. (context : KernelInformation)\n",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/3bfb2839a6967114bc3e",
+        "issuer": "DTR"
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "ORCID",
+          "name": "Ulrich Schwardmann, GWDG",
+          "details": "0000-0001-6337-8674"
+        }
+      ],
+      "creationDate": "2019-04-01T11:44:59.978Z",
+      "lastModificationDate": "2024-03-23T18:22:01.939Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "",
+        "value": "",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "dateModified",
+        "identifier": "21.T11148/3bfb2839a6967114bc3e",
+        "representationsAndSemantics": [
+          {
+            "expression": "",
+            "value": "",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3bfb2839a6967114bc3e": {
+          "pattern": "^([0-9]{4})-([0]?[1-9]|1[0-2])-([0-2][0-9]|3[0-1])(T([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9](.[0-9]*)?(Z|([+|-]([0-1][0-9]|2[0-3]):[0-5][0-9])){1}))$",
+          "type": "string",
+          "description": "date-time-rfc3339@21.T11148/3bfb2839a6967114bc3e"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "dateModified@21.T11148/397d831aa3a9d18eb52c",
+      "$ref": "#/definitions/21.T11148_3bfb2839a6967114bc3e"
+    }
+  },
+  "21.T11148/4fe7cde52629b61e3b82": {
+    "identifier": "21.T11148/4fe7cde52629b61e3b82",
+    "name": "isMetadataFor",
+    "description": "A PID pointing to another FAIR DO describing the digital object.",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "",
+          "name": "Andreas Pfeil",
+          "details": "Andreas Pfeil, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2022-01-17T10:35:18.605Z",
+      "lastModificationDate": "2022-01-17T10:35:18.605Z"
+    },
+    "expectedUses": [
+      "It offers the possibility to link related FDOs to each other, e.g., to build up a FDO graph easily. Furthermore, it allows to find data belonging to a metadata-focussed object. With regard to machine-actionability this property allows to decide, whether a sufficient amount of metadata is available in order to interpret associated data for a certain use case."
+    ],
+    "representationsAndSemantics": [
+      {
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "isMetadataFor",
+        "identifier": "21.T11148/3626040cadcac1571685",
+        "representationsAndSemantics": [
+          {
+            "obligation": "Mandatory",
+            "repeatable": "Yes",
+            "allowOmitSubsidiaries": "No"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3626040cadcac1571685": {
+          "pattern": "^([0-9,A-Z,a-z])+(\\.([0-9,A-Z,a-z])+)*\\/([!-~])+$",
+          "type": "string",
+          "description": "Handle-Identifier-ASCII@21.T11148/3626040cadcac1571685"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "isAbout@21.T11148/4c9677ebc4f407e500a8",
+      "$ref": "#/definitions/21.T11148_3626040cadcac1571685"
+    }
+  },
+  "21.T11148/6ae999552a0d2dca14d6": {
+    "identifier": "21.T11148/6ae999552a0d2dca14d6",
+    "name": "name",
+    "description": "The name the specimen is stored under, not it's identification according to an accepted scientific classification (although these can be the same).",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Text",
+          "name": "Alex Hardisty",
+          "details": "DiSSCo_User"
+        }
+      ],
+      "creationDate": "2021-02-25T10:13:09.628Z",
+      "lastModificationDate": "2021-02-25T11:15:01.967Z"
+    },
+    "properties": [
+      {
+        "dataType": "string",
+        "restrict": "\"maxlength\": 128"
+      }
+    ],
+    "validationSchema": {
+      "definitions": {},
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "type": "string",
+      "description": "name@21.T11148/6ae999552a0d2dca14d6",
+      "maxlength": 128
+    }
+  },
+  "21.T11148/7fdada5846281ef5d461": {
+    "identifier": "21.T11148/7fdada5846281ef5d461",
+    "name": "locationPreview/Sample",
+    "description": "A web-resolvable pointer to a preview, e.g., a low-resolution image or a few sample rows of an object.",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Handle",
+          "name": "21.T11148/97a37cc7ae18266fd8e3",
+          "details": "Jan Schweikert, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2022-01-27T10:35:58.054Z",
+      "lastModificationDate": "2022-01-27T11:01:50.964Z"
+    },
+    "properties": [
+      {
+        "name": "locationPreview",
+        "identifier": "21.T11148/e0efc41346cda4ba84ca"
+      }
+    ]
+  },
+  "21.T11148/a753134738da82809fc1": {
+    "identifier": "21.T11148/a753134738da82809fc1",
+    "name": "hadPrimarySource",
+    "description": "A primary source for a topic refers to something produced by some agent with direct experience and knowledge about the topic, at the time of the topic's study, without benefit from hindsight. (context : KernelInformation)\n",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/3626040cadcac1571685",
+        "issuer": "DTR"
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "ORCID",
+          "name": "Ulrich Schwardmann, GWDG",
+          "details": "0000-0001-6337-8674"
+        }
+      ],
+      "creationDate": "2019-04-01T10:49:33.875Z",
+      "lastModificationDate": "2024-03-23T18:22:33.995Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "",
+        "value": "",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "hadPrimarySource",
+        "identifier": "21.T11148/3626040cadcac1571685",
+        "representationsAndSemantics": [
+          {
+            "expression": "",
+            "value": "",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3626040cadcac1571685": {
+          "pattern": "^([0-9,A-Z,a-z])+(\\.([0-9,A-Z,a-z])+)*\\/([!-~])+$",
+          "type": "string",
+          "description": "Handle-Identifier-ASCII@21.T11148/3626040cadcac1571685"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "hadPrimarySource@21.T11148/a753134738da82809fc1",
+      "$ref": "#/definitions/21.T11148_3626040cadcac1571685"
+    }
+  },
+  "21.T11148/aafd5fb4c7222e2d950a": {
+    "identifier": "21.T11148/aafd5fb4c7222e2d950a",
+    "name": "dateCreatedRfc3339",
+    "description": "This datatype uses the same format as dateModified for a creation date. This makes implementation for clients easier, especially since this format is well supported by libraries.",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/3bfb2839a6967114bc3e",
+        "issuer": "DTR",
+        "details": "Format representing date and time, which is well supported by libraries."
+      },
+      {
+        "natureOfApplicability": "is_semantically_similar",
+        "name": "21.T11148/397d831aa3a9d18eb52c",
+        "issuer": "DTR",
+        "details": "dateModified. The semantix is similar, the syntax is even the same, which is the reason for this type."
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Text",
+          "name": "Andreas Pfeil",
+          "details": "Andreas Pfeil, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2020-07-31T11:33:01.010Z",
+      "lastModificationDate": "2020-10-06T14:42:56.013Z"
+    },
+    "expectedUses": [
+      "Use this to have the same date-time-format in your schemes for dateModified and dateCreated."
+    ],
+    "representationsAndSemantics": [
+      {
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "dateCreated",
+        "identifier": "21.T11148/3bfb2839a6967114bc3e",
+        "representationsAndSemantics": [
+          {
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3bfb2839a6967114bc3e": {
+          "pattern": "^([0-9]{4})-([0]?[1-9]|1[0-2])-([0-2][0-9]|3[0-1])(T([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9](.[0-9]*)?(Z|([+|-]([0-1][0-9]|2[0-3]):[0-5][0-9])){1}))$",
+          "type": "string",
+          "description": "date-time-rfc3339@21.T11148/3bfb2839a6967114bc3e"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "dateCreatedRfc3339@21.T11148/aafd5fb4c7222e2d950a",
+      "$ref": "#/definitions/21.T11148_3bfb2839a6967114bc3e"
+    }
+  },
+  "21.T11148/b8457812905b83046284": {
+    "identifier": "21.T11148/b8457812905b83046284",
+    "name": "digitalObjectLocation",
+    "description": "Pointer to the content object location (pointer to the DO). This may be in addition to a pointer to ahuman-readable landing page for the object. (context : KernelInformation)\n",
+    "standards": [
+      {
+        "natureOfApplicability": "depends",
+        "name": "21.T11148/e0efc41346cda4ba84ca",
+        "issuer": "DTR"
+      }
+    ],
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "ORCID",
+          "name": "Ulrich Schwardmann, GWDG",
+          "details": "0000-0001-6337-8674"
+        }
+      ],
+      "creationDate": "2019-04-01T11:23:54.626Z",
+      "lastModificationDate": "2024-03-23T17:51:19.578Z"
+    },
+    "representationsAndSemantics": [
+      {
+        "expression": "",
+        "value": "",
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "digitalObjectLocation",
+        "identifier": "21.T11148/e0efc41346cda4ba84ca",
+        "representationsAndSemantics": [
+          {
+            "expression": "",
+            "value": "",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_e0efc41346cda4ba84ca": {
+          "pattern": "^http(s)?:(\\/\\/([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?$",
+          "type": "string",
+          "description": "URL@21.T11148/e0efc41346cda4ba84ca"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "digitalObjectLocation@21.T11148/b8457812905b83046284",
+      "$ref": "#/definitions/21.T11148_e0efc41346cda4ba84ca"
+    }
+  },
+  "21.T11148/c085f1292d7d4a338d96": {
+    "identifier": "21.T11148/c085f1292d7d4a338d96",
+    "name": "wasGeneratedBy",
+    "description": "A PID pointing to an activity which generated a object.",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Handle",
+          "name": "21.T11148/97a37cc7ae18266fd8e3",
+          "details": "Jan Schweikert, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2022-01-27T12:56:17.352Z",
+      "lastModificationDate": "2022-01-27T12:57:50.189Z"
+    },
+    "properties": [
+      {
+        "name": "wasGeneratedBy",
+        "identifier": "21.T11148/3626040cadcac1571685"
+      }
+    ]
+  },
+  "21.T11148/d0773859091aeb451528": {
+    "identifier": "21.T11148/d0773859091aeb451528",
+    "name": "hasMetadata",
+    "description": "One or more PID(s) referring to related FAIR DOs providing metadata\nfor the digital object.",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Text",
+          "name": "Andreas Pfeil",
+          "details": "Andreas Pfeil, Karlsruhe Institute of Technology"
+        }
+      ],
+      "creationDate": "2022-01-17T10:27:04.018Z",
+      "lastModificationDate": "2022-01-17T10:27:04.018Z"
+    },
+    "expectedUses": [
+      "It offers the possibility to link related FDOs to each other, e.g., to build up a FDO graph easily. Furthermore, it allows to\nidentify metadata describing a data-focussed object. With regard to machine-actionability this property\nallows to decide, whether a sufficient amount of metadata is available in order to interpret associated\ndata for a certain use case."
+    ],
+    "representationsAndSemantics": [
+      {
+        "subSchemaRelation": "denyAdditionalProperties",
+        "allowAbbreviatedForm": "Yes"
+      }
+    ],
+    "properties": [
+      {
+        "name": "hasMetadata",
+        "identifier": "21.T11148/3626040cadcac1571685",
+        "representationsAndSemantics": [
+          {
+            "obligation": "Mandatory",
+            "repeatable": "Yes",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ],
+    "validationSchema": {
+      "definitions": {
+        "21.T11148_3626040cadcac1571685": {
+          "pattern": "^([0-9,A-Z,a-z])+(\\.([0-9,A-Z,a-z])+)*\\/([!-~])+$",
+          "type": "string",
+          "description": "Handle-Identifier-ASCII@21.T11148/3626040cadcac1571685"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "description": "isAbout@21.T11148/4c9677ebc4f407e500a8",
+      "$ref": "#/definitions/21.T11148_3626040cadcac1571685"
+    }
+  },
+  "21.T11148/f3f0cbaa39fa9966b279": {
+    "identifier": "21.T11148/f3f0cbaa39fa9966b279",
+    "name": "identifier",
+    "description": "An attribute to provide an identifier for an entry in a data storage system.",
+    "provenance": {
+      "contributors": [
+        {
+          "identifiedUsing": "Text",
+          "name": "Nicolas Blumenr\u00f6hr",
+          "details": "KIT"
+        }
+      ],
+      "creationDate": "2024-01-09T11:01:17.377Z",
+      "lastModificationDate": "2024-05-07T11:15:50.327Z"
+    },
+    "properties": [
+      {
+        "name": "identifier",
+        "identifier": "21.T11148/3df63b7acb0522da685d",
+        "representationsAndSemantics": [
+          {
+            "expression": "Character Set",
+            "obligation": "Mandatory",
+            "repeatable": "No",
+            "allowOmitSubsidiaries": "Yes"
+          }
+        ]
+      }
+    ]
+  },
+  "21.T11969/7a19f6d5c8e63dd6bfcb": {
+    "Identifier": "21.T11969/7a19f6d5c8e63dd6bfcb",
+    "name": "NMR_Method",
+    "description": "The value is a URL pointing to a term in the CHMO ontology. The referenced term MUST be a child of CHMO:0000613.",
+    "provenance": {
+      "contributors": [
+        {
+          "Name": "Maximilian Inckmann",
+          "ORCID": "https://orcid.org/0009-0005-2800-4833"
+        }
+      ],
+      "creationDate": "2024-11-19T13:21:40.275Z",
+      "lastModificationDate": "2024-11-19T13:21:40.275Z"
+    },
+    "ExpectedUse": "NMR spectroscopy",
+    "Schema": {
+      "Type": "Object",
+      "Properties": [
+        {
+          "Name": "NMR_Method",
+          "Title": "NMR Method",
+          "Type": "21.T11969/dcb599b8da92b88b5364",
+          "Properties": {
+            "Cardinality": "1",
+            "extractProperties": true
+          }
+        }
+      ]
+    }
+  },
+  "21.T11969/8710d753ad10f371189b": {
+    "Identifier": "21.T11969/8710d753ad10f371189b",
+    "name": "landingPageLocation",
+    "description": "This URL points to a human-readable landing page for the bitstream of the FAIR-DO. It DOES NOT replace the digitalObjectLocation which points to the actual bitstream (i.e., some metadata file).",
+    "provenance": {
+      "contributors": [
+        {
+          "Name": "Maximilian Inckmann",
+          "ORCID": "https://orcid.org/0009-0005-2800-4833"
+        }
+      ],
+      "creationDate": "2025-01-31T10:10:10.823Z",
+      "lastModificationDate": "2025-01-31T14:44:45.476Z"
+    },
+    "ExpectedUse": "pointer to a human-readable resource that describes the digitalObjectLocation (i.e., webpage, README file)",
+    "Schema": {
+      "Type": "Object",
+      "Properties": [
+        {
+          "Name": "landingPageLocation",
+          "Type": "21.T11969/e0efc41346cda4ba84ca",
+          "Properties": {
+            "Cardinality": "1",
+            "extractProperties": true
+          }
+        }
+      ]
+    }
+  },
+  "21.T11969/b736c3898dd1f6603e2c": {
+    "Identifier": "21.T11969/b736c3898dd1f6603e2c",
+    "name": "resourceType",
+    "description": "The general type of a resource. Inherits from 21.T11969/a00985b98dac27bd32f8",
+    "versioning": {
+      "previousVersion": "21.T11969/a00985b98dac27bd32f8"
+    },
+    "provenance": {
+      "contributors": [
+        {
+          "Name": "Maximilian Inckmann",
+          "ORCID": "https://orcid.org/0009-0005-2800-4833"
+        }
+      ],
+      "creationDate": "2025-01-31T14:30:18.073Z",
+      "lastModificationDate": "2025-01-31T14:32:57.349Z"
+    },
+    "ExpectedUse": "Describe the resource/bitstream of a FAIR-DO",
+    "Aliases": [
+      "21.T11969/a00985b98dac27bd32f8"
+    ],
+    "Schema": {
+      "Type": "Enum",
+      "Properties": [
+        {
+          "Property": "String Enum",
+          "Value": [
+            "Audiovisual",
+            "Book",
+            "BookChapter",
+            "Collection",
+            "ComputationalNotebook",
+            "ConferencePaper",
+            "ConferenceProceeding",
+            "DataPaper",
+            "Dataset",
+            "Dissertation",
+            "Event",
+            "Image",
+            "InteractiveResource",
+            "Journal",
+            "JournalArticle",
+            "Model",
+            "Other",
+            "OutputManagementPlan",
+            "PeerReview",
+            "PhysicalObject",
+            "Preprint",
+            "Project",
+            "Report",
+            "Repository",
+            "Sample",
+            "Service",
+            "Software",
+            "Sound",
+            "SourceCode",
+            "Standard",
+            "Study",
+            "Text",
+            "Workflow"
+          ]
+        }
+      ]
+    }
+  },
+  "21.T11969/d15381199a44a16dc88d": {
+    "Identifier": "21.T11969/d15381199a44a16dc88d",
+    "name": "Compound",
+    "provenance": {
+      "contributors": [
+        {
+          "Name": "Maximilian Inckmann",
+          "ORCID": "https://orcid.org/0009-0005-2800-4833"
+        }
+      ],
+      "creationDate": "2024-11-19T16:01:45.023Z",
+      "lastModificationDate": "2024-11-19T16:03:33.317Z"
+    },
+    "ExpectedUse": "chemistry, spectroscopy, material science, NMR spectroscopy",
+    "Aliases": [
+      "Molecule"
+    ],
+    "Schema": {
+      "Type": "Object",
+      "subCond": "oneOf",
+      "Properties": [
+        {
+          "Name": "Molar_Mass",
+          "Title": "Molar mass",
+          "Type": "21.T11969/6c4d3deac9a49b65886a",
+          "Properties": {
+            "Cardinality": "0 - 1"
+          }
+        },
+        {
+          "Name": "ChEBI-Term_URL",
+          "Title": "URL of a term in the ChEBI ontology",
+          "Description": "This is a URL of a term in the ChEBI ontology. It MUST be a leaf of molecular entity (CHEBI:23367).",
+          "Type": "21.T11969/2d73f89f4c5b50db60b4",
+          "Properties": {
+            "Cardinality": "0 - 1"
+          }
+        },
+        {
+          "Name": "PubChem-Compound_URL",
+          "Title": "PubChem  compound URL",
+          "Description": "This is a URL of a compound in PubChem.",
+          "Type": "21.T11969/f9cb9b53273ce0da7739",
+          "Properties": {
+            "Cardinality": "0 - 1"
+          }
+        }
+      ]
+    }
+  }
+}

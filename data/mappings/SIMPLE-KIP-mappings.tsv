@@ -1,0 +1,25 @@
+#curie_map:
+#   hdl: https://hdl.handle.net/
+#   orcid: https://orcid.org/
+#   semapv: https://w3id.org/semapv/vocab/
+#mapping_set_id: https://gitlab.kit.edu/kit/scc/dem/dem-students/moritzb/fdo-graph/mappings/simple-kip
+#mapping_set_description: "Manually curated alignment of the unregistered attribute types carried by fdomoment records with registered DTR information types. See SIMPLE-KIP-mappings.md for rationale and limitations."
+#license: https://creativecommons.org/licenses/by/4.0/
+#mapping_date: '2026-08-13'
+#mapping_tool: Claude Opus 5
+#creator_id:
+#  - orcid:0000-0003-4982-7642
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	author_id	mapping_date
+hdl:0.SIMPLE/PROFILE	profile	skos:exactMatch	hdl:21.T11148/076759916209e5d62bd5	KernelInformationProfile	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/SOFTWARE_LOCATION	software location	skos:broadMatch	hdl:21.T11148/b8457812905b83046284	digitalObjectLocation	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/README_LOCATION	readme location	skos:broadMatch	hdl:21.T11148/8710d753ad10f371189b	landingPageLocation	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/SOFTWARE_LICENSE	software license	skos:broadMatch	hdl:21.T11148/2f314c8fe5fb6a0063a8	licenseURL	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/DOI	doi	skos:broadMatch	hdl:21.T11148/f3f0cbaa39fa9966b279	identifier	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/DOI	doi	skos:exactMatch	hdl:21.T11148/d93427e3c56173e9dc08	DOI-Identifier-General	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/PUBLICATION_TITLE	publication title	skos:broadMatch	hdl:21.T11148/6ae999552a0d2dca14d6	name	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/PUBLICATION_TITLE	publication title	skos:exactMatch	hdl:21.T11148/ec5125d411135ed263de	title	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/PUBLICATION_CREATOR	publication creator	skos:broadMatch	hdl:21.T11148/1a73af9e7ae00182733b	contact	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/PUBLICATION_CREATOR	publication creator	skos:exactMatch	hdl:21.T11148/ea90164e1100545621e4	creator	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/OWNER	owner	skos:broadMatch	hdl:21.T11148/1a73af9e7ae00182733b	contact	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:0.SIMPLE/HELMHOLTZ_RESEARCH_FIELD	helmholtz research field	skos:broadMatch	hdl:21.T11148/b415e16fbe4ca40f2270	topic	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13
+hdl:version	version	skos:exactMatch	hdl:21.T11148/c692273deb2772da307f	version	semapv:ManualMappingCuration	https://orcid.org/0000-0003-4982-7642	2026-08-13

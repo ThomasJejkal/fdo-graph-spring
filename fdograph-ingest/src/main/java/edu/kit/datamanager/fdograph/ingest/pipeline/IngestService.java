@@ -1,0 +1,250 @@
+package edu.kit.datamanager.fdograph.ingest.pipeline;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Stream;
+
+import edu.kit.datamanager.fdograph.core.graph.GraphSchema;
+import edu.kit.datamanager.fdograph.core.graph.GraphWriter;
+import edu.kit.datamanager.fdograph.core.model.Attr;
+import edu.kit.datamanager.fdograph.core.model.Mapping;
+import edu.kit.datamanager.fdograph.ingest.IngestProperties;
+import edu.kit.datamanager.fdograph.ingest.enrich.ValueEnricher;
+import edu.kit.datamanager.fdograph.ingest.http.HandleApi;
+import edu.kit.datamanager.fdograph.ingest.pipeline.Stores.ValueEntry;
+import edu.kit.datamanager.fdograph.ingest.sssom.SssomReader;
+import edu.kit.datamanager.fdograph.ingest.store.Gatherer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+/** The four steps: read the inputs, gather what the stores hold on them, enrich, write. */
+@Service
+public class IngestService {
+
+    private static final Logger log = LoggerFactory.getLogger(IngestService.class);
+
+    static final String RECORDS = "Records";
+    static final String INFO_TYPES = "InfoTypes";
+    /** The handle API takes the parallelism. */
+    static final int RECORD_THREADS = 100;
+
+    public static final Set<String> TARGETS = Set.of("clear", "fdos", "mappings");
+    public static final List<String> DEFAULT_TARGETS = List.of("fdos", "mappings");
+
+    private final IngestProperties properties;
+    private final Gatherer gatherer;
+    private final HandleApi handleApi;
+    private final List<ValueEnricher> enrichers;
+    private final GraphSchema schema;
+    private final GraphWriter writer;
+
+    public IngestService(
+            IngestProperties properties,
+            Gatherer gatherer,
+            HandleApi handleApi,
+            List<ValueEnricher> enrichers,
+            GraphSchema schema,
+            GraphWriter writer) {
+        this.properties = properties;
+        this.gatherer = gatherer;
+        this.handleApi = handleApi;
+        // kept sorted: the first enricher to match a value is the one that gets it
+        this.enrichers = enrichers.stream().sorted(Comparator.comparing(ValueEnricher::name)).toList();
+        this.schema = schema;
+        this.writer = writer;
+    }
+
+    /**
+     * Entry point for ingest process. It will clear the database (optional), create indices, and ingest FDOs and/or
+     * mappings. Finally, the method will wait for all changes to be applied such that the graph is ready for queries
+     * afterward.
+     *
+     * @param targets The list of target action, i.e., CL switches of operations to be performed.
+     * @param scale The scaling factor for corpus upscaling (testing only, default: 1)
+     */
+    public void run(List<String> targets, int scale) {
+        //clear entire database (only supported for desktop or enterprise version)
+        if (targets.contains("clear")) {
+            schema.clearDatabase();
+        }
+
+        //prepare constraints and fulltext indices before starting
+        schema.createIndices();
+        //check for fdos CL switch
+        if (targets.contains("fdos")) {
+            var scaled = prepareFdos(scale);
+            writer.ingestFdos(scaled.pids(), scaled.records(), scaled.enrichment());
+        }
+        //check for mappings CL switch
+        if (targets.contains("mappings")) {
+            var scaled = prepareMappings(scale);
+            writer.writeMappings(scaled.mappings(), scaled.enrichment());
+        }
+        //wait for operations to be finished
+        schema.awaitIndexes();
+    }
+
+    //FDO PREPARATION
+
+    /**
+     * Perform the entire preparation workflow for FDOs, i.e., reading PIDs, PID records, and enrichment.
+     *
+     * @param scale The scaling factor for upscaling the FDO corpus (testing only, default: 1)
+     *
+     * @return The read FDOs.
+     */
+    private Scaler.ScaledFdos prepareFdos(int scale) {
+        var pids = readFdoPids();
+        var stores = gatherFdoData(pids);
+        log.info("Read {} FDOs", pids.size());
+        return Scaler.scaleFdos(pids, stores.records(), Enriching.enrichFdos(pids, stores), scale);
+    }
+
+    /**
+     * Read all FDO pids from all files in the pid folder. The function expects files with one pid per line.
+     *
+     * @return A list of PIDs as string.
+     */
+    private List<String> readFdoPids() {
+        var pids = new LinkedHashSet<String>();
+        Path dir = properties.fdoPidsDir();
+        try (Stream<Path> files = Files.list(dir)) {
+            for (Path file : files.filter(path -> path.toFile().isFile()).sorted().toList()) {
+                Files.readAllLines(file).stream().map(String::strip).filter(line -> !line.isEmpty()).forEach(pids::add);
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot read FDO PIDs in " + dir, e);
+        }
+        return new ArrayList<>(pids);
+    }
+
+    /**
+     * Gather phase for FDOs, i.e., use the gatherer resolve the provided PIDs and obtain the PID record. If the
+     * record was already fetched, it is loaded from cache. Finally, records, types, and values are returned
+     * separately in a Stores object for later reuse.
+     *
+     * @param fdoPids The list of PIDs read from file.
+     *
+     * @return The Stores object holding records, types, and values.
+     */
+    private Stores gatherFdoData(List<String> fdoPids) {
+        //obtain map with pid and list of type-value-pairs as 2-element lists
+        Map<String, Object> raw = gatherer.gather(RECORDS, fdoPids,
+                pid -> handleApi.fetchRecord(pid).stream().map(a -> List.of(a.infoType(), a.value())).toList(),
+                RECORD_THREADS);
+        var records = new LinkedHashMap<String, List<Attr>>();
+        var types = new LinkedHashSet<String>();
+        var values = new LinkedHashSet<String>();
+        //process raw results
+        raw.forEach((pid, pairs) -> {
+            //transform to Attr list
+            var attrs = new ArrayList<Attr>();
+            for (Object pair : (List<?>) pairs) {
+                var cells = (List<?>) pair;
+                var type = (String) cells.get(0);
+                var value = (String) cells.get(1);
+                types.add(type);
+                values.add(value);
+                attrs.add(new Attr(type, value));
+            }
+            //Store Attr list as record
+            records.put(pid, attrs);
+        });
+        //return cached records, types, and values. Before, enrich types and values.
+        return new Stores(records, gatherInfoTypes(types), gatherValues(values));
+    }
+
+    /**
+     * Read all types provided as list of PIDs as strings.
+     *
+     * @param types The list of type pids.
+     *
+     * @return A map of type pids as keys and the type definition as value.
+     */
+    @SuppressWarnings("unchecked")
+    private Map<String, Map<String, Object>> gatherInfoTypes(Set<String> types) {
+        var entries = new LinkedHashMap<String, Map<String, Object>>();
+        gatherer.gather(INFO_TYPES, types, handleApi::fetchInfoType, 4)
+                .forEach((term, entry) -> entries.put(term, (Map<String, Object>) entry));
+        return entries;
+    }
+
+    /** Enrich values after raw gathering. */
+    @SuppressWarnings("unchecked")
+    Map<String, ValueEntry> gatherValues(Set<String> values) {
+        var gathered = new LinkedHashMap<String, ValueEntry>();
+        for (ValueEnricher enricher : enrichers) {
+            System.out.println("ENRICH VALUE " + enricher.name() );
+            System.out.println("VALS "+ values);
+            //Walk though all values and check if a) the value was not handled yet (not in gathered) and b) that the
+            //current enricher supports the value (match namespace, i.e., starts with URL prefix)
+            var claimed = values.stream()
+                    .filter(value -> !gathered.containsKey(value) && enricher.matches(value))
+                    .toList();
+            gatherer.gather(enricher.name(), claimed, enricher::fetch, enricher.threads())
+                    .forEach((value, entry) ->
+                            gathered.put(value, new ValueEntry(enricher, (Map<String, Object>) entry)));
+        }
+        return gathered;
+    }
+
+    //MAPPING PREPARATION
+
+    /**
+     * Prepare SSSOM mappings for being written to the graph. The function reads all mappings from file(s), obtains
+     * involved subjects and objects as well as the mapping authors and scales the mapping optionally.
+     *
+     * @param scale The scaling factor.
+     *
+     * @return The scaled mappings.
+     */
+    public Scaler.ScaledMappings prepareMappings(int scale) {
+        var mappings = readMappings();
+        var stores = gatherMappingData(mappings);
+        log.info("Read {} mappings", mappings.size());
+        return Scaler.scaleMappings(mappings, Enriching.enrichMappings(mappings, stores), scale);
+    }
+
+    /**
+     *  Read all SSSOM mappings from the mapping folder. It will look for .tsv files and read them using the
+     *  SssomReader implementation.
+     *
+     * @return A list of found mappings.
+     */
+    private List<Mapping> readMappings() {
+        return SssomReader.readDirectory(properties.mappingsDir());
+    }
+
+    /**
+     * Obtain mapping types, i.e., subjects and objects, as well as mapping authors.
+     *
+     * @param mappings The list of read mappings.
+     *
+     * @return A Stores object holding types and authors.
+     */
+    private Stores gatherMappingData(List<Mapping> mappings) {
+        var types = new LinkedHashSet<String>();
+        var authors = new LinkedHashSet<String>();
+        for (Mapping mapping : mappings) {
+            for (var curie : List.of(mapping.subject(), mapping.object())) {
+                if (curie.isHandle()) {
+                    types.add(curie.name());
+                }
+            }
+            authors.add(mapping.author());
+        }
+        // a mapping has no records of its own; its authors are the values to enrich
+        return new Stores(Map.of(), gatherInfoTypes(types), gatherValues(authors));
+    }
+
+}

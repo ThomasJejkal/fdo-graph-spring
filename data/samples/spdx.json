@@ -1,0 +1,181 @@
+{
+  "https://spdx.org/licenses/CC-BY-SA-4.0.json": {
+    "isDeprecatedLicenseId": false,
+    "isFsfLibre": true,
+    "name": "Creative Commons Attribution Share Alike 4.0 International",
+    "licenseId": "CC-BY-SA-4.0",
+    "crossRef": [
+      {
+        "match": "false",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T20:54:24Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+    ],
+    "isOsiApproved": false
+  },
+  "https://spdx.org/licenses/AGPL-3.0.json": {
+    "isDeprecatedLicenseId": true,
+    "isFsfLibre": true,
+    "standardLicenseHeaderTemplate": "Copyright (C) <<var;name=\"copyright\";original=\"[year] [name of author]\";match=\".+\">> This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details. You should have received a copy of the GNU Affero General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.",
+    "name": "GNU Affero General Public License v3.0",
+    "licenseId": "AGPL-3.0",
+    "standardLicenseHeader": "Copyright (C) [year] [name of author] This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details. You should have received a copy of the GNU Affero General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.",
+    "crossRef": [
+      {
+        "match": "N/A",
+        "url": "https://opensource.org/licenses/AGPL-3.0",
+        "isValid": true,
+        "isLive": false,
+        "timestamp": "2026-02-20T20:53:54Z",
+        "isWayBackLink": false,
+        "order": 1
+      },
+      {
+        "match": "N/A",
+        "url": "https://www.gnu.org/licenses/agpl.txt",
+        "isValid": true,
+        "isLive": false,
+        "timestamp": "2026-02-20T20:54:24Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://www.gnu.org/licenses/agpl.txt",
+      "https://opensource.org/licenses/AGPL-3.0"
+    ],
+    "isOsiApproved": true,
+    "standardLicenseHeaderHtml": "\n      Copyright (C) <var class=\"replaceable-license-text\"><span title=\"can be replaced with the pattern .+\"> [year] [name of author]</span></var>\n      This program is free software: you can redistribute it and/or modify it\n      under the terms of the GNU Affero General Public License as published\n      by the Free Software Foundation, version 3. This program is distributed\n      in the hope that it will be useful, but WITHOUT ANY WARRANTY; without\n      even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR\n      PURPOSE. See the GNU Affero General Public License for more details.\n      You should have received a copy of the GNU Affero General Public License\n      along with this program. If not, see\n      &lt;https://www.gnu.org/licenses/&gt;.\n    ",
+    "deprecatedVersion": "3.0"
+  },
+  "https://spdx.org/licenses/CC-BY-NC-SA-4.0.json": {
+    "isDeprecatedLicenseId": false,
+    "name": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+    "licenseId": "CC-BY-NC-SA-4.0",
+    "crossRef": [
+      {
+        "match": "false",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T20:56:42Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"
+    ],
+    "isOsiApproved": false
+  },
+  "https://spdx.org/licenses/CC-BY-4.0.json": {
+    "isDeprecatedLicenseId": false,
+    "isFsfLibre": true,
+    "name": "Creative Commons Attribution 4.0 International",
+    "licenseId": "CC-BY-4.0",
+    "crossRef": [
+      {
+        "match": "false",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T21:03:35Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/licenses/by/4.0/legalcode"
+    ],
+    "isOsiApproved": false
+  },
+  "https://spdx.org/licenses/CC-BY-NC-4.0.json": {
+    "isDeprecatedLicenseId": false,
+    "isFsfLibre": false,
+    "name": "Creative Commons Attribution Non Commercial 4.0 International",
+    "licenseId": "CC-BY-NC-4.0",
+    "crossRef": [
+      {
+        "match": "false",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T20:59:23Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/licenses/by-nc/4.0/legalcode"
+    ],
+    "isOsiApproved": false
+  },
+  "https://spdx.org/licenses/CC0-1.0.json": {
+    "isDeprecatedLicenseId": false,
+    "isFsfLibre": true,
+    "name": "Creative Commons Zero v1.0 Universal",
+    "licenseId": "CC0-1.0",
+    "crossRef": [
+      {
+        "match": "true",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T20:55:36Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    ],
+    "isOsiApproved": false
+  },
+  "https://spdx.org/licenses/CC-BY-NC-ND-4.0.json": {
+    "isDeprecatedLicenseId": false,
+    "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+    "licenseId": "CC-BY-NC-ND-4.0",
+    "crossRef": [
+      {
+        "match": "true",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T21:02:29Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode"
+    ],
+    "isOsiApproved": false
+  },
+  "https://spdx.org/licenses/CC-BY-3.0-IGO.json": {
+    "isDeprecatedLicenseId": false,
+    "name": "Creative Commons Attribution 3.0 IGO",
+    "licenseId": "CC-BY-3.0-IGO",
+    "crossRef": [
+      {
+        "match": "true",
+        "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+        "isValid": true,
+        "isLive": true,
+        "timestamp": "2026-02-20T20:53:21Z",
+        "isWayBackLink": false,
+        "order": 0
+      }
+    ],
+    "seeAlso": [
+      "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+    ],
+    "isOsiApproved": false
+  }
+}

@@ -1,0 +1,89 @@
+@prefix hdo: <https://purls.helmholtz-metadaten.de/hob/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix schema: <https://schema.org/> .
+
+<https://hdl.handle.net/21.11152/5FF0D837-2F9E-43D9-A1BF-E44DE71174E5> hdo:HDO_00006065 "21.T11148/631080d008dfbf1ec49e" ;
+    hdo:HDO_00006077 "{ \"sha256sum\": \"2d70d918cb29cb4d2dd7b4019d2aa4e53850c9ffe3dd9d5916dce93a653d000e\" }" ;
+    hdo:HDO_00006080 "21.T11148/fe078f6951993ca0b829" ;
+    schema:contentUrl <https://bmrb.io/ftp/pub/bmrb/entry_lists/xml/bmr1543.xml.gz> ;
+    schema:dateCreated "1995-07-31T00:00:00.000000Z" ;
+    schema:dateModified "1996-03-25T00:00:00.000000Z" ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/deed.en> .
+
+<https://hdl.handle.net/21.11152/6F30C627-D994-4A1B-96C2-69DD54B4E991> hdo:HDO_00006065 "21.T11148/1feb74c5d5614646ba67" ;
+    hdo:HDO_00006069 "21.11152/a296e244-2f53-4b49-bbaa-682e707db375" ;
+    hdo:HDO_00006077 "{'md5sum': 'dd7060231605b0558262d2e7e68c24aa'}" ;
+    schema:contactPoints orcid:0009-0007-0235-4995 ;
+    schema:contentUrl <https://b2share.eudat.eu/>,
+        <https://b2share.eudat.eu/api/files/aeb2c0c5-38dd-4863-ba3a-c075e7a658dd/Phantom_E48_P1_EnIm1.dcm> ;
+    schema:dateCreated "2023-06-21T00:00:00+00:00" ;
+    schema:license <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:version "1.0.0" .
+
+<https://hdl.handle.net/21.T11981/0548168f-bfb7-4e40-8c64-1005c43b0818> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/cac1e82e-6329-4f52-9e34-626432298964> ;
+    hdo:HDO_00006079 <https://www.chemotion-repository.net/images/samples/33d62d7a326d55fd8f6ef9ee373072d3b25ba8d2149cc83eb438e095c47c2790b60e977027b71755499b3d348a8481265f95411f81f6aae2f97df2b67715343d.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contactPoints orcid:0009-0001-1848-7836 ;
+    schema:contentUrl <https://dx.doi.org/10.14272/SVEUVITYHIHZQE-UHFFFAOYSA-N/CHMO0000599> ;
+    schema:dateCreated "2024-11-04T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-4.0.json> .
+
+<https://hdl.handle.net/21.T11981/0784eb11-eacb-4acf-a1c4-4510024a6a34> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/b99f80d6-a7f7-41d6-8cc3-ea34c102c48c> ;
+    hdo:HDO_00006079 <https://www.chemotion-repository.net/images/samples/c0c6fa21ddfd0caa465d976db0618b8e386cb170f1a2062b77d6defedf380bf807034dcad8920664f2df01739bdfde7aae89b601704740c843f4e4d1e6d493e0.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contentUrl <https://dx.doi.org/10.14272/ZRSIZLVHDLEVQU-FMQUCBEESA-N/CHMO0000593> ;
+    schema:dateCreated "2021-07-11T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-SA-4.0.json> .
+
+<https://hdl.handle.net/21.T11981/0edf22f7-5975-4490-945d-c66ad0887224> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/97db599e-c505-4088-b56a-cf6670d77cee> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contentUrl <https://dx.doi.org/10.14272/INTPXIXJROVMGO-LFIBNONCSA-N/Mass/EI.1> ;
+    schema:dateCreated "2014-09-25T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-SA-4.0.json> .
+
+<https://hdl.handle.net/21.T11981/b2e698b4-54eb-4172-8c4a-9a3dcdf25651> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/06e873d1-5d5e-4a77-ac88-966127d93cc1> ;
+    hdo:HDO_00006079 <https://www.chemotion-repository.net/images/samples/4c02e876b3f64722dc94d6e3e780887edbab1c92b3267a9ce5b0406008dfb5ec044672eb6cfe3745b481e2c2099a67478b9657c7998234f7cd40da1a26a62c14.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contactPoints orcid:0000-0001-9279-1476 ;
+    schema:contentUrl <https://dx.doi.org/10.14272/GCSOCNSAUQLHSB-UHFFFAOYSA-N/CHMO0000630> ;
+    schema:dateCreated "2022-01-10T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-SA-4.0.json> .
+
+<https://hdl.handle.net/21.T11981/bc836580-7b46-4b8b-9170-e1c3e9572f9e> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/c06f5c6c-c497-44f4-9205-4b248edea27c> ;
+    hdo:HDO_00006079 <https://www.chemotion-repository.net/images/samples/56fc3b7a23b1b9a2de2cbb0d8588210d246810c4d0b577e7ae1bf43c5fec3378945fefb7f58f92be1d93598d41a92d95888065750b715d5e1241c3001f7c8d91.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contactPoints orcid:0000-0003-0466-3656 ;
+    schema:contentUrl <https://dx.doi.org/10.14272/LNOKIIDFJHLSLH-UHFFFAOYSA-N/CHMO0000630> ;
+    schema:dateCreated "2022-09-15T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-SA-4.0.json> .
+
+<https://hdl.handle.net/21.T11981/cd16a372-8e02-4f99-8da4-62051fa74916> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/19975087-246e-4021-b7fe-a25d885edd4a> ;
+    hdo:HDO_00006079 <https://s3.uni-jena.de/nmrxiv-public/projects/7ac22eee-2fd0-4db5-8ec6-0548740fbb7d/02efe5fe-16d9-41ce-ae11-db86820b453c/2.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contentUrl <https://dx.doi.org/10.57992/nmrxiv.p21.s103.d568> ;
+    schema:dateCreated "2023-11-22T23:07:29+00:00" ;
+    schema:dateModified "2023-11-23T22:54:04+00:00" .
+
+<https://hdl.handle.net/21.T11981/e4317c94-d9a0-4363-a2cc-db1e96011c22> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/73c162e2-d1a7-48ae-9d6b-39c1630440da> ;
+    hdo:HDO_00006079 <https://www.chemotion-repository.net/images/samples/e614ef5d94845408e78ee57f2b8582b457d4345e9dbf395c38d2ee218edee87f9cd41fe1f2cb4c8ab4d9c8c6e141e18622e11d6e3428e937be5e55c858fd7b89.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contentUrl <https://dx.doi.org/10.14272/QKHPYPUCYCZMQU-WTFXTOSCSA-N/CHMO0000595> ;
+    schema:dateCreated "2020-02-11T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-SA-4.0.json> .
+
+<https://hdl.handle.net/21.T11981/fe2f78ca-f796-4872-b483-2745ca8b3cba> hdo:HDO_00006065 "21.T11148/b9b76f887845e32d29f7" ;
+    hdo:HDO_00006069 <https://hdl.handle.net/21.T11981/4e74bf28-f863-49ce-9698-94be7f1111fc> ;
+    hdo:HDO_00006079 <https://www.chemotion-repository.net/images/samples/c6e896c8fa149b45f70bcc00c4282255e79ea6b1f5544ae8620fb5e621c42c57b792df3040d5d23013a1b0f33f8d6a995e8f469f021e9761f3fc4800d86a0c06.svg> ;
+    hdo:HDO_00006080 "21.T11148/ca9fd0b2414177b79ac2" ;
+    schema:contactPoints orcid:0000-0001-9302-7146 ;
+    schema:contentUrl <https://dx.doi.org/10.14272/USJQBBWAVFLWBI-UHFFFAOYSA-N/CHMO0000593> ;
+    schema:dateCreated "2023-02-07T00:00:00" ;
+    schema:license <https://spdx.org/licenses/CC-BY-SA-4.0.json> .
+

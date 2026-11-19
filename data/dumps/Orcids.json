@@ -1,0 +1,5299 @@
+{
+  "https://orcid.org/0000-0002-8593-4755": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460761967121
+      },
+      "name": {
+        "created-date": {
+          "value": 1460761967121
+        },
+        "last-modified-date": {
+          "value": 1460761967121
+        },
+        "given-names": {
+          "value": "Irina"
+        },
+        "family-name": {
+          "value": "Balova"
+        },
+        "credit-name": {
+          "value": "Irina A. Balova"
+        },
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-8593-4755"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-8593-4755/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-8593-4755/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1483964865212
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1483964865212
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1483964865212
+                },
+                "last-modified-date": {
+                  "value": 1483964865212
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-8593-4755",
+                    "path": "0000-0002-8593-4755",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Irina A. Balova"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 2930060,
+                "department-name": "Institute of Chemistry",
+                "role-title": "Director",
+                "start-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "01"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Saint Petersburg State University",
+                  "address": {
+                    "city": "Saint-Petersburg",
+                    "region": null,
+                    "country": "RU"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-8593-4755/employment/2930060"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-8593-4755/employments"
+    }
+  },
+  "https://orcid.org/0009-0006-9911-5271": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1678693735964
+      },
+      "name": {
+        "created-date": {
+          "value": 1678693462231
+        },
+        "last-modified-date": {
+          "value": 1678693735964
+        },
+        "given-names": {
+          "value": "Maik"
+        },
+        "family-name": {
+          "value": "Seemann"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0006-9911-5271"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0006-9911-5271/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0006-9911-5271/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0009-0006-9911-5271/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-1262-6636": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460763560939
+      },
+      "name": {
+        "created-date": {
+          "value": 1460763560939
+        },
+        "last-modified-date": {
+          "value": 1460763560939
+        },
+        "given-names": {
+          "value": "Andreas"
+        },
+        "family-name": {
+          "value": "Link"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-1262-6636"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-1262-6636/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-1262-6636/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1675266951661
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1516957796315
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1470130923191
+                },
+                "last-modified-date": {
+                  "value": 1516957796315
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1262-6636",
+                    "path": "0000-0003-1262-6636",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Andreas Link"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 2084616,
+                "department-name": "Institut f\u00fcr Pharmazie",
+                "role-title": "Full professor",
+                "start-date": {
+                  "year": {
+                    "value": "2004"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "21"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Universit\u00e4t Greifswald Mathematisch-Naturwissenschaftliche Fakult\u00e4t",
+                  "address": {
+                    "city": "Greifswald",
+                    "region": "Mecklenburg-Vorpommern",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "153635",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0003-1262-6636/employment/2084616"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1638341890845
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1638341850176
+                },
+                "last-modified-date": {
+                  "value": 1638341890845
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1262-6636",
+                    "path": "0000-0003-1262-6636",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Andreas Link"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 16508515,
+                "department-name": "Faculty of Pharmacy",
+                "role-title": "Associate professor",
+                "start-date": {
+                  "year": {
+                    "value": "2002"
+                  },
+                  "month": {
+                    "value": "08"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2004"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "20"
+                  }
+                },
+                "organization": {
+                  "name": "Philipps-Universit\u00e4t Marburg",
+                  "address": {
+                    "city": "Marburg",
+                    "region": "Hessen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "9377",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0003-1262-6636/employment/16508515"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1675266951661
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1675266923916
+                },
+                "last-modified-date": {
+                  "value": 1675266951661
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1262-6636",
+                    "path": "0000-0003-1262-6636",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Andreas Link"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 19504690,
+                "department-name": "Institute of Pharmacy",
+                "role-title": "Hochschulassistent (C1)",
+                "start-date": {
+                  "year": {
+                    "value": "1997"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2002"
+                  },
+                  "month": {
+                    "value": "07"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "University of Hamburg",
+                  "address": {
+                    "city": "Hamburg",
+                    "region": "Hamburg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0003-1262-6636/employment/19504690"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0003-1262-6636/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-5556-6795": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1562173921434
+      },
+      "name": {
+        "created-date": {
+          "value": 1562173921178
+        },
+        "last-modified-date": {
+          "value": 1562173921434
+        },
+        "given-names": {
+          "value": "Amber"
+        },
+        "family-name": {
+          "value": "Balazs"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-5556-6795"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-5556-6795/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-5556-6795/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-5556-6795/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4354-4353": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460759178688
+      },
+      "name": {
+        "created-date": {
+          "value": 1460759178688
+        },
+        "last-modified-date": {
+          "value": 1460759178688
+        },
+        "given-names": {
+          "value": "Sonja"
+        },
+        "family-name": {
+          "value": "Herres-Pawlis"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4354-4353"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4354-4353/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-4354-4353/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1758538088563
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1758538088563
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1758538088563
+                },
+                "last-modified-date": {
+                  "value": 1758538088563
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4354-4353",
+                    "path": "0000-0002-4354-4353",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Sonja Herres-Pawlis"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 31729603,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "RWTH Aachen University",
+                  "address": {
+                    "city": "Aachen",
+                    "region": "North Rhine-Westphalia",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04xfq0f34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4354-4353/employment/31729603"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4354-4353/employments"
+    }
+  },
+  "https://orcid.org/0000-0001-9930-5354": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1508517239064
+      },
+      "name": {
+        "created-date": {
+          "value": 1508517238830
+        },
+        "last-modified-date": {
+          "value": 1508517239064
+        },
+        "given-names": {
+          "value": "Rebekka"
+        },
+        "family-name": {
+          "value": "Volk"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-9930-5354"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-9930-5354/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-9930-5354/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0001-9930-5354/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-1448-044X": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1602409643635
+      },
+      "name": {
+        "created-date": {
+          "value": 1602409643635
+        },
+        "last-modified-date": {
+          "value": 1602409643635
+        },
+        "given-names": {
+          "value": "C\u00e9line"
+        },
+        "family-name": {
+          "value": "Leonhardt"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-1448-044X"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-1448-044X/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-1448-044X/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0003-1448-044X/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-2017-4414": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460764048770
+      },
+      "name": {
+        "created-date": {
+          "value": 1460764048770
+        },
+        "last-modified-date": {
+          "value": 1460764048770
+        },
+        "given-names": {
+          "value": "Peter"
+        },
+        "family-name": {
+          "value": "Baeuerle"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-2017-4414"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-2017-4414/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-2017-4414/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0003-2017-4414/employments"
+    }
+  },
+  "https://orcid.org/0009-0002-5242-1352": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1694688815129
+      },
+      "name": {
+        "created-date": {
+          "value": 1694688815129
+        },
+        "last-modified-date": {
+          "value": 1694688815129
+        },
+        "given-names": {
+          "value": "Patrick"
+        },
+        "family-name": {
+          "value": "Kern"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0002-5242-1352"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0002-5242-1352/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0002-5242-1352/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1755255878831
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1755255878831
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1755255878831
+                },
+                "last-modified-date": {
+                  "value": 1755255878831
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0009-0002-5242-1352",
+                    "path": "0009-0002-5242-1352",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Patrick Kern"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 30954483,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-Wurttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0009-0002-5242-1352/employment/30954483"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0009-0002-5242-1352/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-7539-3190": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1622018517221
+      },
+      "name": {
+        "created-date": {
+          "value": 1622018517221
+        },
+        "last-modified-date": {
+          "value": 1622018517221
+        },
+        "given-names": {
+          "value": "Simon"
+        },
+        "family-name": {
+          "value": "O\u00dfwald"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-7539-3190"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-7539-3190/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-7539-3190/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-7539-3190/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-2147-9992": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1626243952737
+      },
+      "name": {
+        "created-date": {
+          "value": 1626243952737
+        },
+        "last-modified-date": {
+          "value": 1626243952737
+        },
+        "given-names": {
+          "value": "Anna-Lena"
+        },
+        "family-name": {
+          "value": "Leistner"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-2147-9992"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-2147-9992/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-2147-9992/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1697203101953
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1697203101953
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1697203101953
+                },
+                "last-modified-date": {
+                  "value": 1697203101953
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-2147-9992",
+                    "path": "0000-0002-2147-9992",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Anna-Lena Leistner"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 21487010,
+                "department-name": "Institute of organic Chemistry ",
+                "role-title": "Postdoctoral researcher ",
+                "start-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-2147-9992/employment/21487010"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1697202963807
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1626244179552
+                },
+                "last-modified-date": {
+                  "value": 1697202963807
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-2147-9992",
+                    "path": "0000-0002-2147-9992",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Anna-Lena Leistner"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 15295888,
+                "department-name": "Institute of Organic Chemistry",
+                "role-title": "Doctoral Researcher",
+                "start-date": {
+                  "year": {
+                    "value": "2020"
+                  },
+                  "month": {
+                    "value": "01"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "Karlsruher Institut f\u00fcr Technologie",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "150232",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "https://www.ioc.kit.edu/braese/21_980.php"
+                },
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-2147-9992/employment/15295888"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-2147-9992/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-9315-4863": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460762391543
+      },
+      "name": {
+        "created-date": {
+          "value": 1460762391543
+        },
+        "last-modified-date": {
+          "value": 1460762391543
+        },
+        "given-names": {
+          "value": "Uwe"
+        },
+        "family-name": {
+          "value": "Ritter"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-9315-4863"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-9315-4863/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-9315-4863/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1775735808844
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1775735808844
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1775735756195
+                },
+                "last-modified-date": {
+                  "value": 1775735808844
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-9315-4863",
+                    "path": "0000-0002-9315-4863",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Uwe Ritter"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 35696964,
+                "department-name": "Fachgebiet Chemie",
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Technische Universit\u00e4t Ilmenau",
+                  "address": {
+                    "city": "Ilmenau",
+                    "region": "Thuringia",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/01weqhp73",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-9315-4863/employment/35696964"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-9315-4863/employments"
+    }
+  },
+  "https://orcid.org/0000-0001-8780-3225": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1557743202824
+      },
+      "name": {
+        "created-date": {
+          "value": 1557743202603
+        },
+        "last-modified-date": {
+          "value": 1557743202824
+        },
+        "given-names": {
+          "value": "Laura"
+        },
+        "family-name": {
+          "value": "Holzhauer"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-8780-3225"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-8780-3225/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-8780-3225/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0001-8780-3225/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-2694-2955": {},
+  "https://orcid.org/0000-0002-5065-469X": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1512644072128
+      },
+      "name": {
+        "created-date": {
+          "value": 1512644071889
+        },
+        "last-modified-date": {
+          "value": 1512644072128
+        },
+        "given-names": {
+          "value": "Achim"
+        },
+        "family-name": {
+          "value": "Streit"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-5065-469X"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-5065-469X/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-5065-469X/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1702642677682
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1512649894021
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1512649894021
+                },
+                "last-modified-date": {
+                  "value": 1512649894021
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5065-469X",
+                    "path": "0000-0002-5065-469X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Achim Streit"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5027487,
+                "department-name": null,
+                "role-title": "Professor for Distributed and Parallel High Performance Systems",
+                "start-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "07"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruher Institut f\u00fcr Technologie Fakult\u00e4t f\u00fcr Informatik",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "229964",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "http://www.informatik.kit.edu/"
+                },
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-5065-469X/employment/5027487"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1702642677682
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1512649808342
+                },
+                "last-modified-date": {
+                  "value": 1702642677682
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5065-469X",
+                    "path": "0000-0002-5065-469X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Achim Streit"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5027476,
+                "department-name": "Scientific Computing Center",
+                "role-title": "Director",
+                "start-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "07"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruher Institut f\u00fcr Technologie",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "150232",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "http://www.scc.kit.edu"
+                },
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-5065-469X/employment/5027476"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1512650322788
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1512649726006
+                },
+                "last-modified-date": {
+                  "value": 1512650322788
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5065-469X",
+                    "path": "0000-0002-5065-469X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Achim Streit"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5027463,
+                "department-name": "Distributed Systems and Grid Computing",
+                "role-title": "Head of Division",
+                "start-date": {
+                  "year": {
+                    "value": "2005"
+                  },
+                  "month": {
+                    "value": "07"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "06"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Forschungszentrum J\u00fclich J\u00fclich Supercomputing Centre",
+                  "address": {
+                    "city": "Julich",
+                    "region": "Nordrhein-Westfalen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "425950",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "http://www.fz-juelich.de/ias/jsc/"
+                },
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-5065-469X/employment/5027463"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1512649644189
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1512649644189
+                },
+                "last-modified-date": {
+                  "value": 1512649644189
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5065-469X",
+                    "path": "0000-0002-5065-469X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Achim Streit"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5027454,
+                "department-name": null,
+                "role-title": "Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "2005"
+                  },
+                  "month": {
+                    "value": "01"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2005"
+                  },
+                  "month": {
+                    "value": "06"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Forschungszentrum J\u00fclich J\u00fclich Supercomputing Centre",
+                  "address": {
+                    "city": "Julich",
+                    "region": "Nordrhein-Westfalen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "425950",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "http://www.fz-juelich.de/ias/jsc/"
+                },
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-5065-469X/employment/5027454"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1512649484713
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1512649484713
+                },
+                "last-modified-date": {
+                  "value": 1512649484713
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5065-469X",
+                    "path": "0000-0002-5065-469X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Achim Streit"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5027436,
+                "department-name": "Paderborn Center for Parallel Computing (PC2)",
+                "role-title": "Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "1999"
+                  },
+                  "month": {
+                    "value": "11"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2004"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Universit\u00e4t Paderborn",
+                  "address": {
+                    "city": "Paderborn",
+                    "region": "Nordrhein-Westfalen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "26578",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "http://pc2.uni-paderborn.de/"
+                },
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-5065-469X/employment/5027436"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-5065-469X/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-0097-7260": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1673944690213
+      },
+      "name": {
+        "created-date": {
+          "value": 1673944690213
+        },
+        "last-modified-date": {
+          "value": 1673944690213
+        },
+        "given-names": {
+          "value": "Mathias"
+        },
+        "family-name": {
+          "value": "Kuhl"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-0097-7260"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-0097-7260/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-0097-7260/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1688633917799
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1688633911359
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1688633911359
+                },
+                "last-modified-date": {
+                  "value": 1688633911359
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-0097-7260",
+                    "path": "0000-0003-0097-7260",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Mathias Kuhl"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 20718027,
+                "department-name": "J\u00fclich Supercomputing Centre",
+                "role-title": "PhD Student",
+                "start-date": {
+                  "year": {
+                    "value": "2021"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "15"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Forschungszentrum J\u00fclich",
+                  "address": {
+                    "city": "J\u00fclich",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/02nv7yv05",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0003-0097-7260/employment/20718027"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1688633917799
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1688633868260
+                },
+                "last-modified-date": {
+                  "value": 1688633917799
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-0097-7260",
+                    "path": "0000-0003-0097-7260",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Mathias Kuhl"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 20718020,
+                "department-name": "Institute of Solar Research",
+                "role-title": "PhD Student",
+                "start-date": {
+                  "year": {
+                    "value": "2021"
+                  },
+                  "month": {
+                    "value": "11"
+                  },
+                  "day": {
+                    "value": "15"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "German Aerospace Center",
+                  "address": {
+                    "city": "Cologne",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04bwf3e34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0003-0097-7260/employment/20718020"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0003-0097-7260/employments"
+    }
+  },
+  "https://orcid.org/0009-0003-1962-4841": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1707136878911
+      },
+      "name": {
+        "created-date": {
+          "value": 1707136878911
+        },
+        "last-modified-date": {
+          "value": 1707136878911
+        },
+        "given-names": {
+          "value": "Jana"
+        },
+        "family-name": {
+          "value": "Barylko"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0003-1962-4841"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0003-1962-4841/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0003-1962-4841/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0009-0003-1962-4841/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-2534-0063": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1597065188254
+      },
+      "name": {
+        "created-date": {
+          "value": 1597065188254
+        },
+        "last-modified-date": {
+          "value": 1597065188254
+        },
+        "given-names": {
+          "value": "Rossella"
+        },
+        "family-name": {
+          "value": "Aversa"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-2534-0063"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-2534-0063/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-2534-0063/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1774856190814
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1774856190814
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1627372565910
+                },
+                "last-modified-date": {
+                  "value": 1774856190814
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-2534-0063",
+                    "path": "0000-0003-2534-0063",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Rossella Aversa"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 15394051,
+                "department-name": "Scientific Computing Center",
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.7892.4",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0003-2534-0063/employment/15394051"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0003-2534-0063/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-1708-4955": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1606223617688
+      },
+      "name": {
+        "created-date": {
+          "value": 1606223617688
+        },
+        "last-modified-date": {
+          "value": 1606223617688
+        },
+        "given-names": {
+          "value": "Christoph"
+        },
+        "family-name": {
+          "value": "Schissler"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-1708-4955"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-1708-4955/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-1708-4955/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1606224093464
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1606224093464
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1606224093464
+                },
+                "last-modified-date": {
+                  "value": 1606224093464
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-1708-4955",
+                    "path": "0000-0002-1708-4955",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Christoph Schissler"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 13312446,
+                "department-name": "Institute of Organic Chemistry",
+                "role-title": "PhD student",
+                "start-date": {
+                  "year": {
+                    "value": "2018"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-1708-4955/employment/13312446"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-1708-4955/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4003-2272": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1482306902298
+      },
+      "name": {
+        "created-date": {
+          "value": 1482306902298
+        },
+        "last-modified-date": {
+          "value": 1482306902298
+        },
+        "given-names": {
+          "value": "Eckhard"
+        },
+        "family-name": {
+          "value": "Thines"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4003-2272"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4003-2272/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-4003-2272/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1556112345461
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1556112345461
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1556112280909
+                },
+                "last-modified-date": {
+                  "value": 1556112345461
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4003-2272",
+                    "path": "0000-0002-4003-2272",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Eckhard Thines"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 7761091,
+                "department-name": "Institute of Molecular Physiology (IMP)",
+                "role-title": "Professor",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Johannes Gutenberg Universit\u00e4t Mainz",
+                  "address": {
+                    "city": "Mainz",
+                    "region": "Rheinland-Pfalz",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "9182",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4003-2272/employment/7761091"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4003-2272/employments"
+    }
+  },
+  "https://orcid.org/0000-0001-5615-7515": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1561448074800
+      },
+      "name": {
+        "created-date": {
+          "value": 1561448074562
+        },
+        "last-modified-date": {
+          "value": 1561448074800
+        },
+        "given-names": {
+          "value": "Eric"
+        },
+        "family-name": {
+          "value": "T\u00e4uscher"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-5615-7515"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-5615-7515/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-5615-7515/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1775734525406
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1775734525406
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1561448312539
+                },
+                "last-modified-date": {
+                  "value": 1775734525406
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-5615-7515",
+                    "path": "0000-0001-5615-7515",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Eric T\u00e4uscher"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8137277,
+                "department-name": "Chemie und Biotechnik, Organische und Synthetische Chemie",
+                "role-title": "Dr. rer. nat.",
+                "start-date": {
+                  "year": {
+                    "value": "2012"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": {
+                    "value": "15"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Technische Universit\u00e4t Ilmenau",
+                  "address": {
+                    "city": "Ilmenau",
+                    "region": "Thuringia",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/01weqhp73",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0001-5615-7515/employment/8137277"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-5615-7515/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-2623-744X": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460758117913
+      },
+      "name": {
+        "created-date": {
+          "value": 1460758117913
+        },
+        "last-modified-date": {
+          "value": 1460758117913
+        },
+        "given-names": {
+          "value": "Zbigniew"
+        },
+        "family-name": {
+          "value": "Pianowski"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-2623-744X"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-2623-744X/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-2623-744X/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1445864225535
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1445864225535
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1445864113645
+                },
+                "last-modified-date": {
+                  "value": 1445864225535
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-2623-744X",
+                    "path": "0000-0002-2623-744X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Zbigniew Pianowski"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1293837,
+                "department-name": "Institute of Organic Chemistry",
+                "role-title": "Junior Group Leader",
+                "start-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruher Institut f\u00fcr Technologie",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "150232",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-2623-744X/employment/1293837"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1445864196323
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1445864196323
+                },
+                "last-modified-date": {
+                  "value": 1445864196323
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-2623-744X",
+                    "path": "0000-0002-2623-744X",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Zbigniew Pianowski"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1293844,
+                "department-name": "D-CHAB",
+                "role-title": "postdoctoral scientist",
+                "start-date": {
+                  "year": {
+                    "value": "2008"
+                  },
+                  "month": {
+                    "value": "11"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "03"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Eidgen\u00f6ssische Technische Hochschule Z\u00fcrich",
+                  "address": {
+                    "city": "Zurich",
+                    "region": "ZH",
+                    "country": "CH"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "27219",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-2623-744X/employment/1293844"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-2623-744X/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-0896-7422": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1622010661285
+      },
+      "name": {
+        "created-date": {
+          "value": 1622010661285
+        },
+        "last-modified-date": {
+          "value": 1622010661285
+        },
+        "given-names": {
+          "value": "Hannes"
+        },
+        "family-name": {
+          "value": "Kuehner"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-0896-7422"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-0896-7422/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-0896-7422/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-0896-7422/employments"
+    }
+  },
+  "https://orcid.org/0000-0001-7897-7063": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1644245102578
+      },
+      "name": {
+        "created-date": {
+          "value": 1644245102578
+        },
+        "last-modified-date": {
+          "value": 1644245102578
+        },
+        "given-names": {
+          "value": "Arnaud"
+        },
+        "family-name": {
+          "value": "WESTEEL"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-7897-7063"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-7897-7063/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-7897-7063/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1644245287005
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1644245287005
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1644245287005
+                },
+                "last-modified-date": {
+                  "value": 1644245287005
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-7897-7063",
+                    "path": "0000-0001-7897-7063",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Arnaud WESTEEL"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 16970665,
+                "department-name": "ICBS-FMS",
+                "role-title": "Intern",
+                "start-date": {
+                  "year": {
+                    "value": "2021"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2022"
+                  },
+                  "month": {
+                    "value": "02"
+                  },
+                  "day": {
+                    "value": "28"
+                  }
+                },
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.7892.4",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-7897-7063/employment/16970665"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-7897-7063/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-3266-4050": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460758524673
+      },
+      "name": {
+        "created-date": {
+          "value": 1460758524673
+        },
+        "last-modified-date": {
+          "value": 1460758524673
+        },
+        "given-names": {
+          "value": "Till"
+        },
+        "family-name": {
+          "value": "Opatz"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-3266-4050"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-3266-4050/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-3266-4050/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1679662837543
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1679662837543
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1679662837543
+                },
+                "last-modified-date": {
+                  "value": 1679662837543
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-3266-4050",
+                    "path": "0000-0002-3266-4050",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Till Opatz"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 19925040,
+                "department-name": "Chemistry",
+                "role-title": "Chair",
+                "start-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Johannes Gutenberg University Mainz",
+                  "address": {
+                    "city": "Mainz",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/023b0x485",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-3266-4050/employment/19925040"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-3266-4050/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-0697-8256": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1622010911712
+      },
+      "name": {
+        "created-date": {
+          "value": 1622010120592
+        },
+        "last-modified-date": {
+          "value": 1622010911712
+        },
+        "given-names": {
+          "value": "Cornelia"
+        },
+        "family-name": {
+          "value": "Mattern"
+        },
+        "credit-name": {
+          "value": "Cornelia M. Mattern"
+        },
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-0697-8256"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-0697-8256/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-0697-8256/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1680618904492
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1680618904492
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1622010282259
+                },
+                "last-modified-date": {
+                  "value": 1680618904492
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-0697-8256",
+                    "path": "0000-0003-0697-8256",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Cornelia M. Mattern"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 14897823,
+                "department-name": "Organic Chemistry",
+                "role-title": null,
+                "start-date": {
+                  "year": {
+                    "value": "2021"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2022"
+                  },
+                  "month": {
+                    "value": "08"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.7892.4",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0003-0697-8256/employment/14897823"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0003-0697-8256/employments"
+    }
+  },
+  "https://orcid.org/0009-0009-9058-0195": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1695718050451
+      },
+      "name": {
+        "created-date": {
+          "value": 1695718050451
+        },
+        "last-modified-date": {
+          "value": 1695718050451
+        },
+        "given-names": {
+          "value": "Alrik"
+        },
+        "family-name": {
+          "value": "Dorn"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0009-9058-0195"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0009-9058-0195/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0009-9058-0195/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1709303039361
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1709303039361
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1695718314504
+                },
+                "last-modified-date": {
+                  "value": 1709303039361
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0009-0009-9058-0195",
+                    "path": "0009-0009-9058-0195",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Alrik Dorn"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 21339540,
+                "department-name": "Institute of Organic Chemistry",
+                "role-title": "Research Assistent",
+                "start-date": {
+                  "year": {
+                    "value": "2020"
+                  },
+                  "month": {
+                    "value": "02"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Leipzig University",
+                  "address": {
+                    "city": "Leipzig",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/03s7gtk40",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0009-0009-9058-0195/employment/21339540"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0009-0009-9058-0195/employments"
+    }
+  },
+  "https://orcid.org/0000-0001-8246-1801": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1613388504623
+      },
+      "name": {
+        "created-date": {
+          "value": 1613388504623
+        },
+        "last-modified-date": {
+          "value": 1613388504623
+        },
+        "given-names": {
+          "value": "Steffen"
+        },
+        "family-name": {
+          "value": "Otterbach"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-8246-1801"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-8246-1801/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-8246-1801/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0001-8246-1801/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-7140-5844": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1664980106559
+      },
+      "name": {
+        "created-date": {
+          "value": 1664980106559
+        },
+        "last-modified-date": {
+          "value": 1664980106559
+        },
+        "given-names": {
+          "value": "Ilona"
+        },
+        "family-name": {
+          "value": "Wagner"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-7140-5844"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-7140-5844/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-7140-5844/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-7140-5844/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-5635-492X": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1570784823929
+      },
+      "name": {
+        "created-date": {
+          "value": 1570784823929
+        },
+        "last-modified-date": {
+          "value": 1570784823929
+        },
+        "given-names": {
+          "value": "Felix"
+        },
+        "family-name": {
+          "value": "Potlitz"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-5635-492X"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-5635-492X/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-5635-492X/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-5635-492X/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4705-6285": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1596468802084
+      },
+      "name": {
+        "created-date": {
+          "value": 1596468802084
+        },
+        "last-modified-date": {
+          "value": 1596468802084
+        },
+        "given-names": {
+          "value": "Max"
+        },
+        "family-name": {
+          "value": "Pargmann"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4705-6285"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4705-6285/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-4705-6285/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1668068262551
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1668068213544
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1668068090229
+                },
+                "last-modified-date": {
+                  "value": 1668068213544
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4705-6285",
+                    "path": "0000-0002-4705-6285",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Max Pargmann"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 18905162,
+                "department-name": "Solar Research",
+                "role-title": "Post-Doctoral Researcher",
+                "start-date": {
+                  "year": {
+                    "value": "2022"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "German Aerospace Center",
+                  "address": {
+                    "city": "Cologne",
+                    "region": "NRW",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04bwf3e34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": {
+                  "value": "https://www.linkedin.com/in/max-pargmann/"
+                },
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4705-6285/employment/18905162"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1668068262551
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1668068262551
+                },
+                "last-modified-date": {
+                  "value": 1668068262551
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4705-6285",
+                    "path": "0000-0002-4705-6285",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Max Pargmann"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 18905181,
+                "department-name": "Solar Research",
+                "role-title": "PhD Candidate",
+                "start-date": {
+                  "year": {
+                    "value": "2019"
+                  },
+                  "month": {
+                    "value": "01"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2022"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "organization": {
+                  "name": "German Aerospace Center",
+                  "address": {
+                    "city": "Cologne",
+                    "region": "NRW",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04bwf3e34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4705-6285/employment/18905181"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4705-6285/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-8059-4149": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1677318942694
+      },
+      "name": {
+        "created-date": {
+          "value": 1677318942694
+        },
+        "last-modified-date": {
+          "value": 1677318942694
+        },
+        "given-names": {
+          "value": "Nicolas"
+        },
+        "family-name": {
+          "value": "Blumenr\u00f6hr"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0007-0235-4995"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0007-0235-4995/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0007-0235-4995/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1754471343912
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1754471343912
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1754471343912
+                },
+                "last-modified-date": {
+                  "value": 1754471343912
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0009-0007-0235-4995",
+                    "path": "0009-0007-0235-4995",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Nicolas Blumenr\u00f6hr"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 30788210,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-Wurttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0009-0007-0235-4995/employment/30788210"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0009-0007-0235-4995/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4013-5757": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1467364652999
+      },
+      "name": {
+        "created-date": {
+          "value": 1467364652999
+        },
+        "last-modified-date": {
+          "value": 1467364652999
+        },
+        "given-names": {
+          "value": "Georg"
+        },
+        "family-name": {
+          "value": "Manolikakes"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4013-5757"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4013-5757/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-4013-5757/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1674719706099
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1674719706099
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1522745105113
+                },
+                "last-modified-date": {
+                  "value": 1674719706099
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4013-5757",
+                    "path": "0000-0002-4013-5757",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Georg Manolikakes"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5626443,
+                "department-name": "Department of Chemistry",
+                "role-title": "Professor",
+                "start-date": {
+                  "year": {
+                    "value": "2017"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "19"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "RPTU Kaiserslautern-Landau",
+                  "address": {
+                    "city": "Kaiserslautern",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4013-5757/employment/5626443"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1522745126167
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1467365276305
+                },
+                "last-modified-date": {
+                  "value": 1522745126167
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4013-5757",
+                    "path": "0000-0002-4013-5757",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Georg Manolikakes"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1969321,
+                "department-name": "Institute of Organic Chemistry and Chemical Biology",
+                "role-title": "Junior Research Group Leader",
+                "start-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "10"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2017"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "18"
+                  }
+                },
+                "organization": {
+                  "name": "Goethe-University Frankfurt am Main",
+                  "address": {
+                    "city": "Frankfurt am Main",
+                    "region": "Hessen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4013-5757/employment/1969321"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1535961129296
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1535961129296
+                },
+                "last-modified-date": {
+                  "value": 1535961129296
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4013-5757",
+                    "path": "0000-0002-4013-5757",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Georg Manolikakes"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 6365995,
+                "department-name": "Institute of Organic Chemistry",
+                "role-title": "Interim Professor (Lehrstuhlvertretung)",
+                "start-date": {
+                  "year": {
+                    "value": "2015"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2017"
+                  },
+                  "month": {
+                    "value": "03"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Ruprecht Karls Universit\u00e4t Heidelberg",
+                  "address": {
+                    "city": "Heidelberg",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "9144",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4013-5757/employment/6365995"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1467365582161
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1467365582161
+                },
+                "last-modified-date": {
+                  "value": 1467365582161
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4013-5757",
+                    "path": "0000-0002-4013-5757",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Georg Manolikakes"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1969351,
+                "department-name": "Department of Chemistry and Pharmacy",
+                "role-title": "Independent Researcher",
+                "start-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "07"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Ludwig-Maximilians-Universitat Munchen",
+                  "address": {
+                    "city": "Munchen",
+                    "region": "Bayern",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "9183",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4013-5757/employment/1969351"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1467365534041
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1467365534041
+                },
+                "last-modified-date": {
+                  "value": 1467365534041
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4013-5757",
+                    "path": "0000-0002-4013-5757",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Georg Manolikakes"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1969347,
+                "department-name": "Chemistry",
+                "role-title": "Postdoctoral Associate",
+                "start-date": {
+                  "year": {
+                    "value": "2009"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": {
+                    "value": "06"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Scripps Research Institute",
+                  "address": {
+                    "city": "La Jolla",
+                    "region": "CA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "4356",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4013-5757/employment/1969347"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4013-5757/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-5616-9003": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1658746137918
+      },
+      "name": {
+        "created-date": {
+          "value": 1658746137918
+        },
+        "last-modified-date": {
+          "value": 1658746137918
+        },
+        "given-names": {
+          "value": "Lena"
+        },
+        "family-name": {
+          "value": "Pilz"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-5616-9003"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-5616-9003/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-5616-9003/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1748415983160
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1748415983160
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1748415983160
+                },
+                "last-modified-date": {
+                  "value": 1748415983160
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5616-9003",
+                    "path": "0000-0002-5616-9003",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Lena Pilz"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 29461793,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-Wurttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-5616-9003/employment/29461793"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-5616-9003/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-5520-5180": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1669213995931
+      },
+      "name": {
+        "created-date": {
+          "value": 1669213995931
+        },
+        "last-modified-date": {
+          "value": 1669213995931
+        },
+        "given-names": {
+          "value": "Clara"
+        },
+        "family-name": {
+          "value": "Adam"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-5520-5180"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-5520-5180/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-5520-5180/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1754574920414
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1754574920414
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1754574920414
+                },
+                "last-modified-date": {
+                  "value": 1754574920414
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-5520-5180",
+                    "path": "0000-0002-5520-5180",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Clara Adam"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 30813919,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-Wurttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-5520-5180/employment/30813919"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-5520-5180/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-9647-8839": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1460762591385
+      },
+      "name": {
+        "created-date": {
+          "value": 1460762591385
+        },
+        "last-modified-date": {
+          "value": 1460762591385
+        },
+        "given-names": {
+          "value": "Alexander"
+        },
+        "family-name": {
+          "value": "Hoffmann"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-9647-8839"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-9647-8839/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-9647-8839/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1758563081848
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1758563081848
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1758563081848
+                },
+                "last-modified-date": {
+                  "value": 1758563081848
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-9647-8839",
+                    "path": "0000-0002-9647-8839",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Alexander Hoffmann"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 31738964,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "RWTH Aachen University",
+                  "address": {
+                    "city": "Aachen",
+                    "region": "North Rhine-Westphalia",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04xfq0f34",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-9647-8839/employment/31738964"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-9647-8839/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-1220-003X": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1605349334598
+      },
+      "name": {
+        "created-date": {
+          "value": 1587206676120
+        },
+        "last-modified-date": {
+          "value": 1605349334598
+        },
+        "given-names": {
+          "value": "Changming"
+        },
+        "family-name": {
+          "value": "Hu"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-1220-003X"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-1220-003X/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-1220-003X/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-1220-003X/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-8128-9613": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1531560902694
+      },
+      "name": {
+        "created-date": {
+          "value": 1460761685167
+        },
+        "last-modified-date": {
+          "value": 1460761685167
+        },
+        "given-names": {
+          "value": "Stefan"
+        },
+        "family-name": {
+          "value": "Berger"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-8128-9613"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-8128-9613/other-names"
+      },
+      "biography": {
+        "created-date": {
+          "value": 1460761685169
+        },
+        "last-modified-date": {
+          "value": 1531560902694
+        },
+        "content": "*1946 \tin Heidelberg\n1970\t\tDiploma in Chemistry, University T\u00fcbingen\n1973\t\tPh.D \"Synthesis und Fourier-Transform 13C-NMR Spectroscopy of Oxepines\" under\nProf. Dr. A. Rieker, University T\u00fcbingen \n1973\t\tPost Doctoral Fellow at California Institute of Technology in Pasadena with \nProf. Dr. J. D. Roberts \n1981\t\tHabilitation in Organic Chemstry: \"13C13C und 15N13C Spin, Spin Coupling Constants\", \nUniversity Marburg\n1988\t\tAdjunct Professor University Marburg\n1997\t\tFull Professor of Structural Analytical Chemistry, University Leipzig\n1996-2008 Visiting Professorships at Universities Alicante and Barcelona (Spain), Gunma (Japan), Sydney (Australia), Stellenbosch (South Africa)\n2013\t\tEmeritus\n\nInterests: NMR, Physical Organic and Bioorganic Chemistry",
+        "visibility": "public",
+        "path": "/0000-0002-8128-9613/biography"
+      },
+      "path": "/0000-0002-8128-9613/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1511707635120
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1405887234552
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1396002531153
+                },
+                "last-modified-date": {
+                  "value": 1405887234552
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-8128-9613",
+                    "path": "0000-0002-8128-9613",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Stefan Berger"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 198576,
+                "department-name": "Chemistry",
+                "role-title": "Professor",
+                "start-date": {
+                  "year": {
+                    "value": "1997"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2012"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Leipzig University",
+                  "address": {
+                    "city": "Leipzig",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "275017",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-8128-9613/employment/198576"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1511707635120
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1396002356090
+                },
+                "last-modified-date": {
+                  "value": 1511707635120
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-8128-9613",
+                    "path": "0000-0002-8128-9613",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Stefan Berger"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 198558,
+                "department-name": "Chemistry",
+                "role-title": "Staff Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "1974"
+                  },
+                  "month": {
+                    "value": "09"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "1997"
+                  },
+                  "month": {
+                    "value": "08"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "Philipps-Universit\u00e4t Marburg",
+                  "address": {
+                    "city": "Marburg",
+                    "region": "Hessen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "9377",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-8128-9613/employment/198558"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1405887234552
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1396002272354
+                },
+                "last-modified-date": {
+                  "value": 1405887234552
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-8128-9613",
+                    "path": "0000-0002-8128-9613",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Stefan Berger"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 198552,
+                "department-name": "Chemistry",
+                "role-title": "post doctoral fellow",
+                "start-date": {
+                  "year": {
+                    "value": "1973"
+                  },
+                  "month": {
+                    "value": "02"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "1974"
+                  },
+                  "month": {
+                    "value": "08"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "California Institute of Technology",
+                  "address": {
+                    "city": "Pasadena",
+                    "region": "CA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "6469",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-8128-9613/employment/198552"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-8128-9613/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-8013-0571": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1521459691890
+      },
+      "name": {
+        "created-date": {
+          "value": 1521459691662
+        },
+        "last-modified-date": {
+          "value": 1521459691890
+        },
+        "given-names": {
+          "value": "Jo\u00e3o"
+        },
+        "family-name": {
+          "value": "Macara"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-8013-0571"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-8013-0571/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-8013-0571/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-8013-0571/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-1549-5002": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1469899292305
+      },
+      "name": {
+        "created-date": {
+          "value": 1469899292305
+        },
+        "last-modified-date": {
+          "value": 1469899292305
+        },
+        "given-names": {
+          "value": "Kirsten"
+        },
+        "family-name": {
+          "value": "Zeitler"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-1549-5002"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-1549-5002/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-1549-5002/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1790350466221
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1790350466221
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1724695088929
+                },
+                "last-modified-date": {
+                  "value": 1790350466221
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1549-5002",
+                    "path": "0000-0003-1549-5002",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Kirsten Zeitler"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 25109242,
+                "department-name": "Fakult\u00e4t f\u00fcr Chemie",
+                "role-title": "Professor",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Leipzig University",
+                  "address": {
+                    "city": "Leipzig",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/03s7gtk40",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": {
+                  "value": "https://www.chemie.uni-leipzig.de/en/institute-of-organic-chemistry/zeitler-research-group"
+                },
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0003-1549-5002/employment/25109242"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0003-1549-5002/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-6893-0285": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1661510940755
+      },
+      "name": {
+        "created-date": {
+          "value": 1661510940755
+        },
+        "last-modified-date": {
+          "value": 1661510940755
+        },
+        "given-names": {
+          "value": "Baptiste"
+        },
+        "family-name": {
+          "value": "Lafon"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-6893-0285"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-6893-0285/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-6893-0285/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-6893-0285/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-2936-1195": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1644821002495
+      },
+      "name": {
+        "created-date": {
+          "value": 1644821002495
+        },
+        "last-modified-date": {
+          "value": 1644821002495
+        },
+        "given-names": {
+          "value": "Lukas"
+        },
+        "family-name": {
+          "value": "Langer"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-2936-1195"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-2936-1195/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-2936-1195/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0003-2936-1195/employments"
+    }
+  },
+  "https://orcid.org/0009-0005-1804-7055": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1684247506816
+      },
+      "name": {
+        "created-date": {
+          "value": 1684247506816
+        },
+        "last-modified-date": {
+          "value": 1684247506816
+        },
+        "given-names": {
+          "value": "Jana"
+        },
+        "family-name": {
+          "value": "Alpin"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0005-1804-7055"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0005-1804-7055/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0005-1804-7055/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0009-0005-1804-7055/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-1659-2042": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1620741144367
+      },
+      "name": {
+        "created-date": {
+          "value": 1620741144367
+        },
+        "last-modified-date": {
+          "value": 1620741144367
+        },
+        "given-names": {
+          "value": "Yichuan"
+        },
+        "family-name": {
+          "value": "Wang"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-1659-2042"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-1659-2042/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-1659-2042/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0002-1659-2042/employments"
+    }
+  },
+  "https://orcid.org/0000-0001-7617-5059": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1518442939432
+      },
+      "name": {
+        "created-date": {
+          "value": 1518442939205
+        },
+        "last-modified-date": {
+          "value": 1518442939432
+        },
+        "given-names": {
+          "value": "Patrick"
+        },
+        "family-name": {
+          "value": "Hodapp"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0001-7617-5059"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0001-7617-5059/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0001-7617-5059/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1572003858885
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1572003858885
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1518443554227
+                },
+                "last-modified-date": {
+                  "value": 1572003858885
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-7617-5059",
+                    "path": "0000-0001-7617-5059",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Patrick Hodapp"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 5364742,
+                "department-name": "Institute of Toxicology and Genetics (ITG)",
+                "role-title": "Postdoctoral Researcher",
+                "start-date": {
+                  "year": {
+                    "value": "2019"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology (KIT)",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "150232",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": {
+                  "value": "https://www.complat.kit.edu/21_440.php"
+                },
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-7617-5059/employment/5364742"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-7617-5059/employments"
+    }
+  },
+  "https://orcid.org/0000-0003-2929-8667": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1526988493433
+      },
+      "name": {
+        "created-date": {
+          "value": 1526988493205
+        },
+        "last-modified-date": {
+          "value": 1526988493433
+        },
+        "given-names": {
+          "value": "Daniel"
+        },
+        "family-name": {
+          "value": "Maldonado Quinto"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0003-2929-8667"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0003-2929-8667/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0003-2929-8667/personal-details"
+    },
+    "employments": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0003-2929-8667/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-8517-2359": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1475585137223
+      },
+      "name": {
+        "created-date": {
+          "value": 1475585137223
+        },
+        "last-modified-date": {
+          "value": 1475585137223
+        },
+        "given-names": {
+          "value": "James"
+        },
+        "family-name": {
+          "value": "Kahn"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-8517-2359"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-8517-2359/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-8517-2359/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1710978896439
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1710978896439
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1710978896439
+                },
+                "last-modified-date": {
+                  "value": 1710978896439
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-8517-2359",
+                    "path": "0000-0002-8517-2359",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "James Kahn"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 22916283,
+                "department-name": null,
+                "role-title": "Principal Software Engineer",
+                "start-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "HAL Systems",
+                  "address": {
+                    "city": "Melbourne",
+                    "region": null,
+                    "country": "AU"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": {
+                  "value": "https://www.halsystems.com.au/"
+                },
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-8517-2359/employment/22916283"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1710978795750
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1601896977531
+                },
+                "last-modified-date": {
+                  "value": 1710978795750
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-8517-2359",
+                    "path": "0000-0002-8517-2359",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "James Kahn"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 12879884,
+                "department-name": null,
+                "role-title": null,
+                "start-date": {
+                  "year": {
+                    "value": "2019"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2022"
+                  },
+                  "month": {
+                    "value": "12"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Karlsruher Institut f\u00fcr Technologie",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-W\u00fcrttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "150232",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-8517-2359/employment/12879884"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-8517-2359/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-7156-2022": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1513936617154
+      },
+      "name": {
+        "created-date": {
+          "value": 1513936616937
+        },
+        "last-modified-date": {
+          "value": 1513936617154
+        },
+        "given-names": {
+          "value": "Charlotte"
+        },
+        "family-name": {
+          "value": "Debus"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-7156-2022"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-7156-2022/other-names"
+      },
+      "biography": null,
+      "path": "/0000-0002-7156-2022/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1747804066797
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1747804066797
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1747804066797
+                },
+                "last-modified-date": {
+                  "value": 1747804066797
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-7156-2022",
+                    "path": "0000-0002-7156-2022",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Charlotte Debus"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 29331954,
+                "department-name": "Scientific Computing Center (SCC)",
+                "role-title": "Junior Research Group Leader",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-Wurttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-7156-2022/employment/29331954"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-7156-2022/employments"
+    }
+  },
+  "https://orcid.org/0009-0009-6122-7739": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1706785280858
+      },
+      "name": {
+        "created-date": {
+          "value": 1706785280858
+        },
+        "last-modified-date": {
+          "value": 1706785280858
+        },
+        "given-names": {
+          "value": "Tilman"
+        },
+        "family-name": {
+          "value": "K\u00f6hler"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0009-0009-6122-7739"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0009-0009-6122-7739/other-names"
+      },
+      "biography": null,
+      "path": "/0009-0009-6122-7739/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1787577644051
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1787577644051
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1747410511520
+                },
+                "last-modified-date": {
+                  "value": 1787577644051
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0009-0009-6122-7739",
+                    "path": "0009-0009-6122-7739",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Tilman K\u00f6hler"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 29256408,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "address": {
+                    "city": "Karlsruhe",
+                    "region": "Baden-Wurttemberg",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t3en479",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0009-0009-6122-7739/employment/29256408"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0009-0009-6122-7739/employments"
+    }
+  },
+  "https://orcid.org/0000-0002-4366-3088": {
+    "personal-details": {
+      "last-modified-date": {
+        "value": 1698228560687
+      },
+      "name": {
+        "created-date": {
+          "value": 1460759186035
+        },
+        "last-modified-date": {
+          "value": 1460759186035
+        },
+        "given-names": {
+          "value": "Pier Luigi"
+        },
+        "family-name": {
+          "value": "Buttigieg"
+        },
+        "credit-name": null,
+        "source": null,
+        "visibility": "public",
+        "path": "0000-0002-4366-3088"
+      },
+      "other-names": {
+        "last-modified-date": null,
+        "other-name": [],
+        "path": "/0000-0002-4366-3088/other-names"
+      },
+      "biography": {
+        "created-date": {
+          "value": 1460759186037
+        },
+        "last-modified-date": {
+          "value": 1698228560687
+        },
+        "content": "I'm a senior data scientist, digital architect, and strategist.\n\nMy thematic foci are in ocean and biodiversity data (especially microbiome and biomolecular data), as well as their societal links. I contribute to the steering, strategy, and operations of multiple regional and international research data infrastructures and Actions within and related to the UN Decade of Ocean Science for Sustainable Development, including those addressing globally federated digital exchange and digital twinning. I also chair the Ocean Data and Information System Project of the Intergovernmental Oceanographic Commission (IOC) of UNESCO. \n\nMy additional focal areas include digital strategy and architecture development, interoperability approaches, semantic harmonisation, knowledge representation, and high-dimensional data analysis.",
+        "visibility": "public",
+        "path": "/0000-0002-4366-3088/biography"
+      },
+      "path": "/0000-0002-4366-3088/personal-details"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1698228627176
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1698228627176
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1698228627176
+                },
+                "last-modified-date": {
+                  "value": 1698228627176
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 21579685,
+                "department-name": null,
+                "role-title": null,
+                "start-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": null
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Alfred Wegener Institute for Polar and Marine Research",
+                  "address": {
+                    "city": "Bremerhaven",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/032e6b942",
+                    "disambiguation-source": "ROR"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/21579685"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1698228590132
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1594403258584
+                },
+                "last-modified-date": {
+                  "value": 1698228590132
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 12102848,
+                "department-name": "Helmholtz Metadata Collaboration - Earth and Environment",
+                "role-title": "Digital Knowledge Steward & Senior Data Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "2020"
+                  },
+                  "month": {
+                    "value": "06"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": {
+                    "value": "04"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "GEOMAR Helmholtz-Zentrum f\u00fcr Ozeanforschung Kiel",
+                  "address": {
+                    "city": "Kiel",
+                    "region": null,
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/501100003153",
+                    "disambiguation-source": "FUNDREF"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/12102848"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1594403289298
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1405594253898
+                },
+                "last-modified-date": {
+                  "value": 1594403289298
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 364398,
+                "department-name": "HGF-MPG Bridge-group for deep sea ecology and technology",
+                "role-title": "Senior Data Scientist",
+                "start-date": {
+                  "year": {
+                    "value": "2012"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2020"
+                  },
+                  "month": {
+                    "value": "05"
+                  },
+                  "day": {
+                    "value": "31"
+                  }
+                },
+                "organization": {
+                  "name": "Alfred-Wegener-Institut f\u00fcr Polar und Meeresforschung",
+                  "address": {
+                    "city": "Bremerhaven",
+                    "region": "Bremen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "84597",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/364398"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1471528962989
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1405594091050
+                },
+                "last-modified-date": {
+                  "value": 1471528962989
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0002-4366-3088",
+                    "path": "0000-0002-4366-3088",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Pier Luigi Buttigieg"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 364389,
+                "department-name": "Organic Geochemistry",
+                "role-title": "Post-doctoral research associate",
+                "start-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "03"
+                  },
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2014"
+                  },
+                  "month": {
+                    "value": "11"
+                  },
+                  "day": null
+                },
+                "organization": {
+                  "name": "Center for Marine Environmental Sciences (MARUM)",
+                  "address": {
+                    "city": "Bremen",
+                    "region": "Bremen",
+                    "country": "DE"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0002-4366-3088/employment/364389"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0002-4366-3088/employments"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+#curie_map:
+#   hdo: https://purls.helmholtz-metadaten.de/hob/
+#   schema: https://schema.org/
+#   orcid: https://orcid.org/
+#   hdl: https://hdl.handle.net/
+#   provo: http://www.w3.org/ns/prov#
+#   semapv: https://w3id.org/semapv/vocab/
+#mapping_set_id: http://purls.helmholtz-metadaten.de/fdo-semantics/mappings
+#mapping_set_description: "Test excerpt of the Helmholtz KIP mappings. The dateModified row is turned into a narrowMatch, which the curated set does not use yet. The hasMetadata row is kept so a value pointing at another FDO is covered."
+#license: https://creativecommons.org/licenses/by/4.0/
+#mapping_date: '2025-01-31'
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	author_id	mapping_date
+hdl:21.T11148/29f92bd203dd3eaa5a1f	dateCreated	skos:exactMatch	schema:dateCreated	dateCreated	semapv:ManualMappingCuration	https://orcid.org/0000-0002-2818-5890	2025-01-31
+hdl:21.T11148/aafd5fb4c7222e2d950a	dateCreatedRfc3339	skos:exactMatch	schema:dateCreated	dateCreated	semapv:ManualMappingCuration	https://orcid.org/0000-0002-2818-5890	2025-01-31
+hdl:21.T11148/397d831aa3a9d18eb52c	dateModified	skos:narrowMatch	schema:dateModified	dateModified	semapv:ManualMappingCuration	https://orcid.org/0000-0002-2818-5890	2025-01-31
+hdl:21.T11148/c085f1292d7d4a338d96	wasGeneratedBy	skos:broadMatch	provo:wasGeneratedBy	wasGeneratedBy	semapv:ManualMappingCuration	https://orcid.org/0000-0002-4366-3088	2023-03-03
+hdl:21.T11148/d0773859091aeb451528	hasMetadata	skos:exactMatch	hdo:HDO_00006069	has metadata	semapv:ManualMappingCuration	https://orcid.org/0000-0002-2818-5890	2025-01-31
+hdl:21.T11148/1a73af9e7ae00182733b	contact	skos:exactMatch	schema:contactPoints	contactPoints	semapv:ManualMappingCuration	https://orcid.org/0000-0002-2818-5890	2025-01-31

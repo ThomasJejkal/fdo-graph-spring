@@ -1,0 +1,294 @@
+{
+  "https://www.chemotion-repository.net/inchikey/CRQVKDBVTVUHKQ-OMBJQYCLSA-N/CHMO0000470": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/crqvkdbvtvuhkq-ombjqyclsa-n/chmo0000470",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Schissler",
+        "given": "Christoph"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "abstract": "dataset for mass spectrometry (MS) HRMS (H5C88H54N8): calcd 1227.4857, found 1227.4876.",
+    "DOI": "10.14272/CRQVKDBVTVUHKQ-OMBJQYCLSA-N/CHMO0000470",
+    "publisher": "chemotion.net",
+    "title": "mass spectrometry (MS) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/CRQVKDBVTVUHKQ-OMBJQYCLSA-N/CHMO0000470",
+    "copyright": "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+    "version": "1"
+  },
+  "https://www.chemotion-repository.net/inchikey/IKYAJDXLFUIGJJ-GTJPDFRWSA-N.1": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/ikyajdxlfuigjj-gtjpdfrwsa-n.1",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Beck",
+        "given": "Janina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "abstract": "This dataset contains experimental data from a sample (InChI=1S/C21H14O3/c22-18-14-6-2-4-8-16(14)20(24)21-11-12(9-10-17(18)21)13-5-1-3-7-15(13)19(21)23/h1-8,10,12H,9,11H2/t12-,21+/m1/s1). The datasets from the following experiments are available: 1H nuclear magnetic resonance spectroscopy (1H NMR) 13C nuclear magnetic resonance spectroscopy (13C NMR) electron ionisation mass spectrometry (EI-MS) infrared absorption spectroscopy (IR)",
+    "DOI": "10.14272/IKYAJDXLFUIGJJ-GTJPDFRWSA-N.1",
+    "publisher": "chemotion.net",
+    "title": "C21H14O3",
+    "URL": "https://www.chemotion-repository.net/inchikey/IKYAJDXLFUIGJJ-GTJPDFRWSA-N.1",
+    "version": "1"
+  },
+  "https://www.chemotion-repository.net/inchikey/PLVZHOAUEJAYPS-FMQUCBEESA-N/CHMO0000604": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/plvzhoauejayps-fmqucbeesa-n/chmo0000604",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Gräßle",
+        "given": "Simone"
+      },
+      {
+        "family": "Wippert",
+        "given": "Nicolai"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "abstract": "dataset for heteronuclear single quantum coherence (HSQC)",
+    "DOI": "10.14272/PLVZHOAUEJAYPS-FMQUCBEESA-N/CHMO0000604",
+    "publisher": "chemotion-repository",
+    "title": "heteronuclear single quantum coherence (HSQC) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/PLVZHOAUEJAYPS-FMQUCBEESA-N/CHMO0000604",
+    "copyright": "Creative Commons Attribution Share Alike 4.0 International",
+    "version": "1"
+  },
+  "https://www.chemotion-repository.net/inchikey/BFJBMPFRZOBDQG-UHFFFAOYSA-N/CHMO0000596": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/bfjbmpfrzobdqg-uhfffaoysa-n/chmo0000596",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Šimek",
+        "given": "Helena"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "abstract": "dataset for distortionless enhancement with polarization transfer (DEPT)",
+    "DOI": "10.14272/BFJBMPFRZOBDQG-UHFFFAOYSA-N/CHMO0000596",
+    "publisher": "chemotion.net",
+    "title": "distortionless enhancement with polarization transfer (DEPT) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/BFJBMPFRZOBDQG-UHFFFAOYSA-N/CHMO0000596",
+    "copyright": "Creative Commons Attribution Share Alike 4.0 International",
+    "version": "1"
+  },
+  "https://www.chemotion-repository.net/inchikey/SJMISYYGKQCAKA-UHFFFAOYSA-N": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/sjmisyygkqcaka-uhfffaoysa-n",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Gräßle",
+        "given": "Simone"
+      }
+    ],
+    "contributor": [
+      {
+        "literal": "Karlsruhe Institute Of Technology, Institute Of Organic Chemistry (Stefan Bräse Group)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "abstract": "This is a molecule publication.",
+    "DOI": "10.14272/SJMISYYGKQCAKA-UHFFFAOYSA-N",
+    "publisher": "chemotion.net",
+    "title": "N-(2,6-difluorobenzyl)-9-isopropyl-9H-purin-6-amine",
+    "URL": "http://www.chemotion.net/inchikey/SJMISYYGKQCAKA-UHFFFAOYSA-N"
+  },
+  "https://www.chemotion-repository.net/inchikey/MKUFXENKLAEJKE-UHFFFAOYSA-N/Mass": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/mkufxenklaejke-uhfffaoysa-n/mass",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Vanderheiden-Schroen",
+        "given": "Sylvia"
+      },
+      {
+        "family": "Gräßle",
+        "given": "Simone"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "abstract": "dataset for Mass",
+    "DOI": "10.14272/MKUFXENKLAEJKE-UHFFFAOYSA-N/MASS",
+    "publisher": "chemotion.net",
+    "title": "Mass (, InChI=1S/C14H14N2O3/c1-9-7-11(8-10(2)15-9)14(17)12-5-3-4-6-13(12)16(18)19/h3-8,14,17H,1-2H3)",
+    "URL": "https://www.chemotion.net/inchikey/MKUFXENKLAEJKE-UHFFFAOYSA-N/Mass"
+  },
+  "https://www.chemotion-repository.net/inchikey/XJHPHMLSCVFADT-UHFFFAOYSA-N/CHMO0000630": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/xjhphmlscvfadt-uhfffaoysa-n/chmo0000630",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Liagre",
+        "given": "Chloé"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "abstract": "dataset for infrared absorption spectroscopy (IR) IR (ATR, ṽ) = 3162 (w), 1720 (vs), 1619 (w), 1565 (w), 1500 (s), 1476 (m), 1451 (m), 1408 (s), 1368 (w), 1351 (w), 1283 (w), 1254 (vs), 1169 (vs), 1139 (m), 1054 (s), 1031 (vs), 963 (vs), 950 (vs), 921 (s), 827 (s), 807 (vs), 761 (vs), 696 (m), 674 (m), 659 (w), 649 (m), 616 (w), 603 (m), 589 (m), 534 (w), 414 (s), 378 (m) cm–1.",
+    "DOI": "10.14272/XJHPHMLSCVFADT-UHFFFAOYSA-N/CHMO0000630",
+    "publisher": "chemotion.net",
+    "title": "infrared absorption spectroscopy (IR) ()",
+    "URL": "https://www.chemotion-repository.net/inchikey/XJHPHMLSCVFADT-UHFFFAOYSA-N/CHMO0000630",
+    "copyright": "Creative Commons Attribution Share Alike 4.0 International",
+    "version": "1"
+  },
+  "https://www.chemotion-repository.net/inchikey/VXNBSNYXVNPLRD-UHFFFAOYSA-N": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/vxnbsnyxvnplrd-uhfffaoysa-n",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Wessely",
+        "given": "Isabelle"
+      }
+    ],
+    "contributor": [
+      {
+        "literal": "Karlsruhe Institute Of Technology, Institute Of Organic Chemistry (Stefan Bräse Group)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "abstract": "This is a molecule publication.",
+    "DOI": "10.14272/VXNBSNYXVNPLRD-UHFFFAOYSA-N",
+    "publisher": "chemotion.net",
+    "title": "triphenylene-2,3,6,7,10,11-hexacarboxylic acid",
+    "URL": "http://www.chemotion.net/inchikey/VXNBSNYXVNPLRD-UHFFFAOYSA-N"
+  },
+  "https://www.chemotion-repository.net/inchikey/TVOSEASRHAEMSD-ZRKWFTTGSA-N/Mass/EI": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/tvoseasrhaemsd-zrkwfttgsa-n/mass/ei",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "literal": "Sabilla Zhong"
+      }
+    ],
+    "contributor": [
+      {
+        "literal": "Karlsruhe Institute Of Technology, Institute Of Organic Chemistry (Stefan Bräse Group)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "abstract": "This is a dataset.",
+    "DOI": "10.14272/TVOSEASRHAEMSD-ZRKWFTTGSA-N/MASS/EI",
+    "publisher": "chemotion.net",
+    "title": "Mass/EI - MS (EI, 70 eV) (Ethyl (2S,4S,6S)-4,6-bis(7-methyl-1H-indol-3-yl)-1-phenylpiperidine-2-carboxylate)",
+    "URL": "http://www.chemotion.net/inchikey/TVOSEASRHAEMSD-ZRKWFTTGSA-N/Mass/EI"
+  },
+  "https://www.chemotion-repository.net/inchikey/IGEMWXAPJBWLLG-UHFFFAOYSA-N.2": {
+    "type": "dataset",
+    "id": "https://doi.org/10.14272/igemwxapjbwllg-uhfffaoysa-n.2",
+    "categories": [
+      "Chemistry"
+    ],
+    "language": "en",
+    "author": [
+      {
+        "family": "Langer",
+        "given": "Lukas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "abstract": "This is a physical chemical entity[CHEBI_24431] associated with a molecule[CHEBI_25367]. The molecule[CHEBI_25367] can be described by the following structural desciptors[cheminf_000085]: InChI descriptor[cheminf_000113]: InChI=1S/C11H12OS/c12-13(10-4-2-1-3-5-10)11-6-9(7-11)8-11/h1-5,9H,6-8H2, and canonical SMILES descriptor[cheminf_000007]: O=S(C12CC(C1)C2)c1ccccc1, and by the IUPAC name[cheminf_000107]: 1-(benzenesulfinyl)bicyclo[1.1.1]pentane. The physical chemical entity[CHEBI_24431] has a component solvent[CHEBI_46787] which is described by the canonical SMILES descriptor[cheminf_000007]: The physical chemical entity[CHEBI_24431] has the following Sample ID as registered in the research data repository chemotion (www.chemotion-repository.net, https://doi.org/10.25504/FAIRsharing.iagXcR): CRS-28866 The physical chemical entity[CHEBI_24431] can be described by the physical descriptors [CHEMINF_000025]: Melting point descriptor[CHEMINF_000256]: Boiling point descriptor[CHEMINF_000257]: Refractive index descriptor[CHEMINF_000253]: The physical chemical entity[CHEBI_24431] can be further described by the following assays[OBI:0000070][CHMO:0001133]: CHMO:0000593 | 1H nuclear magnetic resonance spectroscopy (1H NMR) The physical chemical entity[CHEBI_24431] was deposited to the Molecule Archive of the Karlsruhe Insitute of Technology (KIT) with the following Sample ID: Used ontologies: CHEBI - Chemical Entities of Biological Interest CHEMINF - chemical information ontology (information entities about chemical entities) CHMO - Chemical Methods Ontology OBI - Ontology for Biomedical Investigations",
+    "DOI": "10.14272/IGEMWXAPJBWLLG-UHFFFAOYSA-N.2",
+    "publisher": "chemotion-repository",
+    "title": "Bicyclo[1.1.1]pentyl phenyl sulfoxide",
+    "URL": "https://www.chemotion-repository.net/inchikey/IGEMWXAPJBWLLG-UHFFFAOYSA-N.2",
+    "version": "1"
+  }
+}

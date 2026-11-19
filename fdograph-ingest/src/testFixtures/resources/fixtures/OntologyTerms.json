@@ -1,0 +1,111 @@
+{
+  "http://purl.obolibrary.org/obo/CHMO_0000595": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0000595",
+    "lang": "en",
+    "description": [
+      "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them."
+    ],
+    "synonyms": [
+      "13C NMR spectroscopy",
+      "13C NMR",
+      "13C nuclear magnetic resonance spectrometry",
+      "13C-NMR spectrometry",
+      "13C-NMR spectroscopy",
+      "C-NMR",
+      "carbon NMR"
+    ],
+    "annotation": {
+      "database_cross_reference": [
+        "FIX:0000135"
+      ],
+      "id": [
+        "CHMO:0000595"
+      ]
+    },
+    "label": "13C nuclear magnetic resonance spectroscopy",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0000595",
+    "obo_id": "CHMO:0000595",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "Spectroscopy where the energy states of 13C nuclei placed in a static magnetic field are interrogated by inducing transitions between the states via radio frequency irradiation. Each experiment consists of a sequence of radio frequency pulses with delay periods in between them.",
+        "oboXrefs": [
+          {
+            "database": "rsc",
+            "id": "pr",
+            "description": null,
+            "url": null
+          }
+        ]
+      }
+    ],
+    "obo_xref": [
+      {
+        "database": "FIX",
+        "id": "0000135",
+        "description": null,
+        "url": "http://purl.obolibrary.org/obo/FIX_0000135"
+      }
+    ],
+    "obo_synonym": null,
+    "is_preferred_root": false
+  },
+  "http://purl.obolibrary.org/obo/CHMO_0001075": {
+    "iri": "http://purl.obolibrary.org/obo/CHMO_0001075",
+    "lang": "en",
+    "description": [
+      "A process where a sample is analyzed for its elemental and sometimes isotopic composition (the elements present and sometimes their weight percentage)."
+    ],
+    "synonyms": [
+      "EA"
+    ],
+    "annotation": {
+      "id": [
+        "CHMO:0001075"
+      ]
+    },
+    "label": "elemental analysis",
+    "ontology_name": "chmo",
+    "ontology_prefix": "CHMO",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chmo.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": true,
+    "is_root": false,
+    "short_form": "CHMO_0001075",
+    "obo_id": "CHMO:0001075",
+    "in_subset": null,
+    "obo_definition_citation": [
+      {
+        "definition": "A process where a sample is analyzed for its elemental and sometimes isotopic composition (the elements present and sometimes their weight percentage).",
+        "oboXrefs": [
+          {
+            "database": null,
+            "id": "https://orcid.org/0000-0002-0640-0422",
+            "description": null,
+            "url": "https://orcid.org/0000-0002-0640-0422"
+          }
+        ]
+      }
+    ],
+    "obo_xref": null,
+    "obo_synonym": [
+      {
+        "name": "EA",
+        "scope": "hasExactSynonym",
+        "type": "acronym",
+        "xrefs": []
+      }
+    ],
+    "is_preferred_root": false
+  }
+}

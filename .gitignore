@@ -1,0 +1,5 @@
+build/
+.gradle/
+.idea/
+*.sqlite
+stores-java/
