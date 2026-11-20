@@ -70,7 +70,8 @@ public class Orcids implements ValueEnricher {
         }
         String creditName = fieldValue(name.get("credit-name"));
         String fullName = creditName != null && !creditName.isEmpty() ? creditName : String.join(" ", givenFamily);
-
+        //if profile is private and no credit provided, use 'private' as fullname
+        fullName = fullName.isEmpty() ? "private" : fullName;
         var organizations = new LinkedHashSet<String>();
         var employments = (Map<String, Object>) entry.get("employments");
         for (Object group : (List<Object>) employments.get("affiliation-group")) {
@@ -82,7 +83,7 @@ public class Orcids implements ValueEnricher {
             }
             // department-name left out: topical words like "Organic Chemistry" spam search
         }
-        // affiliations describe a person
+        // return ORCiD props
         return Props.of(fullName, List.of(), String.join("\n", organizations));
     }
 

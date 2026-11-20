@@ -18,22 +18,22 @@ public class InfoTypeService {
     }
 
     /** The mappings an info type takes part in, whether as subject or as object. */
-    public List<MappingRow> inspectMappings(String term) {
+    public List<MappingRow> inspectMappings(String pid) {
         var rows = graph.query("""
-                MATCH (info_type:InfoType {term: $term})
-                MATCH (mapping:Mapping) -[:SUBJECT|OBJECT]-> (info_type)
-                MATCH (subject) <-[:SUBJECT]- (mapping) -[:OBJECT]-> (object)
-                MATCH (mapping) -[:AUTHOR]-> (author:Value)
-                RETURN subject.term AS subject_id,
+                MATCH (infoTypeNode:InfoType {pid: $pid})
+                MATCH (mappingNode:Mapping) -[:HAS_SUBJECT|HAS_OBJECT]-> (infoTypeNode)
+                MATCH (subject) <-[:HAS_SUBJECT]- (mappingNode) -[:HAS_OBJECT]-> (object)
+                MATCH (mappingNode) -[:HAS_AUTHOR]-> (author:Value)
+                RETURN subject.pid AS subject_id,
                        subject.name AS subject_label,
-                       mapping.predicate AS predicate_id,
-                       object.term AS object_id,
+                       mappingNode.predicate AS predicate_id,
+                       object.pid AS object_id,
                        object.name AS object_label,
-                       mapping.mapping_justification AS mapping_justification,
-                       mapping.mapping_date AS mapping_date,
-                       author.term AS author_id,
+                       mappingNode.mapping_justification AS mapping_justification,
+                       mappingNode.mapping_date AS mapping_date,
+                       author.raw_value AS author_id,
                        author.name AS author_label
-                """, Map.of("term", term));
+                """, Map.of("pid", pid));
         return rows.stream().map(r -> new MappingRow(
                 (String) r.get("subject_id"), (String) r.get("subject_label"),
                 (String) r.get("predicate_id"), (String) r.get("object_id"),
@@ -43,17 +43,17 @@ public class InfoTypeService {
     }
 
     /** The values an info type holds, the most used first. */
-    public List<ValueRow> inspectValues(String term, long limit) {
+    public List<ValueRow> inspectValues(String pid, long limit) {
         var rows = graph.query("""
-                MATCH (:InfoType { term: $term }) <-[:TYPE]- (attr) -[:VALUE]-> (value:Value)
-                RETURN value.term AS term,
+                MATCH (:InfoType { pid: pid }) <-[:HAS_TYPE]- (attr) -[:VALUE]-> (value:Value)
+                RETURN value.raw_value AS raw_value,
                        value.name AS name,
                        count { (attr) <-[:HAS_ATTR]- () } AS occurrences
                 ORDER BY occurrences DESC
                 LIMIT $limit
-                """, Map.of("term", term, "limit", limit));
+                """, Map.of("pid", pid, "limit", limit));
         return rows.stream().map(r -> new ValueRow(
-                (String) r.get("term"), (String) r.get("name"),
+                (String) r.get("raw_value"), (String) r.get("name"),
                 ((Number) r.get("occurrences")).longValue())).toList();
     }
 }

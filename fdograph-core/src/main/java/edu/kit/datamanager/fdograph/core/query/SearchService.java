@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class SearchService {
 
-    /** A name match counts most, an alternative name less, a description least. */
+    /** Field weights for fulltext query. */
     private static final Map<String, Integer> FIELDS = new LinkedHashMap<>();
 
     static {
@@ -38,27 +38,27 @@ public class SearchService {
 
     /**
      * FDOs by the summed score of their matching values, so words may match different ones. Each
-     * FDO comes with its matches, best first, so the caller can see what its score is made of.
+     * FDO comes with its matches best first, so the caller can see what its score is made of.
      */
     @SuppressWarnings("unchecked")
     public List<FdoHit> searchFdos(String text, long limit) {
         var rows = graph.query("""
                 CALL db.index.fulltext.queryNodes('value_text', $text)
-                YIELD node AS value, score
-                MATCH (fdo:FDO) -[:HAS_ATTR]-> (:Attribute) -[:VALUE]-> (value)
-                WITH fdo, value, coalesce(value.name, value.term) AS name, score
+                YIELD node AS valueNode, score
+                MATCH (fdo:FDO) -[:HAS_ATTR]-> (:Attribute) -[:HAS_VALUE]-> (valueNode)
+                WITH fdo, valueNode, coalesce(valueNode.name, valueNode.raw_value) AS name, score
                 ORDER BY score DESC
-                WITH fdo, collect({term: value.term, name: name, score: score}) AS matches,
+                WITH fdo, collect({raw_value: valueNode.raw_value, name: name, score: score}) AS matches,
                      sum(score) AS score
-                RETURN fdo.term AS term, score, matches
+                RETURN fdo.pid AS pid, score, matches
                 ORDER BY score DESC
                 LIMIT $limit
                 """, Map.of("text", boosted(text), "limit", limit));
         return rows.stream().map(row -> new FdoHit(
-                (String) row.get("term"),
+                (String) row.get("pid"),
                 ((Number) row.get("score")).doubleValue(),
                 ((List<Map<String, Object>>) row.get("matches")).stream()
-                        .map(m -> new Match((String) m.get("term"), (String) m.get("name"),
+                        .map(m -> new Match((String) m.get("raw_value"), (String) m.get("name"),
                                 ((Number) m.get("score")).doubleValue()))
                         .toList())).toList();
     }
@@ -66,13 +66,13 @@ public class SearchService {
     public List<InfoTypeHit> searchInfoTypes(String text, long limit) {
         var rows = graph.query("""
                 CALL db.index.fulltext.queryNodes('info_type_text', $text)
-                YIELD node AS info_type, score
-                RETURN info_type.term AS term, coalesce(info_type.name, info_type.term) AS name, score
+                YIELD node AS infoTypeNode, score
+                RETURN infoTypeNode.pid AS pid, coalesce(infoTypeNode.name, infoTypeNode.pid) AS name, score
                 ORDER BY score DESC
                 LIMIT $limit
                 """, Map.of("text", boosted(text), "limit", limit));
         return rows.stream().map(row -> new InfoTypeHit(
-                (String) row.get("term"), (String) row.get("name"),
+                (String) row.get("pid"), (String) row.get("name"),
                 ((Number) row.get("score")).doubleValue())).toList();
     }
 }

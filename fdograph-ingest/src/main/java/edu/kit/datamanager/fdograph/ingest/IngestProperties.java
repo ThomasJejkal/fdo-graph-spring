@@ -14,7 +14,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  *                  {@code stores-java} in the data directory, as the Python caches are pickled
  */
 @ConfigurationProperties("fdograph.ingest")
-public record IngestProperties(@DefaultValue("../data") Path dataDir, Path storesDir) {
+public record IngestProperties(@DefaultValue("./data") Path dataDir, Path storesDir) {
 
     public IngestProperties {
         if (storesDir == null) {

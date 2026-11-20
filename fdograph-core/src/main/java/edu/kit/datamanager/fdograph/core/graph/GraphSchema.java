@@ -24,7 +24,7 @@ public class GraphSchema {
     static final List<String> STATEMENTS = List.of(
             "CREATE CONSTRAINT value_term IF NOT EXISTS FOR (v:Value) REQUIRE v.term IS UNIQUE",
             "CREATE CONSTRAINT info_type_term IF NOT EXISTS FOR (t:InfoType) REQUIRE t.term IS UNIQUE",
-            "CREATE CONSTRAINT attribute_key IF NOT EXISTS FOR (a:Attribute) REQUIRE a.key IS UNIQUE",
+            "CREATE CONSTRAINT attribute_key IF NOT EXISTS FOR (a:Attribute) REQUIRE a.hash IS UNIQUE",
             "CREATE FULLTEXT INDEX value_text IF NOT EXISTS FOR (v:Value) ON EACH [v.name, v.alt_names, v.description]",
             "CREATE FULLTEXT INDEX info_type_text IF NOT EXISTS FOR (t:InfoType) ON EACH [t.name, t.alt_names, t.description]");
 

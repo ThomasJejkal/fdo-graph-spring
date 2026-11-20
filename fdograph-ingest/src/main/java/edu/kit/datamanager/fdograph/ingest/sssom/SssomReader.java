@@ -217,7 +217,7 @@ public final class SssomReader {
      * @param metadata The metadata map obtained from the sssom header.
      * @param source The source filename for logging purposes.
      *
-     * @return A key-value map containing the prefix and the namespace.
+     * @return A hash-value map containing the prefix and the namespace.
      */
     private static Map<String, String> prefixMap(Map<String, Object> metadata, String source) {
         if (!(metadata.get("curie_map") instanceof Map<?, ?> curieMap)) {

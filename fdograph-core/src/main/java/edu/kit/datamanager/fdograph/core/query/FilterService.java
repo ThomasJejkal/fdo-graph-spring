@@ -26,12 +26,21 @@ public class FilterService {
     public List<String> allFdos(long limit) {
         return terms(graph.query("""
                 MATCH (fdo:FDO)
-                RETURN fdo.term AS term
+                RETURN fdo.pid AS pid
                   LIMIT $limit
                 """, Map.of("limit", limit)));
     }
 
-    /** FDOs satisfying every filter; no filters at all means every FDO. */
+    /** Filter FDOs by the provided list of filters and return a max. of limit results. Filters are provided as list. Each Filter may contain
+     *  an info_type, i.e., the type to match, which is optional, and a value to match, which is mandatory. An object is returned if it
+     *  satisfies all provided filters. If no info_type is provided, all attributes are checked for having the provided value. Matching the
+     *  values is done case-insensitive and using CONTAINS, such that also partly matching values will succeed.
+     *
+     * @param filters A list of filters.
+     * @param limit The max. number of returned pids.
+     *
+     * @return A list of FDO PIDs matching all filters.
+     */
     public List<String> filterFdos(List<Filter> filters, long limit) {
         if (filters.isEmpty()) {
             return allFdos(limit);
@@ -48,10 +57,10 @@ public class FilterService {
                 // gather all attributes that would satisfy a particular filter
                 CALL (filter) {
                     UNWIND filter.values AS value_term
-                    MATCH (:Value { term: value_term }) <-[:VALUE]- (attr:Attribute) -[:TYPE]-> (type)
-                    // fallback to type.term for wildcard info type for trivial match
-                    MATCH (type) <-[:SUBSUMES*0..1]-
-                          (:InfoType { term: coalesce(filter.info_type, type.term) })
+                    MATCH (value:Value) <-[:HAS_VALUE]- (attr:Attribute) -[:HAS_TYPE]-> (type) //select value node
+                    WHERE toLower(value.raw_value) CONTAINS toLower(value_term) //apply case insensitive contains
+                    // fallback to type.pid for wildcard info type for trivial match
+                    MATCH (type) <-[:SUBSUMES*0..1]-(:InfoType { pid: coalesce(filter.info_type, type.pid) })
                     // breadth = how many FDOs the filter would bring in
                     RETURN collect(DISTINCT attr) AS attrs,
                            sum(count { (attr) <-[:HAS_ATTR]- () }) AS breadth
@@ -67,17 +76,32 @@ public class FilterService {
                         WHERE (candidate) -[:HAS_ATTR]-> (attr)
                     )
                 )
-                RETURN DISTINCT candidate.term AS term
+                RETURN DISTINCT candidate.pid AS pid
                 LIMIT $limit
                 """, Map.of("filters", parameters, "limit", limit)));
     }
 
-    /** The FDOs pointing at a term; meant for FDO terms but usable more generically. */
-    public List<String> backlinks(String term, String infoType, long limit) {
-        return filterFdos(List.of(new Filter(infoType, List.of(term))), limit);
+    /**
+     * Check explicitly, which FDOs are having an attribute of type infoType with the provided value.
+     *
+     * @param infoType The attribute type or empty for wildcard check.
+     * @param value The value the attribute of type infoType must have for the FDO to match.
+     * @param limit The max. number of returned pids.
+     *
+     * @return A list of FDO PIDs.
+     */
+    public List<String> backlinks(String infoType, String value, long limit) {
+        return filterFdos(List.of(new Filter(infoType, List.of(value))), limit);
     }
 
+    /**
+     * Collect results in a list.
+     *
+     * @param rows Result rows, only containing a pid column.
+     *
+     * @return The list of PIDs extracted from the rows.
+     */
     private static List<String> terms(List<Map<String, Object>> rows) {
-        return rows.stream().map(row -> (String) row.get("term")).toList();
+        return rows.stream().map(row -> (String) row.get("pid")).toList();
     }
 }

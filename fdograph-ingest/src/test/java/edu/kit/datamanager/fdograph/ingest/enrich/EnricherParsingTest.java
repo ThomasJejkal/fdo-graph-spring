@@ -66,9 +66,11 @@ class EnricherParsingTest {
         details.put("name", null);
         var entry = Map.<String, Object>of("personal-details", details,
                 "employments", Map.of("affiliation-group", List.of()));
+        //personal details provided, but private ... expect private value
+        assertThat(orcids.enrich("x", entry).name()).isEqualTo("private");
+        //no personal details at all, expect null
+        assertThat(orcids.enrich("x", Map.of()).name()).isEqualTo(null);
 
-        assertThat(orcids.enrich("x", entry)).isEqualTo(Props.EMPTY);
-        assertThat(orcids.enrich("x", Map.of())).isEqualTo(Props.EMPTY);
     }
 
     @Test

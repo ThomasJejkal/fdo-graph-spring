@@ -53,6 +53,6 @@ public class FdoController {
             @RequestParam String term,
             @RequestParam(required = false) String infoType,
             @RequestParam(defaultValue = Limits.DEFAULT) long limit) {
-        return filters.backlinks(term, infoType, Limits.check(limit));
+        return filters.backlinks(infoType, term, Limits.check(limit));
     }
 }

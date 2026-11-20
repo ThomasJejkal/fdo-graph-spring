@@ -10,12 +10,10 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.List;
-import java.util.Map;
 
 import edu.kit.datamanager.fdograph.core.model.Filter;
 import edu.kit.datamanager.fdograph.core.model.Results.FdoHit;
@@ -150,8 +148,8 @@ class ControllerTest {
 
     @Test
     void backlinksTakeThePidAsQueryParameter() throws Exception {
-        when(filters.backlinks(PID, null, 25)).thenReturn(List.of("21.T1/other"));
-        when(filters.backlinks(PID, "21.T1/type", 25)).thenReturn(List.of());
+        when(filters.backlinks(null, PID, 25)).thenReturn(List.of("21.T1/other"));
+        when(filters.backlinks("21.T1/type", PID, 25)).thenReturn(List.of());
 
         mvc.perform(get("/fdos/backlinks").param("term", PID))
                 .andExpect(status().isOk())

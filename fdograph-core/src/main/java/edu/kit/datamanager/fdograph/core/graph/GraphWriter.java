@@ -64,9 +64,50 @@ public class GraphWriter {
     }
 
     /**
+     * Prepare the graph contents for all info types. The function will go through all PIDs and though all attributes
+     * per PID and extract the info type as well as the enrichment information. Both are put into a map of which the
+     * hash is the info type and the value are the graph contents, i.e., into_type and enriched_info_type.
+     *
+     * @param fdoPids The list of FDO PIDs.
+     * @param records The map of FDO record where the FDO PID is the hash.
+     * @param enrichment The enrichment information for all types.
+     *
+     * @return A map containing keys into_type and enriched_info_type.
+     */
+    public static List<Map<String, Object>> collectInfoTypeNodes(
+            List<String> fdoPids, Map<String, List<Attr>> records, Enrichment enrichment) {
+        var infoTypeNodes = new LinkedHashMap<String, Map<String, Object>>();
+        for (String fdoPid : fdoPids) {
+            for (Attr fdoAttribute : records.get(fdoPid)) {
+                infoTypeNodes.computeIfAbsent(fdoAttribute.infoType(), attrInfoType -> Map.of(
+                        "pid", attrInfoType,
+                        "enrichment_map", enrichment.infoType(attrInfoType).toMap()));
+            }
+        }
+        return new ArrayList<>(infoTypeNodes.values());
+    }
+
+    /**
+     * Write all info type nodes to the graph. The provided list of nodes comes from distinctInfoTypes and be
+     * directly used. The model looks as follows:
+     *
+     * infoTypeNode:InfoType {pid, ...enrichment_map)
+     *
+     * @param infoTypeMaps A list of maps containing the info type pid and the enrichment information
+     *                     in field with enriched_info_type.
+     */
+    public void writeInfoTypeNodes(List<Map<String, Object>> infoTypeMaps) {
+        graph.write("""
+                UNWIND $infoTypeMaps AS infoTypeMap //for all infoTypeMaps
+                MERGE (infoTypeNode:InfoType { pid: infoTypeMap.pid }) //find or create InfoType node with pid property
+                SET infoTypeNode += infoTypeMap.enrichment_map //add enriched information to node
+                """, Map.of("infoTypeMaps", infoTypeMaps));
+    }
+
+    /**
      * Collect information for attribute nodes. The method will traverse all FDOs and their records and will obtain
      * available enrichment information for each attribute values. Based in this, it will create a map of nodes
-     * containing the attribute key, the info type, the value, and the enrichment contents.
+     * containing the attribute hash, the info type, the value, and the enrichment contents.
      *
      * @param fdoPids The list of FDO PIDs.
      * @param records The list of FDO records by PID.
@@ -79,17 +120,18 @@ public class GraphWriter {
         var attributeNodes = new LinkedHashMap<String, Map<String, Object>>();
         for (String fdoPid : fdoPids) {
             for (Attr attr : records.get(fdoPid)) {
-                attributeNodes.computeIfAbsent(attr.key(), key -> {
+                attributeNodes.computeIfAbsent(attr.hash(), hash -> {
                     Props enriched = enrichment.value(attr.value());
                     if (enriched.isEmpty()) {
                         //no enrichment found, use naive enrichment
                         enriched = literalProps(enrichment.infoType(attr.infoType()), attr.value());
                     }
                     return Map.of(
-                            "attribute", key,
+                            "hash", hash,
+                            "parent", fdoPid,
                             "info_type", attr.infoType(),
-                            "value", attr.value(),
-                            "enriched_value", enriched.toMap());
+                            "raw_value", attr.value(),
+                            "enrichment_map", enriched.toMap());
                 });
             }
         }
@@ -97,20 +139,41 @@ public class GraphWriter {
     }
 
     /**
-     * Write the attribute nodes to the graph.
+     * Write the attribute nodes to the graph. The model is as follows:
+     *
+     * node:Attribute(hash:attributeNode.hash, parent:attributeNode.parent) - :TYPE -> node:InfoType(pid:attributeNode.info_type)
+     * node:Attribute - :VALUE -> node:Value(raw_value:attributeNode.raw_value + attributeNode.enriched_values)
+     *
+     * Afterward, attribute nodes in the graph, that no longer appear for the parent FDO, are removed, as well as value nodes.
+     *
+     * @param attributeMaps Map contents, i.e., all properties of all attribute nodes to add.
      */
-    private void writeAttributeNodes(List<Map<String, Object>> attributeNodes) {
+    private void writeAttributeNodes(List<Map<String, Object>> attributeMaps) {
         graph.write("""
-                UNWIND attributeNodes AS attributeNode
-                MERGE (attribute:Attribute { key: attributeNode.attribute })
-                WITH attributeNode, attribute
-                MATCH (info_type:InfoType { term: attributeNode.info_type })
-                MERGE (attribute) -[:TYPE]-> (info_type)
+                UNWIND $attributeMaps AS attributeMap //go over all maps
+                MERGE (attributeNode:Attribute { hash: attributeMap.hash , parent: attributeMap.parent}) //find or create attribute node with hash and parent
+                WITH attributeMap, attributeNode //pass attributeMap and attribute (test if needed)
+                MATCH (infoTypeNode:InfoType { pid: attributeMap.info_type }) //obtain InfoType node (this will stop here if node is missing)
+                MERGE (attributeNode) -[:HAS_TYPE]-> (infoTypeNode) //link attribute and infoTypeNode nodes via :TYPE
                 
-                MERGE (value:Value { term: attributeNode.value })
-                SET value += attributeNode.enriched_value
-                MERGE (attribute) -[:VALUE]-> (value)
-                """, Map.of("attributeNodes", attributeNodes));
+                MERGE (attributeValueNode:Value { raw_value: attributeMap.raw_value }) //find or create attribute value node and assign property term
+                SET attributeValueNode += attributeMap.enrichment_map //assign enriched properties to value node
+                MERGE (attributeNode) -[:HAS_VALUE]-> (attributeValueNode) //link attribute and value nodes via :HAS_VALUE
+                
+                //remove attributes that are no longer in record
+                MATCH (fdo:FDO {pid: attributeMap.parent})
+                WITH fdo, [a IN attributeMap | a.hash] AS newKeys
+                MATCH (fdo)-[:HAS_ATTR]->(attribute:Attribute)
+                WHERE NOT attribute.hash IN newKeys
+                DETACH DELETE attribute
+                
+                //remove orphaned values (keep InfoType nodes even if they are orphaned)
+                MATCH (value:Value)
+                WHERE NOT EXISTS {
+                    MATCH (:Attribute)-[:HAS_VALUE]->(value)
+                }
+                DETACH DELETE value
+                """, Map.of("attributeMaps", attributeMaps));
     }
 
     /**
@@ -135,81 +198,46 @@ public class GraphWriter {
     }
 
     /**
-     * Prepare the graph contents for all info types. The function will go through all PIDs and though all attributes
-     * per PID and extract the info type as well as the enrichment information. Both are put into a map of which the
-     * key is the info type and the value are the graph contents, i.e., into_type and enriched_info_type.
-     *
-     * @param fdoPids The list of FDO PIDs.
-     * @param records The map of FDO record where the FDO PID is the key.
-     * @param enrichment The enrichment information for all types.
-     *
-     * @return A map containing keys into_type and enriched_info_type.
-     */
-    public static List<Map<String, Object>> collectInfoTypeNodes(
-            List<String> fdoPids, Map<String, List<Attr>> records, Enrichment enrichment) {
-        var infoTypeNodes = new LinkedHashMap<String, Map<String, Object>>();
-        for (String fdoPid : fdoPids) {
-            for (Attr fdoAttribute : records.get(fdoPid)) {
-                infoTypeNodes.computeIfAbsent(fdoAttribute.infoType(), attrInfoType -> Map.of(
-                        "info_type", attrInfoType,
-                        "enriched_info_type", enrichment.infoType(attrInfoType).toMap()));
-            }
-        }
-        return new ArrayList<>(infoTypeNodes.values());
-    }
-
-    /**
-     * Write all info type nodes to the graph. The provided list of nodes comes from distinctInfoTypes and be directly used.
-     *
-     * @param infoTypeNodes A list of maps containing the info type id in field info_type and the enrichment information
-     *                     in field with key enriched_info_type.
-     */
-    public void writeInfoTypeNodes(List<Map<String, Object>> infoTypeNodes) {
-        graph.write("""
-                UNWIND $infoTypeNodes AS infoTypeNode
-                MERGE (info_type:InfoType { term: infoTypeNode.info_type })
-                SET info_type += infoTypeNode.enriched_info_type
-                """, Map.of("infoTypeNodes", infoTypeNodes));
-    }
-
-    /**
-     * Prepare the graph contents for all FDOs. The function will go through all PIDs and though all attributes
-     * per PID and will for each pair create a map of fdo and attribute key. All maps are then returned as list. There
+     * Prepare the graph contents for all FDOs. The method will go through all PIDs and though all attributes
+     * per PID and will for each pair create a map of fdo and attribute hash. All maps are then returned as list. There
      * is no further content added, as types and attributes are ingested separately before, such that additional
      * enrichment information is already in the graph.
      *
      * @param fdoPids The list of FDO PIDs.
-     * @param records The map of FDO record where the FDO PID is the key.
+     * @param records The map of FDO records where the FDO pid is the key.
      *
-     * @return A list containing a map of fdo PID and attribute key for each attribute.
+     * @return A list containing a map of fdo PID and attribute hash for each attribute.
      */
     private List<Map<String, Object>> collectFdoNodes(List<String> fdoPids, Map<String, List<Attr>> records){
         var fdoNodes = new ArrayList<Map<String, Object>>();
         for (String fdoPid : fdoPids) {
             List<Attr> fdoAttributes = records.get(fdoPid);
             for (Attr fdoAttribute : fdoAttributes) {
-                fdoNodes.add(Map.of("fdo", fdoPid, "attribute", fdoAttribute.key()));
+                fdoNodes.add(Map.of("pid", fdoPid, "attributeHash", fdoAttribute.hash()));
             }
         }
         return fdoNodes;
     }
 
     /**
-     * Write all FDOs to the graph. The function brings together the PIDs and the attributes in multiple nodes all
-     * linked to the same FDO by PID.
+     * Write all FDOs to the collected map. The method takes all pid-attribute_hash tuples as flat list and writes them
+     * sequentially. Links between an already written FDO and additional attributes are established automatically. FDO
+     * nodes have two types: Value and FDO. The model is as follows:
      *
-     * @param fdoNodes A list of FDO nodes containing the FDO pid in attribute fdo and all attributes.
+     * node:Value:FDO(pid:fdoMap.pid) - :HAS_ATTR -> node:Attribute(hash:attributeHash)
+     *
+     * @param fdoMaps A list of FDO property maps containing the FDO pid and the attribute hash.
      */
-    public void writeFdos(List<Map<String, Object>> fdoNodes) {
-
+    public void writeFdos(List<Map<String, Object>> fdoMaps) {
         graph.write("""
-                UNWIND $nodes AS node
-                MERGE (fdo:Value { term: node.fdo }) // FDOs live in the Value namespace
-                SET fdo:FDO
-                WITH node, fdo
-                MATCH (attribute:Attribute { key: node.attribute })
-                MERGE (fdo) -[:HAS_ATTR]-> (attribute)
-                """, Map.of("nodes", fdoNodes));
+                UNWIND $fdoMaps AS fdoMap //for all maps
+                MERGE (fdo:Value { raw_value: fdoMap.pid }) // find or create Value node with raw_value attribute
+                SET fdo.pid = fdoMap.pid //set pid property in addition for FDOs
+                SET fdo:FDO //add FDO label to node additionally
+                WITH fdoMap, fdo //use fdoMap and fdo node afterwards
+                MATCH (attribute:Attribute { hash: fdoMap.attributeHash }) //find Attribute node for node's attribute value
+                MERGE (fdo) -[:HAS_ATTR]-> (attribute) //link fdo node and attribute node via :HAS_ATTR
+                """, Map.of("fdoMaps", fdoMaps));
     }
 
     /**
@@ -228,24 +256,36 @@ public class GraphWriter {
             triple.put("predicate", mapping.predicate());
             triple.put("mapping_justification", mapping.mappingJustification());
             // an author is a value with no info type of its own
-            triple.put("author", Map.of("term", mapping.author(), "props", enrichment.value(mapping.author()).toMap()));
+            triple.put("author", Map.of("raw_value", mapping.author(), "props", enrichment.value(mapping.author()).toMap()));
             triple.put("mapping_date", mapping.mappingDate());
             triples.add(triple);
         }
         graph.write("""
                 UNWIND $triples AS triple
-                MERGE (subject:InfoType { term: triple.subject.term })
-                SET subject:$(triple.subject.label), subject += triple.subject.props
-                MERGE (object:InfoType { term: triple.object.term })
-                SET object:$(triple.object.label), object += triple.object.props
-                MERGE (subject) <-[:SUBJECT]- (mapping:Mapping { predicate: triple.predicate })
-                      -[:OBJECT]-> (object)
-                ON CREATE SET
+                //find or create InfoType node for subject pid/iri
+                MERGE (subject:InfoType  {
+                        pid: CASE
+                            WHEN triple.subject.pid IS NOT NULL THEN triple.subject.pid
+                            ELSE triple.subject.iri
+                        END
+                })
+                SET subject:$(triple.subject.label), subject += triple.subject.props //add additional props to object, e.g., namespace and prefix (see below)
+                //find or create IntoType node for object pid/iri
+                MERGE (object:InfoType {
+                        pid: CASE
+                            WHEN triple.object.pid IS NOT NULL THEN triple.object.pid
+                            ELSE triple.object.iri
+                        END
+                })
+                SET object:$(triple.object.label), object += triple.object.props //add additional props to object, e.g., namespace and prefix (see below)
+                MERGE (subject) <-[:HAS_SUBJECT]- (mapping:Mapping { predicate: triple.predicate })
+                -[:HAS_OBJECT]-> (object) //link subject and object via mapping, the predicate is part of the identity so it is already included here
+                ON CREATE SET //set additional properties which are not part of the identity afterward
                     mapping.mapping_justification = triple.mapping_justification,
                     mapping.mapping_date = triple.mapping_date
-                MERGE (author:Value {term: triple.author.term})
-                ON CREATE SET author += triple.author.props
-                MERGE (mapping) -[:AUTHOR]-> (author)
+                MERGE (author:Value {raw_value: triple.author.raw_value}) //find or create author node
+                ON CREATE SET author += triple.author.props //add additional props to author (actually already done before already if author existed)
+                MERGE (mapping) -[:HAS_AUTHOR]-> (author)
                 """, Map.of("triples", triples));
         calculateSubsumes();
     }
@@ -261,12 +301,12 @@ public class GraphWriter {
      */
     private Map<String, Object> mappingEnd(Curie curie, Enrichment enrichment) {
         if (curie.isHandle()) {
-            // a handle is only an info type, so this re-sets the label it merged on
-            return Map.of("label", "InfoType", "term", curie.name(),
+            // for handles, keep only the InfoType label and use the existing enrichment (actually already added with the InfoType node)
+            return Map.of("label", "InfoType", "pid", curie.name(),
                     "props", enrichment.infoType(curie.name()).toMap());
         }
-        // the expansion rides along so the rdf export can serialise the curie as a real iri
-        return Map.of("label", "Predicate", "term", curie.curie(),
+        // for other mapping ends, add Property label and build custom enrichment from prefix and namespace, as there is nothing, yet.
+        return Map.of("label", "Property", "iri", curie.curie(),
                 "props", Map.of("prefix", curie.prefix(), "namespace", curie.namespace()));
     }
 

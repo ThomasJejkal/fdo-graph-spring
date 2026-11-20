@@ -180,7 +180,7 @@ public class IngestService {
     }
 
     /** Enrich values after raw gathering. The function walks though all enrichers, let them check to which values they
-     * are applicable and call them for these values. The result is written in a map where the key is the initial value
+     * are applicable and call them for these values. The result is written in a map where the hash is the initial value
      * and the value a ValueEntry holding the enricher and the enriched entry map.
      *
      * @param values A set of values to enrich.

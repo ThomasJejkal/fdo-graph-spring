@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 class ModelTest {
 
     @Test
-    void anAttributeKeyJoinsInfoTypeAndValueWithANewline() {
-        assertThat(new Attr("21.T1/name", "Foo").key()).isEqualTo("21.T1/name\nFoo");
+    void anAttributeKeyHashesJoinedInfoTypeAndValueWithANewline() {
+        assertThat(new Attr("21.T1/name", "Foo").hash()).isEqualTo(Attr.hash("21.T1/name\nFoo"));
     }
 
     @Test
@@ -56,9 +56,9 @@ class ModelTest {
         var infoTypes = GraphWriter.collectInfoTypeNodes(List.of("fdo"), records, enrichment);
 
         assertThat(attributes).hasSize(2);
-        assertThat(attributes.getFirst()).containsEntry("attribute", "t/type\nDataset")
-                .containsEntry("enriched_value", Map.of("name", "Dataset"));
-        assertThat(attributes.get(1)).containsEntry("enriched_value", Map.of());
-        assertThat(infoTypes).extracting(row -> row.get("info_type")).containsExactly("t/type", "t/other");
+        assertThat(attributes.getFirst()).containsEntry("hash", Attr.hash("t/type\nDataset"))
+                .containsEntry("enrichment_map", Map.of("name", "Dataset"));
+        assertThat(attributes.get(1)).containsEntry("enrichment_map", Map.of());
+        assertThat(infoTypes).extracting(row -> row.get("pid")).containsExactly("t/type", "t/other");
     }
 }
