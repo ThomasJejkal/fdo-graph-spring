@@ -52,6 +52,7 @@ public class FilterService {
             entry.put("values", filter.values());
             parameters.add(entry);
         }
+        //@TODO Check performance with more nodes when using CONTAINS
         return terms(graph.query("""
                 UNWIND $filters AS filter
                 // gather all attributes that would satisfy a particular filter
