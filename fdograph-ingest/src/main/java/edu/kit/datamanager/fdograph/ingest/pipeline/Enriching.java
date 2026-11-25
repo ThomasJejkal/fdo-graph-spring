@@ -42,13 +42,18 @@ public final class Enriching {
      * @return The Props for the graph node.
      */
     public static Props enrichInfoType(String infoType, Stores stores) {
+        //check for cached value
         var entry = stores.infoTypes().get(infoType);
         boolean registered = entry != null && !entry.isEmpty();
+
+        //use either name attribute if cached or last path segment if not cached
         String name = registered
                 ? text(entry.get("name"))
                 : infoType.substring(infoType.lastIndexOf('/') + 1);
 
+        //split name to resolve potential camel case
         String splitName = name == null || name.isEmpty() ? null : splitCamelCase(name);
+        //return props with name, splits as altNames, and optional description
         return Props.of(name, java.util.Collections.singletonList(splitName),
                 registered ? text(entry.get("description")) : null);
     }
@@ -56,21 +61,24 @@ public final class Enriching {
     /**
      *  Enrich the provided value if enrichment information is in the provided cache. If not, an empty node is
      *  returned.
+     *
      * @param value The value to add enrichment information for.
      * @param stores The cached information for all values.
      *
      * @return The Props for the graph node or EMPTY if nothing was cached.
      */
     public static Props enrichValue(String value, Stores stores) {
+        //check for cached value
         var stored = stores.values().get(value);
         if (stored == null) {
             return Props.EMPTY;
         }
+        //use enricher
         return stored.enricher().enrich(value, stored.entry());
     }
 
-    /**Enrich all FDOs provided by PID. Use already cached information from stores. Enrichment will be done for both,
-     * types and values, and then returned as Enrichment result.
+    /**Enrich all FDOs contained in fdoPids. Use already cached information from stores. Enrichment will be done for
+     * both, info types and values, and then returned as Enrichment result.
      *
      * @param fdoPids The list of FDO PIDs.
      * @param stores The cached information holding all PID records.
@@ -82,6 +90,7 @@ public final class Enriching {
         var values = new LinkedHashMap<String, Props>();
         for (String pid : fdoPids) {
             for (Attr attr : stores.records().get(pid)) {
+                //perform the enrichment for the attribute's info type and value
                 infoTypes.computeIfAbsent(attr.infoType(), type -> enrichInfoType(type, stores));
                 values.computeIfAbsent(attr.value(), value -> enrichValue(value, stores));
             }

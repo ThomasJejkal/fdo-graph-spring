@@ -196,8 +196,9 @@ public class IngestService {
             var claimed = values.stream()
                     .filter(value -> !gathered.containsKey(value) && enricher.matches(value))
                     .toList();
-            //Perform enrichment for all values the current enricher claimed and store in gathered to avoid
-            //handling them again
+            //Gather all values claimed by the current enricher and store the result, together with the information
+            //which enricher claimed, to the store. Later on, the same enricher will be used to apply the enrichment
+            //using the fetched information.
             gatherer.gather(enricher.name(), claimed, enricher::fetch, enricher.threads())
                     .forEach((value, entry) ->
                             gathered.put(value, new ValueEntry(enricher, (Map<String, Object>) entry)));

@@ -45,7 +45,7 @@ public class InfoTypeService {
     /** The values an info type holds, the most used first. */
     public List<ValueRow> inspectValues(String pid, long limit) {
         var rows = graph.query("""
-                MATCH (:InfoType { pid: pid }) <-[:HAS_TYPE]- (attr) -[:VALUE]-> (value:Value)
+                MATCH (:InfoType { pid: $pid }) <-[:HAS_TYPE]- (attr) -[:HAS_VALUE]-> (value:Value)
                 RETURN value.raw_value AS raw_value,
                        value.name AS name,
                        count { (attr) <-[:HAS_ATTR]- () } AS occurrences

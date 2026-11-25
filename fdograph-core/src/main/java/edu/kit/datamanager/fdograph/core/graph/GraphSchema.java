@@ -9,11 +9,12 @@ import org.springframework.stereotype.Component;
 import org.neo4j.driver.SessionConfig;
 
 /**
- * Two term namespaces, each with its own constraint and fulltext index.
+ * Two term namespaces, each with its own constraint and fulltext index: values are identified by
+ * {@code raw_value}, info types by {@code pid}.
  *
  * <p>A term is a value or an info type, never both: an FDO is a {@code :Value} because another
- * FDO's attribute can point at it, a predicate an {@code :InfoType} because it stands in for one.
- * {@code :FDO} and {@code :Predicate} only refine those two.
+ * FDO's attribute can point at it, a mapping target an {@code :InfoType} because it stands in for one.
+ * {@code :FDO} and {@code :Property} only refine those two.
  */
 @Component
 public class GraphSchema {
@@ -22,8 +23,8 @@ public class GraphSchema {
 
     /**Fulltext index create statements*/
     static final List<String> STATEMENTS = List.of(
-            "CREATE CONSTRAINT value_term IF NOT EXISTS FOR (v:Value) REQUIRE v.term IS UNIQUE",
-            "CREATE CONSTRAINT info_type_term IF NOT EXISTS FOR (t:InfoType) REQUIRE t.term IS UNIQUE",
+            "CREATE CONSTRAINT value_term IF NOT EXISTS FOR (v:Value) REQUIRE v.raw_value IS UNIQUE",
+            "CREATE CONSTRAINT info_type_term IF NOT EXISTS FOR (t:InfoType) REQUIRE t.pid IS UNIQUE",
             "CREATE CONSTRAINT attribute_key IF NOT EXISTS FOR (a:Attribute) REQUIRE a.hash IS UNIQUE",
             "CREATE FULLTEXT INDEX value_text IF NOT EXISTS FOR (v:Value) ON EACH [v.name, v.alt_names, v.description]",
             "CREATE FULLTEXT INDEX info_type_text IF NOT EXISTS FOR (t:InfoType) ON EACH [t.name, t.alt_names, t.description]");

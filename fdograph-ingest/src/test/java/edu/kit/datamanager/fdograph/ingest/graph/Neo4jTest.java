@@ -5,6 +5,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+import edu.kit.datamanager.fdograph.testing.GraphTestApplication;
 import edu.kit.datamanager.fdograph.testing.RequiresDocker;
 import org.springframework.boot.test.context.SpringBootTest;
 

@@ -35,9 +35,9 @@ public class RdfService {
         var rows = graph.query("""
                 UNWIND $pids AS pid
                 // seek the indexed :Value namespace, :FDO only refines it
-                MATCH (fdo:Value:FDO { term: pid }) -[:HAS_ATTR]-> (attr:Attribute) -[:VALUE]-> (value)
-                MATCH (predicate:Predicate) -[:SUBSUMES]-> (:InfoType) <-[:TYPE]- (attr)
-                RETURN fdo.term AS subject, predicate.term AS predicate, value.term AS object,
+                MATCH (fdo:Value:FDO { raw_value: pid }) -[:HAS_ATTR]-> (attr:Attribute) -[:HAS_VALUE]-> (value)
+                MATCH (predicate:Property) -[:SUBSUMES]-> (:InfoType) <-[:HAS_TYPE]- (attr)
+                RETURN fdo.raw_value AS subject, predicate.pid AS predicate, value.raw_value AS object,
                        value:FDO AS linked
                 """, Map.of("pids", pids));
         var triples = new ArrayList<Triple>(rows.size());
@@ -56,7 +56,7 @@ public class RdfService {
     public Map<String, String> predicateNamespaces() {
         var namespaces = new LinkedHashMap<String, String>();
         for (var row : graph.query("""
-                MATCH (predicate:Predicate)
+                MATCH (predicate:Property)
                 RETURN DISTINCT predicate.prefix AS prefix, predicate.namespace AS namespace
                 """)) {
             namespaces.put((String) row.get("prefix"), (String) row.get("namespace"));

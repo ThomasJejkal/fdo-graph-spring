@@ -59,6 +59,20 @@ class FilterServiceIT {
     }
 
     @Test
+    void valuesMatchBySubstringAndIgnoreCase() {
+        // the filter value only has to be contained in the stored value, in any case
+        assertThat(filter(f(RESOURCE_TYPE, "data"))).containsExactlyInAnyOrderElementsOf(DATASETS);
+        assertThat(filter(f(RESOURCE_TYPE, "TASE"))).containsExactlyInAnyOrderElementsOf(DATASETS);
+        assertThat(filter(f(RESOURCE_TYPE, "tud"))).containsExactly(INDENO_THIOPHENE);
+        // ... but not the other way round: the stored value must contain the filter value, not the reverse
+        assertThat(filter(f(RESOURCE_TYPE, "Datasets"))).isEmpty();
+        // the info type is still exact, so a substring in another info type's values does not leak in
+        assertThat(filter(f(NAME, "data"))).isEmpty();
+        // substring matching applies to each of several alternatives
+        assertThat(filter(f(RESOURCE_TYPE, "tud", "data"))).containsExactlyInAnyOrderElementsOf(ALL_FDOS);
+    }
+
+    @Test
     void andUnmatched() {
         // the second filter matches nothing, which has to empty the whole search
         assertThat(filter(f(CONTACT, ORCID), f(RESOURCE_TYPE, "Collection"))).isEmpty();

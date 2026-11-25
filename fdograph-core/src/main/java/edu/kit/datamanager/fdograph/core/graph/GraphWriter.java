@@ -1,16 +1,13 @@
 package edu.kit.datamanager.fdograph.core.graph;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 import edu.kit.datamanager.fdograph.core.model.Attr;
 import edu.kit.datamanager.fdograph.core.model.Curie;
 import edu.kit.datamanager.fdograph.core.model.Enrichment;
 import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.core.model.Props;
+import org.neo4j.driver.summary.ResultSummary;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -45,22 +42,35 @@ public class GraphWriter {
     public void ingestFdos(List<String> fdoPids, Map<String, List<Attr>> records, Enrichment enrichment) {
         //collect and write info types in one go
         var infoTypeNodes = collectInfoTypeNodes(fdoPids, records, enrichment);
+        log.info("Ingesting {} infoTypeNodes", infoTypeNodes.size());
         writeInfoTypeNodes(infoTypeNodes);
-        log.info("Ingested {} info types", infoTypeNodes.size());
+        log.info("Successfully ingested {} infoTypeNodes", infoTypeNodes.size());
 
         //collect and write attribute nodes in batches
         var attributeNodes = collectAttributeNodes(fdoPids, records, enrichment);
+
+        log.info("Ingesting {} attributeNodes", attributeNodes.size());
         for (var batch : batches(attributeNodes, ATTRIBUTE_BATCH_SIZE)) {
+            log.info("Ingesting next batch of attributes...");
             writeAttributeNodes(batch);
         }
-        log.info("Ingested {} attributeNodes", attributeNodes.size());
+        log.info("Successfully ingested {} attributeNodes", attributeNodes.size());
 
         //collect and write FDOs in batches
         var fdoNodes = collectFdoNodes(fdoPids, records);
-        for (var batch : batches(fdoPids, BATCH_SIZE)) {
-            writeFdos(fdoNodes);
+        log.info("Ingesting {} FDOs", fdoPids.size());
+        for (var batch : batches(fdoNodes, BATCH_SIZE)) {
+            log.info("Ingesting next batch of FDOs...");
+            writeFdos(batch);
         }
-        log.info("Ingested {} FDOs", fdoPids.size());
+        log.info("Successfully ingested {} FDOs", fdoPids.size());
+
+        //remove attributes that were part of a previous version of an FDO, but are no longer. This has to happen after
+        //all FDO batches are written, as the attributes of one FDO may be spread over multiple batches.
+        var fdoAttributeHashes = collectFdoAttributeHashes(fdoPids, records);
+        for (var batch : batches(fdoAttributeHashes, BATCH_SIZE)) {
+            removeStaleAttributes(batch);
+        }
     }
 
     /**
@@ -120,6 +130,7 @@ public class GraphWriter {
         var attributeNodes = new LinkedHashMap<String, Map<String, Object>>();
         for (String fdoPid : fdoPids) {
             for (Attr attr : records.get(fdoPid)) {
+                //
                 attributeNodes.computeIfAbsent(attr.hash(), hash -> {
                     Props enriched = enrichment.value(attr.value());
                     if (enriched.isEmpty()) {
@@ -128,7 +139,6 @@ public class GraphWriter {
                     }
                     return Map.of(
                             "hash", hash,
-                            "parent", fdoPid,
                             "info_type", attr.infoType(),
                             "raw_value", attr.value(),
                             "enrichment_map", enriched.toMap());
@@ -151,7 +161,7 @@ public class GraphWriter {
     private void writeAttributeNodes(List<Map<String, Object>> attributeMaps) {
         graph.write("""
                 UNWIND $attributeMaps AS attributeMap //go over all maps
-                MERGE (attributeNode:Attribute { hash: attributeMap.hash , parent: attributeMap.parent}) //find or create attribute node with hash and parent
+                MERGE (attributeNode:Attribute { hash: attributeMap.hash}) //find or create attribute node with hash and parent
                 WITH attributeMap, attributeNode //pass attributeMap and attribute (test if needed)
                 MATCH (infoTypeNode:InfoType { pid: attributeMap.info_type }) //obtain InfoType node (this will stop here if node is missing)
                 MERGE (attributeNode) -[:HAS_TYPE]-> (infoTypeNode) //link attribute and infoTypeNode nodes via :TYPE
@@ -159,20 +169,6 @@ public class GraphWriter {
                 MERGE (attributeValueNode:Value { raw_value: attributeMap.raw_value }) //find or create attribute value node and assign property term
                 SET attributeValueNode += attributeMap.enrichment_map //assign enriched properties to value node
                 MERGE (attributeNode) -[:HAS_VALUE]-> (attributeValueNode) //link attribute and value nodes via :HAS_VALUE
-                
-                //remove attributes that are no longer in record
-                MATCH (fdo:FDO {pid: attributeMap.parent})
-                WITH fdo, [a IN attributeMap | a.hash] AS newKeys
-                MATCH (fdo)-[:HAS_ATTR]->(attribute:Attribute)
-                WHERE NOT attribute.hash IN newKeys
-                DETACH DELETE attribute
-                
-                //remove orphaned values (keep InfoType nodes even if they are orphaned)
-                MATCH (value:Value)
-                WHERE NOT EXISTS {
-                    MATCH (:Attribute)-[:HAS_VALUE]->(value)
-                }
-                DETACH DELETE value
                 """, Map.of("attributeMaps", attributeMaps));
     }
 
@@ -238,6 +234,65 @@ public class GraphWriter {
                 MATCH (attribute:Attribute { hash: fdoMap.attributeHash }) //find Attribute node for node's attribute value
                 MERGE (fdo) -[:HAS_ATTR]-> (attribute) //link fdo node and attribute node via :HAS_ATTR
                 """, Map.of("fdoMaps", fdoMaps));
+    }
+
+    /**
+     * Collect the complete set of current attribute hashes per FDO. In contrast to collectFdoNodes, there is one entry
+     * per FDO, as stale attribute detection needs to know the entire record of an FDO at once.
+     *
+     * @param fdoPids The list of FDO PIDs.
+     * @param records The map of FDO records where the FDO pid is the key.
+     *
+     * @return A list containing a map of fdo PID and the list of distinct attribute hashes for each FDO.
+     */
+    public static List<Map<String, Object>> collectFdoAttributeHashes(
+            List<String> fdoPids, Map<String, List<Attr>> records) {
+        var fdoAttributeHashes = new ArrayList<Map<String, Object>>();
+        for (String fdoPid : fdoPids) {
+            var hashes = new LinkedHashSet<String>();
+            for (Attr attr : records.get(fdoPid)) {
+                hashes.add(attr.hash());
+            }
+            fdoAttributeHashes.add(Map.of("pid", fdoPid, "hashes", new ArrayList<>(hashes)));
+        }
+        return fdoAttributeHashes;
+    }
+
+    /**
+     * Remove attributes that are no longer part of an updated FDO. Attributes are shared between FDOs, as they are
+     * identified by the hash of info type and value only. Therefore, the procedure is as follows:
+     *
+     * 1. The :HAS_ATTR link between the FDO and each attribute not contained in the current hash list is removed.
+     * 2. Attributes that are not linked from any FDO anymore are deleted together with their links, i.e., the :HAS_TYPE
+     *    link, which leaves the InfoType node untouched.
+     * 3. Value nodes only used by deleted attributes are deleted, too. Value nodes that are an FDO or are still used
+     *    elsewhere, e.g., by other attributes or as mapping author, are kept.
+     *
+     * InfoType and Mapping nodes are never touched. Attributes still used by another FDO are kept.
+     *
+     * @param fdoMaps A list of maps containing the FDO pid and the list of all current attribute hashes (hashes).
+     */
+    public void removeStaleAttributes(List<Map<String, Object>> fdoMaps) {
+        var summary = graph.write("""
+                UNWIND $fdoMaps AS fdoMap //for all FDOs
+                MATCH (fdo:Value { raw_value: fdoMap.pid }) -[link:HAS_ATTR]-> (attribute:Attribute) //find all attributes currently linked
+                WHERE NOT attribute.hash IN fdoMap.hashes //that are not part of the updated FDO
+                DELETE link //unlink from FDO
+                WITH collect(DISTINCT attribute) AS candidates //aggregate to make sure all links are gone before continuing
+                UNWIND candidates AS attribute
+                WITH attribute WHERE NOT EXISTS { () -[:HAS_ATTR]-> (attribute) } //continue only for attributes no other FDO uses
+                OPTIONAL MATCH (attribute) -[:HAS_VALUE]-> (valueNode:Value) //remember value node before deleting the attribute
+                DETACH DELETE attribute //deletes also the :HAS_TYPE and :HAS_VALUE links, but not the nodes behind
+                WITH collect(DISTINCT valueNode) AS valueNodes //aggregate to make sure all attributes are gone before continuing
+                UNWIND valueNodes AS valueNode
+                WITH valueNode WHERE NOT valueNode:FDO AND NOT EXISTS { (valueNode) --() } //value is not used anywhere else
+                DELETE valueNode
+                """, Map.of("fdoMaps", fdoMaps));
+        var counters = summary.counters();
+        if (counters.nodesDeleted() > 0 || counters.relationshipsDeleted() > 0) {
+            log.info("Removed {} stale nodes and {} stale relationships", counters.nodesDeleted(),
+                    counters.relationshipsDeleted());
+        }
     }
 
     /**
@@ -316,7 +371,7 @@ public class GraphWriter {
      */
     private void calculateSubsumes() {
         var direct = graph.write("""
-                MATCH (subject)<-[:SUBJECT]-(mapping:Mapping)-[:OBJECT]->(object)
+                MATCH (subject)<-[:HAS_SUBJECT]-(mapping:Mapping)-[:HAS_OBJECT]->(object)
                 WITH mapping,
                      CASE mapping.predicate
                        WHEN 'skos:exactMatch' THEN [[subject, object], [object, subject]]

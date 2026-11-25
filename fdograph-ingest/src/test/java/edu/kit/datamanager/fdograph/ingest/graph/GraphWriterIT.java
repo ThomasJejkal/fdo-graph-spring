@@ -1,6 +1,7 @@
 package edu.kit.datamanager.fdograph.ingest.graph;
 
 import static edu.kit.datamanager.fdograph.testing.Fixtures.CONTACT;
+import static edu.kit.datamanager.fdograph.testing.Fixtures.NAME;
 import static edu.kit.datamanager.fdograph.testing.Fixtures.NMR_TERM;
 import static edu.kit.datamanager.fdograph.testing.Fixtures.ORCID;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,7 +41,12 @@ class GraphWriterIT {
     }
 
     private Map<String, Object> props(String term) {
-        var rows = graph.query("MATCH (n:Value|InfoType { term: $term }) RETURN properties(n) AS n", Map.of("term", term));
+        // info types are identified by pid, values by raw_value
+        var rows = graph.query("""
+                MATCH (n:Value|InfoType)
+                WHERE n.raw_value = $term OR n.pid = $term
+                RETURN properties(n) AS n
+                """, Map.of("term", term));
         assertThat(rows).as("node for " + term).hasSize(1);
         @SuppressWarnings("unchecked")
         var props = (Map<String, Object>) rows.getFirst().get("n");
@@ -57,7 +63,7 @@ class GraphWriterIT {
         assertThat(count("MATCH (v:Value) RETURN count(v)")).isEqualTo(45 + 2 + 2);
         assertThat(count("MATCH (a:Attribute) RETURN count(a)")).isEqualTo(45);
         // the 6 mappings have 5 distinct non-handle objects, schema:dateCreated is mapped twice
-        assertThat(count("MATCH (p:Predicate) RETURN count(p)")).isEqualTo(5);
+        assertThat(count("MATCH (p:Property) RETURN count(p)")).isEqualTo(5);
     }
 
     @Test
@@ -85,9 +91,9 @@ class GraphWriterIT {
     @Test
     void predicateCurieExpansion() {
         var rows = graph.query("""
-                MATCH (predicate:Predicate { term: $term })
+                MATCH (predicate:Property { pid: $pid })
                 RETURN predicate.prefix AS prefix, predicate.namespace AS namespace
-                """, Map.of("term", PROVO_WAS_GENERATED_BY));
+                """, Map.of("pid", PROVO_WAS_GENERATED_BY));
 
         assertThat(rows).containsExactly(Map.of("prefix", "provo", "namespace", "http://www.w3.org/ns/prov#"));
     }
@@ -95,7 +101,7 @@ class GraphWriterIT {
     @Test
     void subsumesEdges() {
         Set<List<String>> subsumes = new HashSet<>();
-        graph.query("MATCH (broader) -[:SUBSUMES]-> (narrower) RETURN broader.term AS b, narrower.term AS n")
+        graph.query("MATCH (broader) -[:SUBSUMES]-> (narrower) RETURN broader.pid AS b, narrower.pid AS n")
                 .forEach(row -> subsumes.add(List.of((String) row.get("b"), (String) row.get("n"))));
 
         assertThat(subsumes).containsExactlyInAnyOrder(
@@ -115,6 +121,44 @@ class GraphWriterIT {
                 // transitive: both dates meet in schema:dateCreated
                 List.of(DATE_CREATED, DATE_CREATED_RFC),
                 List.of(DATE_CREATED_RFC, DATE_CREATED));
+    }
+
+    @Test
+    void updatedFdoLosesStaleAttributesOnly() {
+        var writer = new edu.kit.datamanager.fdograph.core.graph.GraphWriter(graph);
+        var enrichment = new edu.kit.datamanager.fdograph.core.model.Enrichment(Map.of(), Map.of());
+        var pid = "test/updated-fdo";
+        var kept = new edu.kit.datamanager.fdograph.core.model.Attr(NAME, "kept value");
+        var stale = new edu.kit.datamanager.fdograph.core.model.Attr(CONTACT, "stale value");
+        // shared with the fixture FDOs, so it must survive as long as they use it
+        var shared = fixture.stores().records().get(fixture.fdoPids().getFirst()).getFirst();
+        var nodesBefore = count("MATCH (n) RETURN count(n)");
+        var infoTypesBefore = count("MATCH (t:InfoType) RETURN count(t)");
+
+        try {
+            writer.ingestFdos(List.of(pid), Map.of(pid, List.of(kept, stale, shared)), enrichment);
+            assertThat(count("MATCH (:Value { raw_value: 'test/updated-fdo' }) -[:HAS_ATTR]-> (a) RETURN count(a)"))
+                    .isEqualTo(3);
+
+            writer.ingestFdos(List.of(pid), Map.of(pid, List.of(kept)), enrichment);
+
+            assertThat(count("MATCH (:Value { raw_value: 'test/updated-fdo' }) -[:HAS_ATTR]-> (a) RETURN count(a)"))
+                    .isEqualTo(1);
+            assertThat(count("MATCH (a:Attribute { hash: '" + kept.hash() + "' }) RETURN count(a)")).isEqualTo(1);
+            assertThat(count("MATCH (a:Attribute { hash: '" + stale.hash() + "' }) RETURN count(a)")).isZero();
+            assertThat(count("MATCH (v:Value { raw_value: 'stale value' }) RETURN count(v)")).isZero();
+            // used by another FDO
+            assertThat(count("MATCH (a:Attribute { hash: '" + shared.hash() + "' }) RETURN count(a)")).isEqualTo(1);
+            // info types are never removed
+            assertThat(count("MATCH (t:InfoType) RETURN count(t)")).isEqualTo(infoTypesBefore);
+        } finally {
+            writer.ingestFdos(List.of(pid), Map.of(pid, List.of()), enrichment);
+            graph.write("MATCH (fdo:Value { raw_value: 'test/updated-fdo' }) DETACH DELETE fdo");
+            graph.write("MATCH (a:Attribute { hash: $hash }) WHERE NOT EXISTS { () -[:HAS_ATTR]-> (a) } DETACH DELETE a",
+                    Map.of("hash", kept.hash()));
+            graph.write("MATCH (v:Value { raw_value: 'kept value' }) WHERE NOT EXISTS { (v) --() } DELETE v");
+        }
+        assertThat(count("MATCH (n) RETURN count(n)")).isEqualTo(nodesBefore);
     }
 
     @Test

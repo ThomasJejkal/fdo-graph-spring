@@ -32,11 +32,34 @@ public interface ValueEnricher {
         return "";
     }
 
-    default boolean matches(String value) {
-        return !namespace().isEmpty() && value.startsWith(namespace());
+    /**Check if the provided term can be handled by this enricher. By default, this is dome based on the namespace
+     * returned via {@link #namespace()}.
+     *
+     * @param term The term to be handled by this enricher, e.g., a URL or another unique identifier.
+     *
+     * @return TRUE if the term can be handled, FALSE otherwise.
+     */
+    default boolean matches(String term) {
+        return !namespace().isEmpty() && term.startsWith(namespace());
     }
 
+    /**Fetch the term, e.g., a URL or some other unique identifier, assigned to the particular enricher using the
+     * enricher-specific implementation, e.g., an API call. The result is returned as a map containing certain keys
+     * and values, depending on the enricher implementation.
+     *
+     * @param term The term to fetch, e.g., a URL or another unique identifier.
+     *
+     * @return All relevant information obtained via fetch.
+     */
     Map<String, Object> fetch(String term);
 
-    Props enrich(String value, Map<String, Object> entry);
+    /**Obtain enrichment information for the provided term as Props objects. As information source, the map obtained
+     * via {@link #matches(String)} is provided, whereof this method will extract all information to fill Props.
+     *
+     * @param term The term that was fetched before, e.g., a URL or another unique identifier.
+     * @param entry The map fetched before.
+     *
+     * @return A Props object containing properties attached to the enriched node.
+     */
+    Props enrich(String term, Map<String, Object> entry);
 }
