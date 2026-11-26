@@ -16,6 +16,7 @@ import java.util.stream.Stream;
 import edu.kit.datamanager.fdograph.core.graph.GraphSchema;
 import edu.kit.datamanager.fdograph.core.graph.GraphWriter;
 import edu.kit.datamanager.fdograph.core.model.Attr;
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.ingest.IngestProperties;
 import edu.kit.datamanager.fdograph.ingest.enrich.ValueEnricher;
@@ -179,32 +180,79 @@ public class IngestService {
         return entries;
     }
 
-    /** Enrich values after raw gathering. The function walks though all enrichers, let them check to which values they
-     * are applicable and call them for these values. The result is written in a map where the hash is the initial value
-     * and the value a ValueEntry holding the enricher and the enriched entry map.
+    /** Gather the information for values after raw gathering. The function walks though all enrichers, let them check
+     * to which values they are applicable and call them for these values. The result is written in a map where the
+     * hash is the initial value and the value a ValueEntry holding the enricher and the enriched entry map.
+     *
+     * <p>The enrichers may declare links to further values, e.g., an ORCiD to the ROR ID of its organization. These
+     * are gathered in the next round, again by the enricher claiming them, and so on, for at most
+     * {@link IngestProperties#maxLinkDepth()} rounds after the first. Each value is gathered once, so links that
+     * lead back to a value already seen end the chain there.
      *
      * @param values A set of values to enrich.
      *
      * @return The enrichment result as map.
      */
-    @SuppressWarnings("unchecked")
     Map<String, ValueEntry> gatherValues(Set<String> values) {
         var gathered = new LinkedHashMap<String, ValueEntry>();
+        //everything that was a candidate in any round, whether an enricher claimed it or not
+        var seen = new LinkedHashSet<>(values);
+        Set<String> round = seen;
+        for (int depth = 0; !round.isEmpty(); depth++) {
+            var found = gatherRound(round, gathered);
+            var next = new LinkedHashSet<String>();
+            found.forEach((value, entry) -> {
+                for (Link link : entry.enricher().references(value, entry.entry())) {
+                    if (seen.add(link.target())) {
+                        next.add(link.target());
+                    }
+                }
+            });
+            if (depth == properties.maxLinkDepth()) {
+                if (!next.isEmpty()) {
+                    log.info("Link depth limit of {} reached, not following {} further values",
+                            properties.maxLinkDepth(), next.size());
+                }
+                break;
+            }
+            round = next;
+        }
+        return gathered;
+    }
+
+    /**
+     * One round of gathering: let each enricher claim and gather the values that no enricher has gathered yet.
+     *
+     * @param values   The values of this round.
+     * @param gathered All values gathered so far, to which this round's results are added.
+     *
+     * @return The entries gathered in this round.
+     */
+    @SuppressWarnings("unchecked")
+    private Map<String, ValueEntry> gatherRound(Set<String> values, Map<String, ValueEntry> gathered) {
+        var found = new LinkedHashMap<String, ValueEntry>();
         for (ValueEnricher enricher : enrichers) {
             //Walk though all values and check if a) the value was not handled yet (not in gathered) and b) that the
             //current enricher supports the value (match namespace, i.e., starts with URL prefix)
             var claimed = values.stream()
                     .filter(value -> !gathered.containsKey(value) && enricher.matches(value))
                     .toList();
+            if (claimed.isEmpty()) {
+                continue;
+            }
             //Gather all values claimed by the current enricher and store the result, together with the information
             //which enricher claimed, to the store. Later on, the same enricher will be used to apply the enrichment
             //using the fetched information.
             gatherer.gather(enricher.name(), claimed, enricher::fetch, enricher.threads())
-                    .forEach((value, entry) ->
-                            gathered.put(value, new ValueEntry(enricher, (Map<String, Object>) entry)));
+                    .forEach((value, entry) -> {
+                        var valueEntry = new ValueEntry(enricher, (Map<String, Object>) entry);
+                        gathered.put(value, valueEntry);
+                        found.put(value, valueEntry);
+                    });
         }
-        return gathered;
+        return found;
     }
+
 
     //MAPPING PREPARATION
 

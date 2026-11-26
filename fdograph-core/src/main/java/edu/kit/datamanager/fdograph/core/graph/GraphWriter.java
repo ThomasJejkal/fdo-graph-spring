@@ -5,6 +5,7 @@ import java.util.*;
 import edu.kit.datamanager.fdograph.core.model.Attr;
 import edu.kit.datamanager.fdograph.core.model.Curie;
 import edu.kit.datamanager.fdograph.core.model.Enrichment;
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.core.model.Props;
 import org.neo4j.driver.summary.ResultSummary;
@@ -64,6 +65,9 @@ public class GraphWriter {
             writeFdos(batch);
         }
         log.info("Successfully ingested {} FDOs", fdoPids.size());
+
+        //link the values to the values they point at, e.g., ORCiDs to their organizations
+        writeValueLinks(enrichment);
 
         //remove attributes that were part of a previous version of an FDO, but are no longer. This has to happen after
         //all FDO batches are written, as the attributes of one FDO may be spread over multiple batches.
@@ -266,7 +270,8 @@ public class GraphWriter {
      * 2. Attributes that are not linked from any FDO anymore are deleted together with their links, i.e., the :HAS_TYPE
      *    link, which leaves the InfoType node untouched.
      * 3. Value nodes only used by deleted attributes are deleted, too. Value nodes that are an FDO or are still used
-     *    elsewhere, e.g., by other attributes or as mapping author, are kept.
+     *    elsewhere, e.g., by other attributes or as mapping author, are kept. The same goes for the values they link
+     *    to, see {@link #DELETE_UNUSED_VALUES}.
      *
      * InfoType and Mapping nodes are never touched. Attributes still used by another FDO are kept.
      *
@@ -283,15 +288,112 @@ public class GraphWriter {
                 WITH attribute WHERE NOT EXISTS { () -[:HAS_ATTR]-> (attribute) } //continue only for attributes no other FDO uses
                 OPTIONAL MATCH (attribute) -[:HAS_VALUE]-> (valueNode:Value) //remember value node before deleting the attribute
                 DETACH DELETE attribute //deletes also the :HAS_TYPE and :HAS_VALUE links, but not the nodes behind
-                WITH collect(DISTINCT valueNode) AS valueNodes //aggregate to make sure all attributes are gone before continuing
-                UNWIND valueNodes AS valueNode
-                WITH valueNode WHERE NOT valueNode:FDO AND NOT EXISTS { (valueNode) --() } //value is not used anywhere else
-                DELETE valueNode
-                """, Map.of("fdoMaps", fdoMaps));
+                WITH collect(DISTINCT valueNode) AS candidates //aggregate to make sure all attributes are gone before continuing
+                """ + DELETE_UNUSED_VALUES, Map.of("fdoMaps", fdoMaps));
         var counters = summary.counters();
         if (counters.nodesDeleted() > 0 || counters.relationshipsDeleted() > 0) {
             log.info("Removed {} stale nodes and {} stale relationships", counters.nodesDeleted(),
                     counters.relationshipsDeleted());
+        }
+    }
+
+    /**
+     * Cypher tail that deletes the values that nobody uses anymore. It expects a list of candidates, the
+     * values that may have lost their use, and looks at them and at all values they link to, directly or not.
+     *
+     * A value is in use if it is an FDO, an attribute value, or a mapping author, or if it can be reached by links
+     * from such a value. Only values on that path are in use, so a value that only links to others does not keep
+     * them alive, and neither does a circle of values only linking to each other. A reference count would not delete
+     * the latter. The relationship types do not matter, as only :Value nodes are on the path, which excludes the
+     * :HAS_ATTR relationship from an FDO to its attributes.
+     */
+    private static final String DELETE_UNUSED_VALUES = """
+            UNWIND candidates AS candidate
+            MATCH (candidate) (()-[]->(:Value))* (suspect:Value) //the candidate itself and all values linked from it
+            WITH collect(DISTINCT suspect) AS suspects //aggregate to make sure all suspects are known before deleting
+            UNWIND suspects AS suspect
+            WITH suspect WHERE NOT suspect:FDO //the value is not an FDO
+                AND NOT EXISTS { (:Attribute) -[:HAS_VALUE]-> (suspect) } //nor an attribute value
+                AND NOT EXISTS { (:Mapping) -[:HAS_AUTHOR]-> (suspect) } //nor a mapping author
+                AND NOT EXISTS { //and no such value links to it, directly or via other values (walked backwards from it)
+                    (suspect) (()<-[]-(:Value))+ (root:Value)
+                    WHERE root:FDO OR EXISTS { (:Attribute) -[:HAS_VALUE]-> (root) } OR EXISTS { (:Mapping) -[:HAS_AUTHOR]-> (root) }
+                }
+            WITH collect(suspect) AS unused //aggregate to make sure all are judged before the first one is deleted
+            FOREACH (value IN unused | DETACH DELETE value)
+            """;
+
+    /**
+     * Write the links between values, e.g., an ORCiD and the organization it is affiliated with, to the graph. The
+     * model is as follows:
+     *
+     * node:Value(raw_value:source) - :{relation} -> node:Value(raw_value:target + enriched props)
+     *
+     * The target values are created if they do not exist, which is the only way for a value to enter the graph without
+     * being attribute value or mapping author. Their relation to the source is merged, so repeating this changes nothing.
+     * Circular links are harmless: the nodes are identified by their raw value, so a link back leads to the existing
+     * node.
+     *
+     * Links that a source had before, but no longer has, are removed, and so are the values that nothing uses
+     * anymore because of that. Only the sources named in the enrichment are looked at, and a source with an empty
+     * list of links loses all of them.
+     *
+     * @param enrichment The enrichment holding the links and the props of the values they point at.
+     */
+    public void writeValueLinks(Enrichment enrichment) {
+        var nodes = new LinkedHashMap<String, Map<String, Object>>();
+        var edges = new LinkedHashSet<Map<String, Object>>();
+        var sources = new ArrayList<Map<String, Object>>();
+        //walk though all source-links entries in the provided enrichment
+        enrichment.links().forEach((source, links) -> {
+            var current = new ArrayList<Map<String, Object>>();
+            //walk through all links of a certain source, e.g., a single ORCiD URL
+            for (Link link : links) {
+                //collect nodes and edged including their relation type for this link
+                nodes.computeIfAbsent(link.target(), target -> Map.of(
+                        "raw_value", target, "props", enrichment.value(target).toMap()));
+                var edge = Map.<String, Object>of("source", source, "relation", link.relation(), "target", link.target());
+                edges.add(edge);
+                current.add(Map.of("relation", link.relation(), "target", link.target()));
+            }
+            //remember current links from source to remove orphaned links at the end
+            sources.add(Map.of("source", source, "links", current));
+        });
+        if (sources.isEmpty()) {
+            //no links at all in this enrichment, just return
+            return;
+        }
+        log.info("Ingesting {} links to {} values", edges.size(), nodes.size());
+        for (var batch : batches(new ArrayList<>(nodes.values()), ATTRIBUTE_BATCH_SIZE)) {
+            graph.write("""
+                    UNWIND $nodes AS node
+                    MERGE (value:Value { raw_value: node.raw_value }) //find or create the linked value
+                    SET value += node.props //assign enriched properties
+                    """, Map.of("nodes", batch));
+        }
+        //all nodes are there before the first link is written, so the order of the links does not matter
+        for (var batch : batches(new ArrayList<>(edges), ATTRIBUTE_BATCH_SIZE)) {
+            graph.write("""
+                    UNWIND $edges AS edge
+                    MATCH (source:Value { raw_value: edge.source })
+                    MATCH (target:Value { raw_value: edge.target })
+                    MERGE (source) -[:$(edge.relation)]-> (target)
+                    """, Map.of("edges", batch));
+        }
+        //remove what is no longer linked, after the links are written, so values that are still used stay
+        for (var batch : batches(sources, BATCH_SIZE)) {
+            var summary = graph.write("""
+                    UNWIND $sources AS entry
+                    MATCH (source:Value { raw_value: entry.source }) -[stale]-> (target:Value) //all links of the source
+                    WHERE NOT any(link IN entry.links WHERE link.relation = type(stale) AND link.target = target.raw_value)
+                    DELETE stale //that are not among the current ones
+                    WITH collect(DISTINCT target) AS candidates //aggregate to make sure all links are gone before continuing
+                    """ + DELETE_UNUSED_VALUES, Map.of("sources", batch));
+            var counters = summary.counters();
+            if (counters.nodesDeleted() > 0 || counters.relationshipsDeleted() > 0) {
+                log.info("Removed {} stale nodes and {} stale links", counters.nodesDeleted(),
+                        counters.relationshipsDeleted());
+            }
         }
     }
 
@@ -342,6 +444,8 @@ public class GraphWriter {
                 ON CREATE SET author += triple.author.props //add additional props to author (actually already done before already if author existed)
                 MERGE (mapping) -[:HAS_AUTHOR]-> (author)
                 """, Map.of("triples", triples));
+        //the authors are written now, so they can be linked
+        writeValueLinks(enrichment);
         calculateSubsumes();
     }
 

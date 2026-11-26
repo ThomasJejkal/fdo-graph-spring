@@ -42,8 +42,11 @@ class SearchServiceIT {
     @Test
     void byEnriched() {
         assertThat(matched(search.searchFdos("Heck", 25))).containsExactly(List.of(ELEMENTAL_ANALYSIS, "Joshua Heck"));
-        assertThat(matched(search.searchFdos("carbon NMR", 25))).containsExactly(
-                List.of(NMR_SPECTROSCOPY, "13C nuclear magnetic resonance spectroscopy (13C NMR)"));
+        // two values of the FDO match about equally, so which one is the best is up to lucene's statistics
+        var hits = search.searchFdos("carbon NMR", 25);
+        assertThat(hits).extracting(FdoHit::term).containsExactly(NMR_SPECTROSCOPY);
+        assertThat(hits.getFirst().matches()).extracting(Match::name).containsExactlyInAnyOrder(
+                "13C nuclear magnetic resonance spectroscopy", "13C nuclear magnetic resonance spectroscopy (13C NMR)");
     }
 
     @Test

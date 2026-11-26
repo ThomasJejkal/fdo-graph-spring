@@ -1,0 +1,549 @@
+{
+  "https://ror.org/04xfq0f34": {
+    "admin": {
+      "created": {
+        "date": "2018-11-14",
+        "schema_version": "1.0"
+      },
+      "last_modified": {
+        "date": "2026-11-19",
+        "schema_version": "2.1"
+      }
+    },
+    "domains": [
+      "rwth-aachen.de"
+    ],
+    "established": 1870,
+    "external_ids": [
+      {
+        "all": [
+          "501100007210",
+          "501100009398"
+        ],
+        "preferred": "501100007210",
+        "type": "fundref"
+      },
+      {
+        "all": [
+          "grid.1957.a"
+        ],
+        "preferred": "grid.1957.a",
+        "type": "grid"
+      },
+      {
+        "all": [
+          "0000 0001 0728 696X"
+        ],
+        "preferred": null,
+        "type": "isni"
+      },
+      {
+        "all": [
+          "Q273263"
+        ],
+        "preferred": "Q273263",
+        "type": "wikidata"
+      }
+    ],
+    "id": "https://ror.org/04xfq0f34",
+    "links": [
+      {
+        "type": "website",
+        "value": "https://www.rwth-aachen.de/"
+      },
+      {
+        "type": "wikipedia",
+        "value": "http://en.wikipedia.org/wiki/RWTH_Aachen_University"
+      }
+    ],
+    "locations": [
+      {
+        "geonames_details": {
+          "continent_code": "EU",
+          "continent_name": "Europe",
+          "country_code": "DE",
+          "country_name": "Germany",
+          "country_subdivision_code": "NW",
+          "country_subdivision_name": "North Rhine-Westphalia",
+          "lat": 50.77664,
+          "lng": 6.08342,
+          "name": "Aachen"
+        },
+        "geonames_id": 3247449
+      }
+    ],
+    "names": [
+      {
+        "lang": null,
+        "types": [
+          "acronym"
+        ],
+        "value": "RWTH"
+      },
+      {
+        "lang": "de",
+        "types": [
+          "alias"
+        ],
+        "value": "RWTH Aachen"
+      },
+      {
+        "lang": "en",
+        "types": [
+          "ror_display",
+          "label"
+        ],
+        "value": "RWTH Aachen University"
+      },
+      {
+        "lang": "de",
+        "types": [
+          "label"
+        ],
+        "value": "Rheinisch-Westfälische Technische Hochschule Aachen"
+      }
+    ],
+    "relationships": [
+      {
+        "label": "Climate-Neutral and Resource-Efficient Construction",
+        "type": "child",
+        "id": "https://ror.org/03k29yn40"
+      },
+      {
+        "label": "Universitätsklinikum Aachen",
+        "type": "related",
+        "id": "https://ror.org/02gm5zw39"
+      },
+      {
+        "label": "Bonn Aachen International Center for Information Technology",
+        "type": "related",
+        "id": "https://ror.org/054zhq066"
+      },
+      {
+        "label": "Oel-Waerme-Institut",
+        "type": "related",
+        "id": "https://ror.org/000p86k36"
+      },
+      {
+        "label": "Jülich Aachen Research Alliance",
+        "type": "related",
+        "id": "https://ror.org/02r0e4r58"
+      },
+      {
+        "label": "Aachener Centrum für Technologietransfer in der Ophthalmologie",
+        "type": "related",
+        "id": "https://ror.org/04gw0z407"
+      },
+      {
+        "label": "TU9",
+        "type": "related",
+        "id": "https://ror.org/02nx8n605"
+      },
+      {
+        "label": "Ernst Ruska Centre",
+        "type": "related",
+        "id": "https://ror.org/03hass884"
+      },
+      {
+        "label": "Institut für Unternehmenskybernetik",
+        "type": "related",
+        "id": "https://ror.org/001g2x261"
+      },
+      {
+        "label": "FIR e. V. an der RWTH Aachen",
+        "type": "related",
+        "id": "https://ror.org/03ppaqb54"
+      },
+      {
+        "label": "Verein für Nationales Hochleistungsrechnen – NHR-Verein e.V.",
+        "type": "related",
+        "id": "https://ror.org/033mrbb45"
+      },
+      {
+        "label": "Institut für Kunststoffverarbeitung in Industrie und Handwerk an der RWTH Aachen",
+        "type": "related",
+        "id": "https://ror.org/00czf7k46"
+      },
+      {
+        "label": "Forschungsinstitut für Wasserwirtschaft und Klimazukunft an der RWTH Aachen e. V.",
+        "type": "related",
+        "id": "https://ror.org/01vtn6h97"
+      },
+      {
+        "label": "Prüf- und Entwicklungsinstitut für Abwassertechnik an der RWTH Aachen e. V.",
+        "type": "related",
+        "id": "https://ror.org/03qq9jh35"
+      },
+      {
+        "label": "gaiac – Forschungsinstitut für Ökosystemanalyse und -bewertung e.V. an der RWTH Aachen",
+        "type": "related",
+        "id": "https://ror.org/011r99a97"
+      },
+      {
+        "label": "TFI - Institut für Boden- und Raumsysteme an der RWTH Aachen e.V.",
+        "type": "related",
+        "id": "https://ror.org/03r8cak65"
+      },
+      {
+        "label": "Institut für Anwendungstechnik Pulvermetallurgie und Keramik an der RWTH Aachen e. V.",
+        "type": "related",
+        "id": "https://ror.org/01rdgvv56"
+      }
+    ],
+    "status": "active",
+    "types": [
+      "education",
+      "funder"
+    ]
+  },
+  "https://ror.org/032e6b942": {
+    "admin": {
+      "created": {
+        "date": "2018-11-14",
+        "schema_version": "1.0"
+      },
+      "last_modified": {
+        "date": "2024-12-11",
+        "schema_version": "2.1"
+      }
+    },
+    "domains": [
+      "awi.de"
+    ],
+    "established": 1980,
+    "external_ids": [
+      {
+        "all": [
+          "501100003207"
+        ],
+        "preferred": null,
+        "type": "fundref"
+      },
+      {
+        "all": [
+          "grid.10894.34"
+        ],
+        "preferred": "grid.10894.34",
+        "type": "grid"
+      },
+      {
+        "all": [
+          "0000 0001 1033 7684"
+        ],
+        "preferred": null,
+        "type": "isni"
+      },
+      {
+        "all": [
+          "Q536656",
+          "Q864474"
+        ],
+        "preferred": "Q536656",
+        "type": "wikidata"
+      }
+    ],
+    "id": "https://ror.org/032e6b942",
+    "links": [
+      {
+        "type": "website",
+        "value": "https://www.awi.de"
+      },
+      {
+        "type": "wikipedia",
+        "value": "https://en.wikipedia.org/wiki/Alfred_Wegener_Institute_for_Polar_and_Marine_Research"
+      }
+    ],
+    "locations": [
+      {
+        "geonames_details": {
+          "continent_code": "EU",
+          "continent_name": "Europe",
+          "country_code": "DE",
+          "country_name": "Germany",
+          "country_subdivision_code": "HB",
+          "country_subdivision_name": "Bremen",
+          "lat": 53.53615,
+          "lng": 8.59298,
+          "name": "Bremerhaven"
+        },
+        "geonames_id": 2944368
+      }
+    ],
+    "names": [
+      {
+        "lang": null,
+        "types": [
+          "acronym"
+        ],
+        "value": "AWI"
+      },
+      {
+        "lang": "en",
+        "types": [
+          "alias"
+        ],
+        "value": "Alfred Wegener Institute for Polar and Marine Research"
+      },
+      {
+        "lang": "de",
+        "types": [
+          "alias"
+        ],
+        "value": "Alfred-Wegener-Institut"
+      },
+      {
+        "lang": "de",
+        "types": [
+          "ror_display",
+          "label"
+        ],
+        "value": "Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung"
+      }
+    ],
+    "relationships": [
+      {
+        "label": "Helmholtz Institute for Functional Marine Biodiversity",
+        "type": "child",
+        "id": "https://ror.org/00tea5y39"
+      },
+      {
+        "label": "Helmholtz Association of German Research Centres",
+        "type": "parent",
+        "id": "https://ror.org/0281dp749"
+      }
+    ],
+    "status": "active",
+    "types": [
+      "facility",
+      "funder"
+    ]
+  },
+  "https://ror.org/0281dp749": {
+    "admin": {
+      "created": {
+        "date": "2018-11-14",
+        "schema_version": "1.0"
+      },
+      "last_modified": {
+        "date": "2026-09-22",
+        "schema_version": "2.1"
+      }
+    },
+    "domains": [
+      "helmholtz.de"
+    ],
+    "established": 1995,
+    "external_ids": [
+      {
+        "all": [
+          "501100001656",
+          "501100009318"
+        ],
+        "preferred": null,
+        "type": "fundref"
+      },
+      {
+        "all": [
+          "grid.211011.2"
+        ],
+        "preferred": "grid.211011.2",
+        "type": "grid"
+      },
+      {
+        "all": [
+          "0000 0001 1942 5154"
+        ],
+        "preferred": null,
+        "type": "isni"
+      },
+      {
+        "all": [
+          "Q679913"
+        ],
+        "preferred": null,
+        "type": "wikidata"
+      }
+    ],
+    "id": "https://ror.org/0281dp749",
+    "links": [
+      {
+        "type": "website",
+        "value": "https://www.helmholtz.de"
+      },
+      {
+        "type": "wikipedia",
+        "value": "http://en.wikipedia.org/wiki/Helmholtz_Association_of_German_Research_Centres"
+      }
+    ],
+    "locations": [
+      {
+        "geonames_details": {
+          "continent_code": "EU",
+          "continent_name": "Europe",
+          "country_code": "DE",
+          "country_name": "Germany",
+          "country_subdivision_code": "BE",
+          "country_subdivision_name": "State of Berlin",
+          "lat": 52.52437,
+          "lng": 13.41053,
+          "name": "Berlin"
+        },
+        "geonames_id": 2950159
+      }
+    ],
+    "names": [
+      {
+        "lang": "en",
+        "types": [
+          "ror_display",
+          "label"
+        ],
+        "value": "Helmholtz Association of German Research Centres"
+      },
+      {
+        "lang": "de",
+        "types": [
+          "label"
+        ],
+        "value": "Helmholtz-Gemeinschaft Deutscher Forschungszentren"
+      }
+    ],
+    "relationships": [
+      {
+        "label": "Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung",
+        "type": "child",
+        "id": "https://ror.org/032e6b942"
+      },
+      {
+        "label": "Deutsches Elektronen-Synchrotron DESY",
+        "type": "child",
+        "id": "https://ror.org/01js2sh04"
+      },
+      {
+        "label": "Forschungszentrum Jülich",
+        "type": "child",
+        "id": "https://ror.org/02nv7yv05"
+      },
+      {
+        "label": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+        "type": "child",
+        "id": "https://ror.org/02h2x0161"
+      },
+      {
+        "label": "GSI Helmholtz Centre for Heavy Ion Research",
+        "type": "child",
+        "id": "https://ror.org/02k8cbn47"
+      },
+      {
+        "label": "Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)",
+        "type": "child",
+        "id": "https://ror.org/04bwf3e34"
+      },
+      {
+        "label": "German Cancer Research Center",
+        "type": "child",
+        "id": "https://ror.org/04cdgtt98"
+      },
+      {
+        "label": "German Center for Neurodegenerative Diseases",
+        "type": "child",
+        "id": "https://ror.org/043j0f473"
+      },
+      {
+        "label": "Helmholtz Alliance for Astroparticle Physics",
+        "type": "child",
+        "id": "https://ror.org/03wy6tp26"
+      },
+      {
+        "label": "Helmholtz Center for Information Security",
+        "type": "child",
+        "id": "https://ror.org/02njgxr09"
+      },
+      {
+        "label": "GFZ Helmholtz Centre for Geosciences",
+        "type": "child",
+        "id": "https://ror.org/04z8jg394"
+      },
+      {
+        "label": "Helmholtz Centre for Environmental Research",
+        "type": "child",
+        "id": "https://ror.org/000h6jb29"
+      },
+      {
+        "label": "Helmholtz Centre for Infection Research",
+        "type": "child",
+        "id": "https://ror.org/03d0p2685"
+      },
+      {
+        "label": "Helmholtz Graduate School for Hadron and Ion Research",
+        "type": "child",
+        "id": "https://ror.org/01syejz95"
+      },
+      {
+        "label": "Helmholtz Munich",
+        "type": "child",
+        "id": "https://ror.org/00cfam450"
+      },
+      {
+        "label": "Helmholtz-Institute Ulm",
+        "type": "child",
+        "id": "https://ror.org/034rhsb33"
+      },
+      {
+        "label": "Helmholtz-Zentrum Berlin für Materialien und Energie",
+        "type": "child",
+        "id": "https://ror.org/02aj13c28"
+      },
+      {
+        "label": "Helmholtz-Zentrum Dresden-Rossendorf",
+        "type": "child",
+        "id": "https://ror.org/01zy2cs03"
+      },
+      {
+        "label": "Helmholtz-Zentrum Hereon",
+        "type": "child",
+        "id": "https://ror.org/03qjp1d79"
+      },
+      {
+        "label": "Karlsruhe Institute of Technology",
+        "type": "child",
+        "id": "https://ror.org/04t3en479"
+      },
+      {
+        "label": "Max Delbrück Center",
+        "type": "child",
+        "id": "https://ror.org/04p5ggc03"
+      },
+      {
+        "label": "Helmholtz Metadata Collaboration",
+        "type": "child",
+        "id": "https://ror.org/04v4h0v24"
+      },
+      {
+        "label": "CNRS Helmholtz Dark Matter Lab",
+        "type": "child",
+        "id": "https://ror.org/01ewmse47"
+      },
+      {
+        "label": "Brussels Office of Helmholtz Association",
+        "type": "related",
+        "id": "https://ror.org/05sgy1v64"
+      },
+      {
+        "label": "Max Planck Institute for Plasma Physics",
+        "type": "related",
+        "id": "https://ror.org/03taest98"
+      },
+      {
+        "label": "Helmholtz Institute Jena",
+        "type": "related",
+        "id": "https://ror.org/02rzw6h69"
+      }
+    ],
+    "status": "active",
+    "types": [
+      "funder",
+      "government"
+    ]
+  }
+}

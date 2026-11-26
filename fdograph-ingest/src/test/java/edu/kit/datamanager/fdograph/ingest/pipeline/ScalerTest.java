@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.testing.Fixtures;
 import org.junit.jupiter.api.Test;
 
@@ -66,6 +67,35 @@ class ScalerTest {
         // `Dataset` is a resourceType, so it names itself, and its island copy is tagged
         assertThat(scaled.enrichment().value("Dataset").name()).isEqualTo("Dataset");
         assertThat(scaled.enrichment().value("Dataset~i1").name()).isEqualTo("Datasetzz1");
+    }
+
+    @Test
+    void everyIslandGetsItsOwnCopyOfTheLinks() {
+        var enrichment = Enriching.enrichFdos(pids, stores);
+        assertThat(enrichment.links(Fixtures.ORCID_AT_RWTH)).isNotEmpty();
+
+        var scaled = Scaler.scaleFdos(pids, stores.records(), enrichment, 2);
+
+        var links = scaled.enrichment().links();
+        assertThat(links).hasSize(enrichment.links().size() * 2);
+        assertThat(links.get(Fixtures.ORCID_AT_RWTH)).isEqualTo(enrichment.links(Fixtures.ORCID_AT_RWTH));
+        // the copy of the ORCiD links to the copy of the organization, not to the original
+        assertThat(links.get(Fixtures.ORCID_AT_RWTH + "~i1"))
+                .containsExactly(new Link("AFFILIATED_WITH", Fixtures.RWTH + "~i1"));
+        assertThat(scaled.enrichment().values()).containsKey(Fixtures.RWTH + "~i1");
+    }
+
+    @Test
+    void mappingAuthorsAreScaledWithTheirLinks() {
+        var mappings = Fixtures.mappings();
+        var enrichment = Enriching.enrichMappings(mappings, stores);
+
+        var scaled = Scaler.scaleMappings(mappings, enrichment, 2);
+
+        assertThat(scaled.enrichment().links(Fixtures.AWI_AUTHOR + "~i1"))
+                .containsExactly(new Link("AFFILIATED_WITH", Fixtures.AWI + "~i1"));
+        assertThat(scaled.enrichment().links(Fixtures.AWI + "~i1"))
+                .containsExactly(new Link("HAS_PARENT", Fixtures.HELMHOLTZ + "~i1"));
     }
 
     @Test

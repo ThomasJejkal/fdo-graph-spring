@@ -1,7 +1,9 @@
 package edu.kit.datamanager.fdograph.ingest.enrich;
 
+import java.util.List;
 import java.util.Map;
 
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Props;
 
 /**
@@ -62,4 +64,18 @@ public interface ValueEnricher {
      * @return A Props object containing properties attached to the enriched node.
      */
     Props enrich(String term, Map<String, Object> entry);
+
+    /**Declare the values the fetched entry points at, e.g., the organization a person is affiliated with. The pipeline
+     * gathers and enriches each target by whichever enricher claims it, and the graph gets a relationship between
+     * the two {@code :Value} nodes. Targets nobody claims are ignored. Like {@link #enrich}, this works on the
+     * entry only and must not access the network.
+     *
+     * @param term The term that was fetched before, e.g., a URL or another unique identifier.
+     * @param entry The map fetched before, which may be empty if the term could not be resolved.
+     *
+     * @return The links to other values, none by default.
+     */
+    default List<Link> references(String term, Map<String, Object> entry) {
+        return List.of();
+    }
 }

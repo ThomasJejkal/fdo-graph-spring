@@ -14,6 +14,7 @@ import edu.kit.datamanager.fdograph.core.model.Attr;
 import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.ingest.enrich.OntologyTerms;
 import edu.kit.datamanager.fdograph.ingest.enrich.Orcids;
+import edu.kit.datamanager.fdograph.ingest.enrich.Ror;
 import edu.kit.datamanager.fdograph.ingest.enrich.ValueEnricher;
 import edu.kit.datamanager.fdograph.ingest.pipeline.Stores;
 import edu.kit.datamanager.fdograph.ingest.sssom.SssomReader;
@@ -35,7 +36,16 @@ public final class Fixtures {
     public static final String NMR_METHOD = "21.T11969/7a19f6d5c8e63dd6bfcb";
     public static final String RESOURCE_TYPE = "21.T11969/b736c3898dd1f6603e2c";
     public static final String NMR_TERM = "http://purl.obolibrary.org/obo/CHMO_0000595";
+    /** Employed at RWTH, which the ORCID record identifies by GRID, so nothing is linked. */
     public static final String ORCID = "https://orcid.org/0000-0001-8895-1289";
+    /** Employed at RWTH, identified by ROR. */
+    public static final String ORCID_AT_RWTH = "https://orcid.org/0000-0002-4354-4353";
+    /** A mapping author, employed at AWI, identified by ROR. */
+    public static final String AWI_AUTHOR = "https://orcid.org/0000-0002-4366-3088";
+    public static final String RWTH = "https://ror.org/04xfq0f34";
+    /** Part of the Helmholtz Association. */
+    public static final String AWI = "https://ror.org/032e6b942";
+    public static final String HELMHOLTZ = "https://ror.org/0281dp749";
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
@@ -44,7 +54,7 @@ public final class Fixtures {
 
     /** The enrichers as the pipeline sees them, sorted by name; none of the tests fetch with them. */
     public static List<ValueEnricher> enrichers() {
-        return List.of(new OntologyTerms(null), new Orcids(null)).stream()
+        return List.of(new OntologyTerms(null), new Orcids(null), new Ror(null)).stream()
                 .sorted(Comparator.comparing(ValueEnricher::name))
                 .toList();
     }

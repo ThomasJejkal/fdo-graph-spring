@@ -1,12 +1,16 @@
 package edu.kit.datamanager.fdograph.ingest.pipeline;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 import edu.kit.datamanager.fdograph.core.model.Attr;
 import edu.kit.datamanager.fdograph.core.model.Enrichment;
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.core.model.Props;
 
@@ -95,7 +99,44 @@ public final class Enriching {
                 values.computeIfAbsent(attr.value(), value -> enrichValue(value, stores));
             }
         }
-        return new Enrichment(infoTypes, values);
+        var links = followLinks(values, stores);
+        return new Enrichment(infoTypes, values, links);
+    }
+
+    /**
+     * Follow the links the enrichers declare for the provided values, and for the values these link to, and so on.
+     * The props of every value found this way are added to values, as they only exist through the links. A link is
+     * only taken if its target was gathered, i.e., claimed by an enricher and within the depth limit of the gathering,
+     * so the walk ends with what was gathered. Values already visited are not visited again, which makes
+     * circular links harmless.
+     *
+     * @param values The enriched values to start from, which is extended by the values linked to.
+     * @param stores The cached information for all values.
+     *
+     * @return The links of each gathered value that was reached, which are none for most.
+     */
+    private static Map<String, List<Link>> followLinks(Map<String, Props> values, Stores stores) {
+        var links = new LinkedHashMap<String, List<Link>>();
+        var visited = new HashSet<>(values.keySet());
+        var queue = new ArrayDeque<>(values.keySet());
+        while (!queue.isEmpty()) {
+            String value = queue.poll();
+            var stored = stores.values().get(value);
+            if (stored == null) {
+                continue;
+            }
+            var gathered = stored.enricher().references(value, stored.entry()).stream()
+                    .filter(link -> stores.values().containsKey(link.target()))
+                    .toList();
+            links.put(value, gathered);
+            for (Link link : gathered) {
+                values.computeIfAbsent(link.target(), target -> enrichValue(target, stores));
+                if (visited.add(link.target())) {
+                    queue.add(link.target());
+                }
+            }
+        }
+        return links;
     }
 
     /** Perform enrichment for the provided SSSOM mappings. Use cached information from stores. The enrichment will
@@ -118,7 +159,8 @@ public final class Enriching {
             }
             values.computeIfAbsent(mapping.author(), author -> enrichValue(author, stores));
         }
-        return new Enrichment(infoTypes, values);
+        var links = followLinks(values, stores);
+        return new Enrichment(infoTypes, values, links);
     }
 
     /**

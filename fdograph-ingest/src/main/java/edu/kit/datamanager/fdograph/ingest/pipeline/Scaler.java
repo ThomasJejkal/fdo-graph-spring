@@ -10,6 +10,7 @@ import edu.kit.datamanager.fdograph.core.graph.GraphWriter;
 import edu.kit.datamanager.fdograph.core.model.Attr;
 import edu.kit.datamanager.fdograph.core.model.Curie;
 import edu.kit.datamanager.fdograph.core.model.Enrichment;
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.core.model.Props;
 
@@ -57,6 +58,14 @@ public final class Scaler {
         return scaled;
     }
 
+    /** The links of an island: its own copy of each source, linking to its own copy of each target. */
+    private static void islandLinks(
+            Map<String, List<Link>> links, int island, Map<String, List<Link>> scaled) {
+        String suffix = suffix("i", island);
+        links.forEach((source, targets) -> scaled.put(source + suffix,
+                targets.stream().map(link -> new Link(link.relation(), link.target() + suffix)).toList()));
+    }
+
     /** The values' props, literals included: write would name them after their term. */
     private static Map<String, Props> withLiterals(
             List<String> fdoPids, Map<String, List<Attr>> records, Enrichment enrichment) {
@@ -77,11 +86,13 @@ public final class Scaler {
         var scaledRecords = new LinkedHashMap<String, List<Attr>>();
         var infoTypes = new LinkedHashMap<String, Props>();
         var values = new LinkedHashMap<String, Props>();
+        var links = new LinkedHashMap<String, List<Link>>();
         var literalValues = withLiterals(fdoPids, records, enrichment);
         for (int island = 0; island < scale; island++) {
             String islandSuffix = suffix("i", island);
             infoTypes.putAll(islandProps(enrichment.infoTypes(), island));
             values.putAll(islandProps(literalValues, island));
+            islandLinks(enrichment.links(), island, links);
             for (String pid : fdoPids) {
                 // a value that is another FDO's pid stays a link within the island
                 var record = records.get(pid).stream()
@@ -94,7 +105,7 @@ public final class Scaler {
                 }
             }
         }
-        return new ScaledFdos(pids, scaledRecords, new Enrichment(infoTypes, values));
+        return new ScaledFdos(pids, scaledRecords, new Enrichment(infoTypes, values, links));
     }
 
     private static Curie suffixCurie(Curie curie, String suffix) {
@@ -106,10 +117,12 @@ public final class Scaler {
         var scaled = new ArrayList<Mapping>();
         var infoTypes = new LinkedHashMap<String, Props>();
         var values = new LinkedHashMap<String, Props>();
+        var links = new LinkedHashMap<String, List<Link>>();
         for (int island = 0; island < scale; island++) {
             String islandSuffix = suffix("i", island);
             infoTypes.putAll(islandProps(enrichment.infoTypes(), island));
             values.putAll(islandProps(enrichment.values(), island));
+            islandLinks(enrichment.links(), island, links);
             for (Mapping mapping : mappings) {
                 scaled.add(new Mapping(
                         suffixCurie(mapping.subject(), islandSuffix),
@@ -120,6 +133,6 @@ public final class Scaler {
                         mapping.mappingDate()));
             }
         }
-        return new ScaledMappings(scaled, new Enrichment(infoTypes, values));
+        return new ScaledMappings(scaled, new Enrichment(infoTypes, values, links));
     }
 }

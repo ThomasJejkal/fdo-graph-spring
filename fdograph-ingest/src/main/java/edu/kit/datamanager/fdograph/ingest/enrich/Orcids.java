@@ -6,13 +6,17 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
+import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Props;
 import edu.kit.datamanager.fdograph.ingest.http.HttpFetcher;
 import org.springframework.stereotype.Component;
 
-/** Names and current employers of ORCID iDs, from the public ORCID API. */
+/** Names and current employers of ORCID iDs, from the public ORCID API. Employers with a ROR ID are linked. */
 @Component
 public class Orcids implements ValueEnricher {
+
+    /** The relationship type between an ORCiD and the organizations of its current employments. */
+    public static final String AFFILIATED_WITH = "AFFILIATED_WITH";
 
     private static final int CONFLICT = 409;
 
@@ -72,23 +76,59 @@ public class Orcids implements ValueEnricher {
         String fullName = creditName != null && !creditName.isEmpty() ? creditName : String.join(" ", givenFamily);
         //if profile is private and no credit provided, use 'private' as fullname
         fullName = fullName.isEmpty() ? "private" : fullName;
-        var organizations = new LinkedHashSet<String>();
-        var employments = (Map<String, Object>) entry.get("employments");
+
+        //try to obtain the description from the biography
+        var biography = details.get("biography") instanceof Map<?, ?> n ? (Map<String, Object>) n : Map.<String, Object>of();
+        String description = fieldValue(biography, "content");
+
+        // return ORCiD props
+        return Props.of(fullName, List.of(), description);
+    }
+
+    /**
+     * The organizations the person is affiliated with via ROR, i.e., the ones of the current employments that are
+     * identified by a ROR ID. Organizations identified otherwise (GRID, Ringgold, ...) are not resolved.
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Link> references(String term, Map<String, Object> entry) {
+        var links = new LinkedHashSet<Link>();
+        for (var organization : currentOrganizations(entry)) {
+            if (!(organization.get("disambiguated-organization") instanceof Map<?, ?> disambiguated)) {
+                continue;
+            }
+            var identifier = ((Map<String, Object>) disambiguated).get("disambiguated-organization-identifier");
+            var source = ((Map<String, Object>) disambiguated).get("disambiguation-source");
+            if ("ROR".equals(source) && identifier instanceof String id && id.startsWith(Ror.NAMESPACE)) {
+                links.add(new Link(AFFILIATED_WITH, id));
+            }
+        }
+        return List.copyOf(links);
+    }
+
+    /** The organization of each current employment, i.e., one without end date, with duplicates. */
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> currentOrganizations(Map<String, Object> entry) {
+        var organizations = new ArrayList<Map<String, Object>>();
+        if (entry == null || !(entry.get("employments") instanceof Map<?, ?> employments)) {
+            return organizations;
+        }
         for (Object group : (List<Object>) employments.get("affiliation-group")) {
             for (Object summary : (List<Object>) ((Map<String, Object>) group).get("summaries")) {
                 var employment = (Map<String, Object>) ((Map<String, Object>) summary).get("employment-summary");
                 if (employment.get("end-date") == null) { // current employments only
-                    organizations.add((String) ((Map<String, Object>) employment.get("organization")).get("name"));
+                    organizations.add((Map<String, Object>) employment.get("organization"));
                 }
             }
-            // department-name left out: topical words like "Organic Chemistry" spam search
         }
-        // return ORCiD props
-        return Props.of(fullName, List.of(), String.join("\n", organizations));
+        return organizations;
     }
 
     @SuppressWarnings("unchecked")
+    private static String fieldValue(Object field, String key) {
+        return field == null ? null : (String) ((Map<String, Object>) field).get(key);
+    }
     private static String fieldValue(Object field) {
-        return field == null ? null : (String) ((Map<String, Object>) field).get("value");
+        return fieldValue(field, "value");
     }
 }

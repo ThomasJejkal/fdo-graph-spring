@@ -31,7 +31,7 @@ class JsonStoreTest {
 
     @Test
     void gathererFetchesOnlyWhatTheStoreLacks(@TempDir Path dir) {
-        var gatherer = new Gatherer(new IngestProperties(dir, dir), JsonMapper.builder().build());
+        var gatherer = new Gatherer(new IngestProperties(dir, dir, 3), JsonMapper.builder().build());
         var fetches = new AtomicInteger();
 
         var first = gatherer.gather("Things", List.of("a", "b"), term -> {
@@ -51,7 +51,7 @@ class JsonStoreTest {
 
     @Test
     void aFailedFetchKeepsWhatWasFetchedSoARerunResumes(@TempDir Path dir) {
-        var gatherer = new Gatherer(new IngestProperties(dir, dir), JsonMapper.builder().build());
+        var gatherer = new Gatherer(new IngestProperties(dir, dir, 3), JsonMapper.builder().build());
 
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> gatherer.gather("Things", List.of("ok", "bad"), term -> {
             if (term.equals("bad")) {
