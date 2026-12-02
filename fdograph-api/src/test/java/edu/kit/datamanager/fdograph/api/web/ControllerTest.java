@@ -68,7 +68,7 @@ class ControllerTest {
     }
 
     private ResultActions rdf(String accept, String query) throws Exception {
-        when(filters.allFdos(anyLong())).thenReturn(List.of(PID));
+        when(filters.allFdos(eq(0L), anyLong())).thenReturn(List.of(PID));
         when(rdf.exportModel(anyList())).thenReturn(model());
         var request = get("/fdos/rdf" + query);
         if (accept != null) {
@@ -79,7 +79,7 @@ class ControllerTest {
 
     @Test
     void searchFdosReturnsTheHitsWithTheirMatches() throws Exception {
-        when(search.searchFdos("Heck", 25)).thenReturn(
+        when(search.searchFdos("Heck", 0,25)).thenReturn(
                 List.of(new FdoHit(PID, 2.5, List.of(new Match("https://orcid.org/1", "Joshua Heck", 2.5)))));
 
         mvc.perform(get("/search/fdos").param("q", "Heck"))
@@ -91,7 +91,7 @@ class ControllerTest {
 
     @Test
     void searchTakesALimitAndRefusesBadOnes() throws Exception {
-        when(search.searchInfoTypes("date", 3)).thenReturn(List.of(new InfoTypeHit("21.T1/d", "dateCreated", 1.0)));
+        when(search.searchInfoTypes("date", 0,3)).thenReturn(List.of(new InfoTypeHit("21.T1/d", "dateCreated", 1.0)));
 
         mvc.perform(get("/search/info-types").param("q", "date").param("limit", "3"))
                 .andExpect(status().isOk())
@@ -104,7 +104,7 @@ class ControllerTest {
 
     @Test
     void aDatabaseRejectionOfTheSearchTextIsABadRequest() throws Exception {
-        when(search.searchFdos(any(), anyLong())).thenThrow(new ClientException("Failed to parse query"));
+        when(search.searchFdos(any(), eq(0L), anyLong())).thenThrow(new ClientException("Failed to parse query"));
 
         mvc.perform(get("/search/fdos").param("q", "(unbalanced"))
                 .andExpect(status().isBadRequest())
@@ -113,7 +113,7 @@ class ControllerTest {
 
     @Test
     void filterTakesTheFiltersInTheBody() throws Exception {
-        when(filters.filterFdos(anyList(), anyLong())).thenReturn(List.of(PID));
+        when(filters.filterFdos(anyList(), eq(0L), anyLong())).thenReturn(List.of(PID));
 
         mvc.perform(post("/fdos/filter").param("limit", "7").contentType(MediaType.APPLICATION_JSON).content("""
                 {"filters": [{"infoType": "21.T11969/b736c3898dd1f6603e2c", "values": ["Dataset"]},
@@ -124,7 +124,7 @@ class ControllerTest {
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<List<Filter>> captor = ArgumentCaptor.forClass(List.class);
-        verify(filters).filterFdos(captor.capture(), eq(7L));
+        verify(filters).filterFdos(captor.capture(),eq(0L), eq(7L));
         org.assertj.core.api.Assertions.assertThat(captor.getValue()).containsExactly(
                 new Filter("21.T11969/b736c3898dd1f6603e2c", List.of("Dataset")),
                 new Filter(null, List.of("a", "b")));
@@ -132,7 +132,7 @@ class ControllerTest {
 
     @Test
     void anEmptyFilterListMeansEveryFdo() throws Exception {
-        when(filters.filterFdos(List.of(), 25)).thenReturn(List.of(PID));
+        when(filters.filterFdos(List.of(), 0,25)).thenReturn(List.of(PID));
 
         mvc.perform(post("/fdos/filter").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isOk())
@@ -148,13 +148,13 @@ class ControllerTest {
 
     @Test
     void backlinksTakeThePidAsQueryParameter() throws Exception {
-        when(filters.backlinks(null, PID, 25)).thenReturn(List.of("21.T1/other"));
-        when(filters.backlinks("21.T1/type", PID, 25)).thenReturn(List.of());
+        when(filters.backlinks(null, PID, 0,25)).thenReturn(List.of("21.T1/other"));
+        when(filters.backlinks("21.T1/type", PID, 0,25)).thenReturn(List.of());
 
-        mvc.perform(get("/fdos/backlinks").param("term", PID))
+        mvc.perform(get("/fdos/backlinks").param("value", PID))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0]").value("21.T1/other"));
-        mvc.perform(get("/fdos/backlinks").param("term", PID).param("infoType", "21.T1/type"))
+        mvc.perform(get("/fdos/backlinks").param("value", PID).param("infoType", "21.T1/type"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isEmpty());
     }
@@ -164,14 +164,14 @@ class ControllerTest {
         when(infoTypes.inspectMappings("21.T1/x")).thenReturn(List.of(new MappingRow(
                 "21.T1/x", "hasMetadata", "skos:exactMatch", "hdo:HDO_00006069", null,
                 "semapv:ManualMappingCuration", "2025-01-31", "https://orcid.org/1", "Said Fathalla")));
-        when(infoTypes.inspectValues("21.T1/x", 25)).thenReturn(List.of(new ValueRow("Dataset", "Dataset", 2)));
+        when(infoTypes.inspectValues("21.T1/x", 0, 25)).thenReturn(List.of(new ValueRow("Dataset", "Dataset", 2)));
 
         mvc.perform(get("/info-types/mappings").param("term", "21.T1/x"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].predicateId").value("skos:exactMatch"))
                 .andExpect(jsonPath("$[0].objectLabel").doesNotExist())
                 .andExpect(jsonPath("$[0].authorLabel").value("Said Fathalla"));
-        mvc.perform(get("/info-types/values").param("term", "21.T1/x"))
+        mvc.perform(get("/info-types/values").param("value", "21.T1/x"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].occurrences").value(2));
     }
@@ -181,7 +181,7 @@ class ControllerTest {
         rdf(null, "").andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("text/turtle"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("schema:dateCreated")));
-        verify(filters).allFdos(25);
+        verify(filters).allFdos(0, 25);
     }
 
     @Test
@@ -221,7 +221,7 @@ class ControllerTest {
         rdf(null, "?pid=" + PID + "&pid=21.T1/b").andExpect(status().isOk());
 
         verify(rdf).exportModel(List.of(PID, "21.T1/b"));
-        org.mockito.Mockito.verify(filters, org.mockito.Mockito.never()).allFdos(anyLong());
+        org.mockito.Mockito.verify(filters, org.mockito.Mockito.never()).allFdos(eq(0L), anyLong());
     }
 
     @Test

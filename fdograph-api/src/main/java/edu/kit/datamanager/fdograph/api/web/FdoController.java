@@ -34,25 +34,29 @@ public class FdoController {
 
     @PostMapping("/filter")
     public List<String> filter(
-            @RequestBody FilterRequest request, @RequestParam(defaultValue = Limits.DEFAULT) long limit) {
+            @RequestBody FilterRequest request,
+            @RequestParam(defaultValue = Limits.DEFAULT_LIMIT) long limit,
+            @RequestParam(defaultValue = Limits.DEFAULT_SKIP) long skip) {
         for (Filter filter : request.filters()) {
             if (filter.values() == null || filter.values().isEmpty()) {
                 throw new org.springframework.web.server.ResponseStatusException(
                         org.springframework.http.HttpStatus.BAD_REQUEST, "a filter needs at least one value");
             }
         }
-        return filters.filterFdos(request.filters(), Limits.check(limit));
+        return filters.filterFdos(request.filters(), Limits.checkSkip(skip), Limits.checkLimit(limit));
     }
 
     /**
-     * The FDOs pointing at a term, optionally only through one info type. The term is a query
-     * parameter, as a PID contains a slash.
+     * Return all FDOs linked to a specific attribute specified by info type and value. Internally, the filter
+     * functionality is used with a single filter. Therefore, the same rules apply as for filtering, i.e., providing
+     * no info type applied a wildcard query using only the value.
      */
     @GetMapping("/backlinks")
     public List<String> backlinks(
-            @RequestParam String term,
+            @RequestParam String value,
             @RequestParam(required = false) String infoType,
-            @RequestParam(defaultValue = Limits.DEFAULT) long limit) {
-        return filters.backlinks(infoType, term, Limits.check(limit));
+            @RequestParam(defaultValue = Limits.DEFAULT_SKIP) long skip,
+            @RequestParam(defaultValue = Limits.DEFAULT_LIMIT) long limit) {
+        return filters.backlinks(infoType, value, Limits.checkSkip(skip), Limits.checkLimit(limit));
     }
 }

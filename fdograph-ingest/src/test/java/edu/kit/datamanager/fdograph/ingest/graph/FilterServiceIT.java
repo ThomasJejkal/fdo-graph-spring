@@ -38,7 +38,7 @@ class FilterServiceIT {
     FilterService service;
 
     private List<String> filter(Filter... filters) {
-        return service.filterFdos(List.of(filters), 25);
+        return service.filterFdos(List.of(filters), 0, 25);
     }
 
     private static Filter f(String infoType, String... values) {
@@ -47,7 +47,7 @@ class FilterServiceIT {
 
     @Test
     void allFdos() {
-        assertThat(service.allFdos(25)).containsExactlyInAnyOrderElementsOf(ALL_FDOS);
+        assertThat(service.allFdos(0, 25)).containsExactlyInAnyOrderElementsOf(ALL_FDOS);
     }
 
     @Test
@@ -121,8 +121,10 @@ class FilterServiceIT {
 
     @Test
     void limit() {
-        assertThat(service.filterFdos(List.of(), 2)).hasSize(2);
-        assertThat(service.filterFdos(List.of(f(RESOURCE_TYPE, "Dataset")), 1)).hasSize(1);
+        assertThat(service.filterFdos(List.of(), 0, 2)).hasSize(2);
+        //there are 3 FDOs, so only one is left when skipping 2
+        assertThat(service.filterFdos(List.of(), 2, 2)).hasSize(1);
+        assertThat(service.filterFdos(List.of(f(RESOURCE_TYPE, "Dataset")), 0, 1)).hasSize(1);
     }
 
     @Test
@@ -136,21 +138,21 @@ class FilterServiceIT {
     @Test
     void backlinks() {
         // the EA Dataset points at the NMR one through `hasMetadata`
-        assertThat(service.backlinks(null, NMR_SPECTROSCOPY, 25)).containsExactly(ELEMENTAL_ANALYSIS);
+        assertThat(service.backlinks(null, NMR_SPECTROSCOPY, 0,25)).containsExactly(ELEMENTAL_ANALYSIS);
         // the target of a backlink need not be an FDO itself
-        assertThat(service.backlinks(null, PRIMARY_SOURCE, 25)).containsExactlyInAnyOrderElementsOf(ALL_FDOS);
-        assertThat(service.backlinks(null, ELEMENTAL_ANALYSIS, 25)).isEmpty();
+        assertThat(service.backlinks(null, PRIMARY_SOURCE, 0,25)).containsExactlyInAnyOrderElementsOf(ALL_FDOS);
+        assertThat(service.backlinks(null, ELEMENTAL_ANALYSIS, 0,25)).isEmpty();
     }
 
     @Test
     void backlinksByInfoType() {
-        assertThat(service.backlinks(HAS_METADATA, NMR_SPECTROSCOPY, 25)).containsExactly(ELEMENTAL_ANALYSIS);
+        assertThat(service.backlinks(HAS_METADATA, NMR_SPECTROSCOPY, 0, 25)).containsExactly(ELEMENTAL_ANALYSIS);
         // the link exists, but not under this info type
-        assertThat(service.backlinks(HAD_PRIMARY_SOURCE, NMR_SPECTROSCOPY, 25)).isEmpty();
+        assertThat(service.backlinks(HAD_PRIMARY_SOURCE, NMR_SPECTROSCOPY, 0,25)).isEmpty();
     }
 
     @Test
     void backlinksLimit() {
-        assertThat(service.backlinks(null, PRIMARY_SOURCE, 2)).hasSize(2);
+        assertThat(service.backlinks(null, PRIMARY_SOURCE, 0,2)).hasSize(2);
     }
 }

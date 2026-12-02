@@ -76,7 +76,8 @@ class EnrichingTest {
     void enrichesByTheEnricherThatGatheredTheValue() {
         var orcid = Enriching.enrichValue(ORCID, stores);
         assertThat(orcid.name()).isEqualTo("Joshua Heck");
-        assertThat(orcid.description()).isEqualTo("RWTH Aachen University");
+        //description is no longer used for affiliation
+        //assertThat(orcid.description()).isEqualTo("RWTH Aachen University");
 
         var term = Enriching.enrichValue(NMR_TERM, stores);
         assertThat(term.name()).isEqualTo("13C nuclear magnetic resonance spectroscopy");

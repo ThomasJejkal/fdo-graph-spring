@@ -17,7 +17,16 @@ public class InfoTypeService {
         this.graph = graph;
     }
 
-    /** The mappings an info type takes part in, whether as subject or as object. */
+    /** Obtain all mappings an info type takes part in, whether as subject or as object. There is currently no
+     * limitation for the number of obtained mappings. By default, Neo4J will fetch ALL rows matching the query.
+     *
+     * @TODO Add limit if required.
+     *
+     * @param pid The PID of the info type.
+     *
+     * @return A list of mapping rows containing subject_id, subject_label, predicate_id, object_id, object_label,
+     * mapping_justification, mapping_date, author_id, and author_label.
+     */
     public List<MappingRow> inspectMappings(String pid) {
         var rows = graph.query("""
                 MATCH (infoTypeNode:InfoType {pid: $pid})
@@ -42,16 +51,24 @@ public class InfoTypeService {
                 (String) r.get("author_label"))).toList();
     }
 
-    /** The values an info type holds, the most used first. */
-    public List<ValueRow> inspectValues(String pid, long limit) {
+    /** Return a list of values the provided info type refers to. The results are sorted by occurrence.
+     *
+     * @param pid The PID of the info type.
+     * @param skip The number of results to skip.
+     * @param limit The max. number of results.
+     *
+     * @return A list of ValueRow objects containing raw_value, name, and occurrences of associated value nodes.
+     */
+    public List<ValueRow> inspectValues(String pid, long skip, long limit) {
         var rows = graph.query("""
                 MATCH (:InfoType { pid: $pid }) <-[:HAS_TYPE]- (attr) -[:HAS_VALUE]-> (value:Value)
                 RETURN value.raw_value AS raw_value,
                        value.name AS name,
                        count { (attr) <-[:HAS_ATTR]- () } AS occurrences
                 ORDER BY occurrences DESC
+                SKIP $skip
                 LIMIT $limit
-                """, Map.of("pid", pid, "limit", limit));
+                """, Map.of("pid", pid, "limit", limit, "skip", skip));
         return rows.stream().map(r -> new ValueRow(
                 (String) r.get("raw_value"), (String) r.get("name"),
                 ((Number) r.get("occurrences")).longValue())).toList();

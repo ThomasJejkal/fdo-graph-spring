@@ -19,16 +19,19 @@ public class FilterService {
 
     /** Get all FDOs only restricted by the limit (max returned number of FDOs).
      *
-     * @param limit The limit.
+     * @param skip The start index.
+     * @param limit The max number of results.
      *
      * @return A list of FDOs.
      */
-    public List<String> allFdos(long limit) {
-        return terms(graph.query("""
+    public List<String> allFdos(long skip, long limit) {
+        return collectResults(graph.query("""
                 MATCH (fdo:FDO)
+                
                 RETURN fdo.pid AS pid
-                  LIMIT $limit
-                """, Map.of("limit", limit)));
+                SKIP $skip
+                LIMIT $limit
+                """, Map.of("limit", limit, "skip", skip)));
     }
 
     /** Filter FDOs by the provided list of filters and return a max. of limit results. Filters are provided as list. Each Filter may contain
@@ -37,13 +40,14 @@ public class FilterService {
      *  values is done case-insensitive and using CONTAINS, such that also partly matching values will succeed.
      *
      * @param filters A list of filters.
+     * @param skip The start index.
      * @param limit The max. number of returned pids.
      *
      * @return A list of FDO PIDs matching all filters.
      */
-    public List<String> filterFdos(List<Filter> filters, long limit) {
+    public List<String> filterFdos(List<Filter> filters, long skip, long limit) {
         if (filters.isEmpty()) {
-            return allFdos(limit);
+            return allFdos(skip, limit);
         }
         var parameters = new ArrayList<Map<String, Object>>();
         for (Filter filter : filters) {
@@ -53,33 +57,55 @@ public class FilterService {
             parameters.add(entry);
         }
         //@TODO Check performance with more nodes when using CONTAINS
-        return terms(graph.query("""
+        return collectResults(graph.query("""
                 UNWIND $filters AS filter
-                // gather all attributes that would satisfy a particular filter
-                CALL (filter) {
-                    UNWIND filter.values AS value_term
-                    MATCH (value:Value) <-[:HAS_VALUE]- (attr:Attribute) -[:HAS_TYPE]-> (type) //select value node
-                    WHERE toLower(value.raw_value) CONTAINS toLower(value_term) //apply case insensitive contains
-                    // fallback to type.pid for wildcard info type for trivial match
-                    MATCH (type) <-[:SUBSUMES*0..1]-(:InfoType { pid: coalesce(filter.info_type, type.pid) })
-                    // breadth = how many FDOs the filter would bring in
-                    RETURN collect(DISTINCT attr) AS attrs,
-                           sum(count { (attr) <-[:HAS_ATTR]- () }) AS breadth
-                }
-                ORDER BY breadth
-                WITH collect(attrs) AS by_breadth
-                // generate candidate from narrowest filter
-                UNWIND by_breadth[0] AS seed
-                MATCH (seed) <-[:HAS_ATTR]- (candidate:FDO)
-                // check candidates against remaining filters
-                WHERE all(attr_options IN by_breadth[1..]
-                    WHERE any(attr IN attr_options
-                        WHERE (candidate) -[:HAS_ATTR]-> (attr)
-                    )
-                )
-                RETURN DISTINCT candidate.pid AS pid
-                LIMIT $limit
-                """, Map.of("filters", parameters, "limit", limit)));
+                            // Gather all attributes satisfying a particular filter
+                            CALL (filter) {
+                                UNWIND filter.values AS value_term
+                                MATCH (value:Value)<-[:HAS_VALUE]-(attr:Attribute)-[:HAS_TYPE]->(type)
+                                WHERE toLower(value.raw_value) CONTAINS toLower(value_term)
+                
+                                // Support specific InfoTypes and wildcard InfoTypes
+                                MATCH (type)<-[:SUBSUMES*0..1]-(:InfoType {
+                                    pid: coalesce(filter.info_type, type.pid)
+                                })
+                
+                                // Deduplicate attributes before calculating breadth
+                                WITH collect(DISTINCT attr) AS attrs
+                
+                                // Calculate breadth based on distinct attributes
+                                CALL (attrs) {
+                                    UNWIND attrs AS a
+                                    RETURN sum(count {
+                                        (a)<-[:HAS_ATTR]-()
+                                    }) AS breadth
+                                }
+                
+                                RETURN attrs, breadth
+                            }
+                
+                            // Process the most selective filter first
+                            ORDER BY breadth
+                
+                            WITH collect(attrs) AS by_breadth
+                
+                            // Generate candidates from the narrowest filter
+                            UNWIND by_breadth[0] AS seed
+                
+                            MATCH (seed)<-[:HAS_ATTR]-(candidate:FDO)
+                
+                            // Check that every remaining filter matches the candidate
+                            WHERE all(attr_options IN by_breadth[1..]
+                                WHERE any(attr IN attr_options
+                                    WHERE (candidate)-[:HAS_ATTR]->(attr)
+                                )
+                            )
+                
+                            // Return distinct FDO identifiers
+                            RETURN DISTINCT candidate.pid AS pid
+                            SKIP $skip
+                            LIMIT $limit
+                """, Map.of("filters", parameters, "limit", limit, "skip", skip)));
     }
 
     /**
@@ -87,12 +113,13 @@ public class FilterService {
      *
      * @param infoType The attribute type or empty for wildcard check.
      * @param value The value the attribute of type infoType must have for the FDO to match.
+     * @param skip The start index.
      * @param limit The max. number of returned pids.
      *
      * @return A list of FDO PIDs.
      */
-    public List<String> backlinks(String infoType, String value, long limit) {
-        return filterFdos(List.of(new Filter(infoType, List.of(value))), limit);
+    public List<String> backlinks(String infoType, String value, long skip, long limit) {
+        return filterFdos(List.of(new Filter(infoType, List.of(value))), skip, limit);
     }
 
     /**
@@ -102,7 +129,7 @@ public class FilterService {
      *
      * @return The list of PIDs extracted from the rows.
      */
-    private static List<String> terms(List<Map<String, Object>> rows) {
+    private static List<String> collectResults(List<Map<String, Object>> rows) {
         return rows.stream().map(row -> (String) row.get("pid")).toList();
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+
 /** Fulltext search over the enriched names and descriptions; q is a Lucene query. */
 @RestController
 @RequestMapping("/search")
@@ -22,13 +23,17 @@ public class SearchController {
     }
 
     @GetMapping("/fdos")
-    public List<FdoHit> fdos(@RequestParam String q, @RequestParam(defaultValue = Limits.DEFAULT) long limit) {
-        return search.searchFdos(Limits.text(q), Limits.check(limit));
+    public List<FdoHit> fdos(@RequestParam String q,
+                             @RequestParam(defaultValue = Limits.DEFAULT_SKIP) long skip,
+                             @RequestParam(defaultValue = Limits.DEFAULT_LIMIT) long limit) {
+        return search.searchFdos(Limits.text(q), Limits.checkSkip(skip), Limits.checkLimit(limit));
     }
 
     @GetMapping("/info-types")
     public List<InfoTypeHit> infoTypes(
-            @RequestParam String q, @RequestParam(defaultValue = Limits.DEFAULT) long limit) {
-        return search.searchInfoTypes(Limits.text(q), Limits.check(limit));
+            @RequestParam String q,
+            @RequestParam(defaultValue = Limits.DEFAULT_SKIP) long skip,
+            @RequestParam(defaultValue = Limits.DEFAULT_LIMIT) long limit) {
+        return search.searchInfoTypes(Limits.text(q), Limits.checkSkip(skip), Limits.checkLimit(limit));
     }
 }

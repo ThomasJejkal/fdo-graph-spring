@@ -37,23 +37,31 @@ public class SearchService {
     }
 
     /**
-     * FDOs by the summed score of their matching values, so words may match different ones. Each
-     * FDO comes with its matches best first, so the caller can see what its score is made of.
+     * Search for FDOs using the fulltext search for the provided value. Multiple matches for one FDO will increase its
+     * final score, as single scores are summed up. As a result, the PID, the overall score, and the map of matches for
+     * each FDO is returned.
+     *
+     * @param value The value to search for.
+     * @param skip The number of results to skip.
+     * @param limit The max. number of results.
+     *
+     * @return A list of FdoHit objects.
      */
     @SuppressWarnings("unchecked")
-    public List<FdoHit> searchFdos(String text, long limit) {
+    public List<FdoHit> searchFdos(String value, long skip, long limit) {
         var rows = graph.query("""
-                CALL db.index.fulltext.queryNodes('value_text', $text)
+                CALL db.index.fulltext.queryNodes('value_text', $text) //search full text index
                 YIELD node AS valueNode, score
-                MATCH (fdo:FDO) -[:HAS_ATTR]-> (:Attribute) -[:HAS_VALUE]-> (valueNode)
-                WITH fdo, valueNode, coalesce(valueNode.name, valueNode.raw_value) AS name, score
+                MATCH (fdo:FDO) -[:HAS_ATTR]-> (:Attribute) -[:HAS_VALUE]-> (valueNode) //obtain FDO node for value node
+                WITH fdo, valueNode, coalesce(valueNode.name, valueNode.raw_value) AS name, score //extract name or raw_value and score
                 ORDER BY score DESC
                 WITH fdo, collect({raw_value: valueNode.raw_value, name: name, score: score}) AS matches,
-                     sum(score) AS score
-                RETURN fdo.pid AS pid, score, matches
+                     sum(score) AS score //sum all scores in case of multiple matches per FDO
+                RETURN fdo.pid AS pid, score, matches //return PID, score and all matches for each FDO
                 ORDER BY score DESC
+                SKIP $skip
                 LIMIT $limit
-                """, Map.of("text", boosted(text), "limit", limit));
+                """, Map.of("text", boosted(value), "limit", limit, "skip", skip));
         return rows.stream().map(row -> new FdoHit(
                 (String) row.get("pid"),
                 ((Number) row.get("score")).doubleValue(),
@@ -63,14 +71,25 @@ public class SearchService {
                         .toList())).toList();
     }
 
-    public List<InfoTypeHit> searchInfoTypes(String text, long limit) {
+    /**Search info types by the provided value in their fulltext index. Search will include the enrichment output for
+     * the info types, i.e., their name, alt_names, and description. Each result will contain the info type PID, the
+     * name and the score.
+     *
+     * @param value The value to search for.
+     * @param skip The number of results to skip.
+     * @param limit The max. number of results.
+     *
+     * @return A list of InfoTypeHit objects.
+     */
+    public List<InfoTypeHit> searchInfoTypes(String value, long skip, long limit) {
         var rows = graph.query("""
                 CALL db.index.fulltext.queryNodes('info_type_text', $text)
                 YIELD node AS infoTypeNode, score
                 RETURN infoTypeNode.pid AS pid, coalesce(infoTypeNode.name, infoTypeNode.pid) AS name, score
                 ORDER BY score DESC
+                SKIP $skip
                 LIMIT $limit
-                """, Map.of("text", boosted(text), "limit", limit));
+                """, Map.of("text", boosted(value), "limit", limit, "skip", skip));
         return rows.stream().map(row -> new InfoTypeHit(
                 (String) row.get("pid"), (String) row.get("name"),
                 ((Number) row.get("score")).doubleValue())).toList();

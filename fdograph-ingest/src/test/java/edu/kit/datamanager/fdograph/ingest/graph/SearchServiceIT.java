@@ -36,14 +36,14 @@ class SearchServiceIT {
 
     @Test
     void noMatch() {
-        assertThat(search.searchFdos("chromatography", 25)).isEmpty();
+        assertThat(search.searchFdos("chromatography", 0,25)).isEmpty();
     }
 
     @Test
     void byEnriched() {
-        assertThat(matched(search.searchFdos("Heck", 25))).containsExactly(List.of(ELEMENTAL_ANALYSIS, "Joshua Heck"));
+        assertThat(matched(search.searchFdos("Heck", 0,25))).containsExactly(List.of(ELEMENTAL_ANALYSIS, "Joshua Heck"));
         // two values of the FDO match about equally, so which one is the best is up to lucene's statistics
-        var hits = search.searchFdos("carbon NMR", 25);
+        var hits = search.searchFdos("carbon NMR", 0,25);
         assertThat(hits).extracting(FdoHit::term).containsExactly(NMR_SPECTROSCOPY);
         assertThat(hits.getFirst().matches()).extracting(Match::name).containsExactlyInAnyOrder(
                 "13C nuclear magnetic resonance spectroscopy", "13C nuclear magnetic resonance spectroscopy (13C NMR)");
@@ -51,7 +51,7 @@ class SearchServiceIT {
 
     @Test
     void byLiteral() {
-        var hits = search.searchFdos("indeno", 25);
+        var hits = search.searchFdos("indeno", 0,25);
 
         assertThat(matched(hits)).containsExactly(List.of(INDENO_THIOPHENE, INDENO_NAME));
         assertThat(hits.getFirst().score()).isPositive();
@@ -60,14 +60,14 @@ class SearchServiceIT {
     @Test
     void nameIsOfTheMatch() {
         // the same FDO, matched on another of its values, reports that value instead
-        assertThat(matched(search.searchFdos("analysis", 25)))
+        assertThat(matched(search.searchFdos("analysis", 0,25)))
                 .containsExactly(List.of(ELEMENTAL_ANALYSIS, "elemental analysis"));
     }
 
     @Test
     void combinesValues() {
         // words may match different values of one FDO, whose score is then the sum of both
-        var hits = search.searchFdos("Heck analysis", 25);
+        var hits = search.searchFdos("Heck analysis", 0,25);
 
         assertThat(hits).hasSize(1);
         var hit = hits.getFirst();
@@ -78,24 +78,24 @@ class SearchServiceIT {
 
     @Test
     void fuzzy() {
-        assertThat(search.searchFdos("indeon", 25)).isEmpty();
-        assertThat(matched(search.searchFdos("indeon~1", 25))).containsExactly(List.of(INDENO_THIOPHENE, INDENO_NAME));
+        assertThat(search.searchFdos("indeon", 0,25)).isEmpty();
+        assertThat(matched(search.searchFdos("indeon~1", 0,25))).containsExactly(List.of(INDENO_THIOPHENE, INDENO_NAME));
     }
 
     @Test
     void infoTypesNoMatch() {
-        assertThat(search.searchInfoTypes("chromatography", 25)).isEmpty();
+        assertThat(search.searchInfoTypes("chromatography", 0,25)).isEmpty();
     }
 
     @Test
     void infoTypes() {
-        assertThat(named(search.searchInfoTypes("license", 25))).containsExactly(List.of(LICENSE_URL, "licenseURL"));
-        assertThat(named(search.searchInfoTypes("CHMO", 25))).containsExactly(List.of(NMR_METHOD, "NMR_Method"));
+        assertThat(named(search.searchInfoTypes("license", 0,25))).containsExactly(List.of(LICENSE_URL, "licenseURL"));
+        assertThat(named(search.searchInfoTypes("CHMO", 0,25))).containsExactly(List.of(NMR_METHOD, "NMR_Method"));
     }
 
     @Test
     void ranksByScore() {
-        var hits = search.searchInfoTypes("date", 25);
+        var hits = search.searchInfoTypes("date", 0,25);
 
         assertThat(hits).extracting(InfoTypeHit::score).isSortedAccordingTo(java.util.Comparator.reverseOrder());
         assertThat(hits).hasSize(3);
@@ -103,6 +103,6 @@ class SearchServiceIT {
 
     @Test
     void limitCapsTheResult() {
-        assertThat(search.searchInfoTypes("date", 1)).hasSize(1);
+        assertThat(search.searchInfoTypes("date", 0,1)).hasSize(1);
     }
 }

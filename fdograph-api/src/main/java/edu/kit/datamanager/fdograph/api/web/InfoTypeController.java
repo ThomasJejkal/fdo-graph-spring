@@ -28,7 +28,9 @@ public class InfoTypeController {
 
     @GetMapping("/values")
     public List<ValueRow> values(
-            @RequestParam String term, @RequestParam(defaultValue = Limits.DEFAULT) long limit) {
-        return infoTypes.inspectValues(term, Limits.check(limit));
+            @RequestParam String value,
+            @RequestParam(defaultValue = Limits.DEFAULT_SKIP) long skip,
+            @RequestParam(defaultValue = Limits.DEFAULT_LIMIT) long limit) {
+        return infoTypes.inspectValues(value, Limits.checkSkip(skip), Limits.checkLimit(limit));
     }
 }
