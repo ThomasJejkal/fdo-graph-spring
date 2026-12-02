@@ -71,6 +71,28 @@ public class SearchService {
                         .toList())).toList();
     }
 
+    /**
+     * The PIDs of the FDOs a fulltext search finds, the best match first. Unlike {@link #searchFdos} this carries no
+     * matches, so it is cheap enough to be combined with filters.
+     *
+     * @param value The Lucene query.
+     * @param cap The most FDOs to return.
+     *
+     * @return The PIDs, ordered by the summed score of their matching values.
+     */
+    public List<String> rankedFdoPids(String value, long cap) {
+        var rows = graph.query("""
+                CALL db.index.fulltext.queryNodes('value_text', $text)
+                YIELD node AS valueNode, score
+                MATCH (fdo:FDO) -[:HAS_ATTR]-> (:Attribute) -[:HAS_VALUE]-> (valueNode)
+                WITH fdo, sum(score) AS score
+                ORDER BY score DESC, fdo.pid
+                LIMIT $cap
+                RETURN fdo.pid AS pid
+                """, Map.of("text", boosted(value), "cap", cap));
+        return rows.stream().map(row -> (String) row.get("pid")).toList();
+    }
+
     /**Search info types by the provided value in their fulltext index. Search will include the enrichment output for
      * the info types, i.e., their name, alt_names, and description. Each result will contain the info type PID, the
      * name and the score.

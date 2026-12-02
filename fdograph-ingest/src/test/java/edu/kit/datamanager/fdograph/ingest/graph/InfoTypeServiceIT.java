@@ -62,7 +62,7 @@ class InfoTypeServiceIT {
 
     @Test
     void values() {
-        var rows = service.inspectValues(NMR_METHOD, 0,25).stream().sorted(Comparator.comparing(ValueRow::term)).toList();
+        var rows = service.inspectValues(NMR_METHOD, 0,25).stream().sorted(Comparator.comparing(ValueRow::value)).toList();
 
         assertThat(rows).containsExactly(
                 new ValueRow(NMR_TERM, "13C nuclear magnetic resonance spectroscopy", 1),
@@ -73,7 +73,7 @@ class InfoTypeServiceIT {
     void valuesByPredicate() {
         // inspection is about the one type, so a predicate that only subsumes others holds nothing
         assertThat(service.inspectValues(SCHEMA_DATE_CREATED, 0,25)).isEmpty();
-        assertThat(service.inspectValues(DATE_CREATED_RFC, 0,25)).extracting(ValueRow::term).containsExactlyInAnyOrder(
+        assertThat(service.inspectValues(DATE_CREATED_RFC, 0,25)).extracting(ValueRow::value).containsExactlyInAnyOrder(
                 "2015-05-11T00:00:00", "2023-09-18T00:00:00", "2024-12-03T00:00:00");
     }
 }

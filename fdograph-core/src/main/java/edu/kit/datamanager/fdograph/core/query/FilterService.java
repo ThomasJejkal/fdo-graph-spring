@@ -6,15 +6,128 @@ import java.util.Map;
 
 import edu.kit.datamanager.fdograph.core.graph.Neo4jGraph;
 import edu.kit.datamanager.fdograph.core.model.Filter;
+import edu.kit.datamanager.fdograph.core.model.Results.Count;
 import org.springframework.stereotype.Service;
 
 @Service
 public class FilterService {
 
-    private final Neo4jGraph graph;
+    /** Counting stops here, as counting the FDOs of a filter takes as long as listing all of them. */
+    public static final long COUNT_CAP = 100_000;
 
-    public FilterService(Neo4jGraph graph) {
+    /**
+     * Finds the FDOs satisfying all filters, ending in the column {@code candidate}. A filter holds for an FDO if one
+     * of the filter's values is the value of an attribute of the FDO, under the filter's info type or one it subsumes.
+     */
+    private static final String MATCH_FILTERS = """
+            UNWIND $filters AS filter
+                        // Gather all attributes satisfying a particular filter
+                        CALL (filter) {
+                            // The values the filter asks for, exact ones straight from the index, the others by search
+                            CALL (filter) {
+                                UNWIND (CASE WHEN filter.exact THEN filter.values ELSE [] END) AS value_term
+                                MATCH (value:Value { raw_value: value_term })
+                                RETURN value
+                                UNION
+                                UNWIND (CASE WHEN filter.exact THEN [] ELSE filter.values END) AS value_term
+                                MATCH (value:Value)
+                                WHERE toLower(value.raw_value) CONTAINS toLower(value_term)
+                                RETURN value
+                            }
+                            MATCH (value)<-[:HAS_VALUE]-(attr:Attribute)-[:HAS_TYPE]->(type)
+
+                            // Support specific InfoTypes and wildcard InfoTypes
+                            MATCH (type)<-[:SUBSUMES*0..1]-(:InfoType {
+                                pid: coalesce(filter.info_type, type.pid)
+                            })
+
+                            // Deduplicate attributes before calculating breadth
+                            WITH collect(DISTINCT attr) AS attrs
+
+                            // Calculate breadth based on distinct attributes
+                            CALL (attrs) {
+                                UNWIND attrs AS a
+                                RETURN sum(count {
+                                    (a)<-[:HAS_ATTR]-()
+                                }) AS breadth
+                            }
+
+                            RETURN attrs, breadth
+                        }
+
+                        // Process the most selective filter first
+                        WITH attrs, breadth
+                        ORDER BY breadth
+
+                        WITH collect(attrs) AS by_breadth
+
+                        // Generate candidates from the narrowest filter
+                        UNWIND by_breadth[0] AS seed
+
+                        MATCH (seed)<-[:HAS_ATTR]-(candidate:FDO)
+
+                        // Check that every remaining filter matches the candidate
+                        WHERE all(attr_options IN by_breadth[1..]
+                            WHERE any(attr IN attr_options
+                                WHERE (candidate)-[:HAS_ATTR]->(attr)
+                            )
+                        )
+            """;
+
+    /** A fulltext search is looked at up to this many FDOs, the best match first. */
+    public static final long SEARCH_CAP = 10_000;
+
+    private final Neo4jGraph graph;
+    private final SearchService search;
+
+    public FilterService(Neo4jGraph graph, SearchService search) {
         this.graph = graph;
+        this.search = search;
+    }
+
+    /** The FDOs of a fulltext search that satisfy the filters, and whether the search stopped at its cap. */
+    private record Ranked(List<String> pids, boolean capped) {
+    }
+
+    private Ranked ranked(String text, List<Filter> filters) {
+        var hits = search.rankedFdoPids(text, SEARCH_CAP);
+        boolean capped = hits.size() >= SEARCH_CAP;
+        if (filters.isEmpty() || hits.isEmpty()) {
+            return new Ranked(hits, capped);
+        }
+        var satisfying = new java.util.HashSet<>(collectResults(graph.query(MATCH_FILTERS + """
+                AND candidate.pid IN $within
+                RETURN DISTINCT candidate.pid AS pid
+                """, Map.of("filters", parameters(filters), "within", hits))));
+        return new Ranked(hits.stream().filter(satisfying::contains).toList(), capped);
+    }
+
+    /**
+     * Fulltext search for FDOs, optionally narrowed down by filters. The fulltext index is asked first, as it is
+     * what knows names and descriptions; the filters are then checked for the FDOs it found.
+     *
+     * @param text A Lucene query.
+     * @param filters Filters all of which must hold, may be empty.
+     * @param skip The start index.
+     * @param limit The max. number of returned pids.
+     *
+     * @return A list of FDO PIDs, the best match first.
+     */
+    public List<String> searchFdos(String text, List<Filter> filters, long skip, long limit) {
+        var pids = ranked(text, filters).pids();
+        int from = (int) Math.min(skip, pids.size());
+        int to = (int) Math.min(skip + limit, pids.size());
+        return pids.subList(from, to);
+    }
+
+    /**
+     * The number of FDOs {@link #searchFdos} would return over all pages.
+     *
+     * @return The number, which is exact unless the search reached {@link #SEARCH_CAP}.
+     */
+    public Count countSearch(String text, List<Filter> filters) {
+        var found = ranked(text, filters);
+        return new Count(found.pids().size(), !found.capped());
     }
 
     /** Get all FDOs only restricted by the limit (max returned number of FDOs).
@@ -22,13 +135,13 @@ public class FilterService {
      * @param skip The start index.
      * @param limit The max number of results.
      *
-     * @return A list of FDOs.
+     * @return A list of FDOs, ordered by PID such that paging is stable.
      */
     public List<String> allFdos(long skip, long limit) {
         return collectResults(graph.query("""
                 MATCH (fdo:FDO)
-                
                 RETURN fdo.pid AS pid
+                ORDER BY pid
                 SKIP $skip
                 LIMIT $limit
                 """, Map.of("limit", limit, "skip", skip)));
@@ -37,79 +150,52 @@ public class FilterService {
     /** Filter FDOs by the provided list of filters and return a max. of limit results. Filters are provided as list. Each Filter may contain
      *  an info_type, i.e., the type to match, which is optional, and a value to match, which is mandatory. An object is returned if it
      *  satisfies all provided filters. If no info_type is provided, all attributes are checked for having the provided value. Matching the
-     *  values is done case-insensitive and using CONTAINS, such that also partly matching values will succeed.
+     *  values is done case-insensitive and using CONTAINS, such that also partly matching values will succeed, unless the
+     *  filter asks for an exact match.
      *
      * @param filters A list of filters.
      * @param skip The start index.
      * @param limit The max. number of returned pids.
      *
-     * @return A list of FDO PIDs matching all filters.
+     * @return A list of FDO PIDs matching all filters, ordered by PID such that paging is stable.
      */
     public List<String> filterFdos(List<Filter> filters, long skip, long limit) {
         if (filters.isEmpty()) {
             return allFdos(skip, limit);
         }
-        var parameters = new ArrayList<Map<String, Object>>();
-        for (Filter filter : filters) {
-            var entry = new java.util.HashMap<String, Object>();
-            entry.put("info_type", filter.infoType());
-            entry.put("values", filter.values());
-            parameters.add(entry);
-        }
-        //@TODO Check performance with more nodes when using CONTAINS
-        return collectResults(graph.query("""
-                UNWIND $filters AS filter
-                            // Gather all attributes satisfying a particular filter
-                            CALL (filter) {
-                                UNWIND filter.values AS value_term
-                                MATCH (value:Value)<-[:HAS_VALUE]-(attr:Attribute)-[:HAS_TYPE]->(type)
-                                WHERE toLower(value.raw_value) CONTAINS toLower(value_term)
-                
-                                // Support specific InfoTypes and wildcard InfoTypes
-                                MATCH (type)<-[:SUBSUMES*0..1]-(:InfoType {
-                                    pid: coalesce(filter.info_type, type.pid)
-                                })
-                
-                                // Deduplicate attributes before calculating breadth
-                                WITH collect(DISTINCT attr) AS attrs
-                
-                                // Calculate breadth based on distinct attributes
-                                CALL (attrs) {
-                                    UNWIND attrs AS a
-                                    RETURN sum(count {
-                                        (a)<-[:HAS_ATTR]-()
-                                    }) AS breadth
-                                }
-                
-                                RETURN attrs, breadth
-                            }
-                
-                            // Process the most selective filter first
-                            ORDER BY breadth
-                
-                            WITH collect(attrs) AS by_breadth
-                
-                            // Generate candidates from the narrowest filter
-                            UNWIND by_breadth[0] AS seed
-                
-                            MATCH (seed)<-[:HAS_ATTR]-(candidate:FDO)
-                
-                            // Check that every remaining filter matches the candidate
-                            WHERE all(attr_options IN by_breadth[1..]
-                                WHERE any(attr IN attr_options
-                                    WHERE (candidate)-[:HAS_ATTR]->(attr)
-                                )
-                            )
-                
-                            // Return distinct FDO identifiers
-                            RETURN DISTINCT candidate.pid AS pid
-                            SKIP $skip
-                            LIMIT $limit
-                """, Map.of("filters", parameters, "limit", limit, "skip", skip)));
+        return collectResults(graph.query(MATCH_FILTERS + """
+                // Return distinct FDO identifiers
+                RETURN DISTINCT candidate.pid AS pid
+                ORDER BY pid
+                SKIP $skip
+                LIMIT $limit
+                """, Map.of("filters", parameters(filters), "limit", limit, "skip", skip)));
     }
 
     /**
-     * Check explicitly, which FDOs are having an attribute of type infoType with the provided value.
+     * The number of FDOs {@link #filterFdos} would return over all pages.
+     *
+     * @param filters A list of filters.
+     *
+     * @return The number, which is exact unless there are more than {@link #COUNT_CAP}.
+     */
+    public Count countFdos(List<Filter> filters) {
+        if (filters.isEmpty()) {
+            var rows = graph.query("MATCH (fdo:FDO) RETURN count(fdo) AS n");
+            return new Count(((Number) rows.getFirst().get("n")).longValue(), true);
+        }
+        var rows = graph.query(MATCH_FILTERS + """
+                WITH DISTINCT candidate
+                LIMIT $cap
+                RETURN count(candidate) AS n
+                """, Map.of("filters", parameters(filters), "cap", COUNT_CAP + 1));
+        long n = ((Number) rows.getFirst().get("n")).longValue();
+        return n > COUNT_CAP ? new Count(COUNT_CAP, false) : new Count(n, true);
+    }
+
+    /**
+     * Check explicitly, which FDOs are having an attribute of type infoType with the provided value. In contrast to
+     * a filter, the value has to be the one of the attribute, as there is a specific one that is looked for.
      *
      * @param infoType The attribute type or empty for wildcard check.
      * @param value The value the attribute of type infoType must have for the FDO to match.
@@ -119,7 +205,19 @@ public class FilterService {
      * @return A list of FDO PIDs.
      */
     public List<String> backlinks(String infoType, String value, long skip, long limit) {
-        return filterFdos(List.of(new Filter(infoType, List.of(value))), skip, limit);
+        return filterFdos(List.of(new Filter(infoType, List.of(value), true)), skip, limit);
+    }
+
+    private static List<Map<String, Object>> parameters(List<Filter> filters) {
+        var parameters = new ArrayList<Map<String, Object>>();
+        for (Filter filter : filters) {
+            var entry = new java.util.HashMap<String, Object>();
+            entry.put("info_type", filter.infoType());
+            entry.put("values", filter.values());
+            entry.put("exact", filter.exact());
+            parameters.add(entry);
+        }
+        return parameters;
     }
 
     /**

@@ -64,19 +64,56 @@ The runnable jar is `fdograph-ingest/build/libs/fdograph-ingest-*.jar`.
 
 A PID contains a slash, so it travels as a query parameter. `limit` defaults to 25, at most 10000.
 
-| Endpoint                                         | Result                                                     |
-|--------------------------------------------------|------------------------------------------------------------|
-| `GET /search/fdos?q=`                            | FDOs by summed fulltext score, with their matches          |
-| `GET /search/info-types?q=`                      | info types by fulltext score                               |
-| `POST /fdos/filter`                              | PIDs; body `{"filters":[{"infoType":..,"values":[..]}]}`   |
-| `GET /fdos/backlinks?term=&infoType=`            | PIDs of the FDOs pointing at a term                        |
-| `GET /fdos/rdf?pid=&pid=`                        | the FDOs as RDF, the first `limit` FDOs if no `pid` given  |
-| `GET /info-types/mappings?term=`                 | the mappings an info type takes part in                    |
-| `GET /info-types/values?term=`                   | the values of an info type, most used first                |
+| Endpoint                                              | Result                                                              |
+|-------------------------------------------------------|---------------------------------------------------------------------|
+| `GET /search/fdos?q=`                                 | FDOs by summed fulltext score, with their matches                   |
+| `GET /search/info-types?q=`                           | info types by fulltext score                                        |
+| `POST /fdos/filter?q=`                                | PIDs; body `{"filters":[{"infoType":..,"values":[..],"exact":..}]}`; with `q`, a fulltext search narrowed down by the filters, best match first |
+| `POST /fdos/filter/count?q=`                          | `{count, exact}`, capped at 100,000 (10,000 with `q`; `exact: false` then) |
+| `GET /fdos/summary?pid=&pid=`                         | title and attributes of up to 200 FDOs, in the order of the PIDs    |
+| `GET /fdos/by-info-type?infoType=&q=`                 | a page of FDO, info type, value rows                                |
+| `GET /fdos/backlinks?value=&infoType=`                | PIDs of the FDOs pointing at a value, e.g., another FDO             |
+| `GET /fdos/rdf?pid=&pid=`                             | the FDOs as RDF, the first `limit` FDOs if no `pid` given           |
+| `GET /info-types?q=&kind=&mapped=&used=&sort=`        | a page of info types with usage and mapping counts                  |
+| `GET /info-types/detail?pid=`                         | one info type with its counts                                       |
+| `GET /info-types/neighborhood?pid=&depth=`            | the info types reached over mappings, as nodes and edges (depth ≤ 3, ≤ 150 nodes) |
+| `GET /info-types/mappings?term=`                      | the mappings an info type takes part in                             |
+| `GET /info-types/values?value=&q=`                    | the values of an info type, most used first                         |
+| `GET /entities?q=&kind=`                              | people (ORCID) and organizations (ROR) by name or identifier        |
+| `GET /entities/detail?id=`                            | an entity with its roles, affiliations, parents, members, children  |
+| `GET /entities/fdos?id=&infoType=`                    | a page of PIDs; for an organization, those of everything below it   |
+| `GET /statistics/overview`                            | graph-wide numbers, cached (`fdograph.statistics-ttl`, 5 min)       |
 
-`q` is a Lucene query, so `indeon~1` searches fuzzily; a query the database rejects is a `400`.
+`q` of `/search` is a Lucene query, so `indeon~1` searches fuzzily; a query the database rejects is a `400`.
 In a filter, a missing `infoType` matches a value of any type, and a predicate such as `schema:dateCreated`
-matches every info type it subsumes.
+matches every info type it subsumes. A value is matched by `contains`, ignoring case, unless `exact` is set, which
+uses the value index and is the fast way to filter by a value picked from `/info-types/values`.
+With `q` on the filter endpoints, the fulltext index (names, alternative names and descriptions) is asked first for
+its best 10,000 FDOs, and the filters are checked for those only.
+
+Lists are ordered by PID, and counts are capped, so no request scans the whole graph.
+
+## Web UI
+
+`fdograph-web` is a Next.js app on top of the REST API, for researchers: a statistics start page, an FDO finder
+that picks info types and values from lists, people and organizations, an info type explorer with a mapping graph,
+and an interoperability advisor. Results show as cards, table, graph or raw JSON, and the Guided, Standard and
+Expert switch in the header sets the default view and the wording. A switch next to it turns on dark mode (it
+follows the system setting at first). Graphs are laid out in layers without overlap, nodes can be dragged, and a
+click opens an FDO. Every table can be downloaded as CSV, and a search, with its filters, can be shared as a link.
+
+```
+cd fdograph-web
+npm install
+npm run dev          # http://localhost:3000
+```
+
+The browser only talks to the Next.js app, which forwards `/api/graph/*` to the API; `FDOGRAPH_API_URL` (default
+`http://localhost:8080`) names it. This is also where a Keycloak token and access logging go later (replace the
+rewrite in `next.config.ts` by a route handler).
+
+Without Neo4j, `npm run mock` serves a small made-up graph with the same responses on port 8080.
+`npm test` runs the unit tests, `npm run build` a production build.
 
 ### RDF content negotiation
 
