@@ -27,8 +27,16 @@
         "other-name": [],
         "path": "/0000-0001-8895-1289/other-names"
       },
-      "biography": null,
-      "path": "/0000-0001-8895-1289/personal-details"
+      "biography": {
+        "created-date": {
+          "value": 1460759186037
+        },
+        "last-modified-date": {
+          "value": 1698228560687
+        },
+        "content": "This is my biography."
+      },
+      "path": "/0000-0001-8895-1289/biography"
     },
     "employments": {
       "last-modified-date": {
