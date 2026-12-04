@@ -22,6 +22,7 @@ import edu.kit.datamanager.fdograph.core.model.Results.GraphNode;
 import edu.kit.datamanager.fdograph.core.model.Results.InfoTypeSummary;
 import edu.kit.datamanager.fdograph.core.model.Results.RelationshipCount;
 import edu.kit.datamanager.fdograph.core.query.EntityService;
+import edu.kit.datamanager.fdograph.core.query.FacetService;
 import edu.kit.datamanager.fdograph.core.query.FdoService;
 import edu.kit.datamanager.fdograph.core.query.FilterService;
 import edu.kit.datamanager.fdograph.core.query.InfoTypeService;
@@ -44,6 +45,8 @@ class ExplorerServicesIT {
     FilterService filters;
     @Autowired
     FdoService fdos;
+    @Autowired
+    FacetService facets;
     @Autowired
     InfoTypeService infoTypes;
     @Autowired
@@ -91,6 +94,57 @@ class ExplorerServicesIT {
                 .isEqualTo(new edu.kit.datamanager.fdograph.core.model.Results.Count(1, true));
         assertThat(filters.countSearch("analysis", collections).count()).isZero();
         assertThat(filters.searchFdos("analysis", datasets, 1, 25)).isEmpty();
+    }
+
+    @Test
+    void anInfoTypeAloneMatchesEveryFdoThatHasIt() {
+        // all three FDOs have a resource type, and only some a method
+        var withType = List.of(new Filter(RESOURCE_TYPE, List.of()));
+        assertThat(filters.filterFdos(withType, 0, 25)).hasSize(3).isSorted();
+        assertThat(filters.countFdos(withType).count()).isEqualTo(3);
+        assertThat(filters.filterFdos(List.of(new Filter("21.T0/nosuchtype", List.of())), 0, 25)).isEmpty();
+
+        // next to a value, the type is checked on the FDOs the value finds
+        var datasetsWithType = List.of(new Filter(RESOURCE_TYPE, List.of("Dataset"), true), new Filter(CONTACT, List.of()));
+        assertThat(filters.filterFdos(datasetsWithType, 0, 25)).containsExactlyInAnyOrder(ELEMENTAL_ANALYSIS, NMR_SPECTROSCOPY);
+        var datasetsWithoutThatType = List.of(
+                new Filter(RESOURCE_TYPE, List.of("Dataset"), true), new Filter("21.T0/nosuchtype", List.of()));
+        assertThat(filters.filterFdos(datasetsWithoutThatType, 0, 25)).isEmpty();
+
+        // two types alone, and narrowed down by a text
+        assertThat(filters.countFdos(List.of(new Filter(RESOURCE_TYPE, List.of()), new Filter(CONTACT, List.of()))).count())
+                .isPositive();
+        assertThat(filters.searchFdos("analysis", withType, 0, 25)).containsExactly(ELEMENTAL_ANALYSIS);
+    }
+
+    @Test
+    void facetsCountTheValuesOfTheFdosOfAResult() {
+        var all = facets.facets(null, List.of());
+        assertThat(all.sample()).isEqualTo(3);
+        assertThat(all.complete()).isTrue();
+        var resourceType = all.facets().stream().filter(f -> f.infoType().equals(RESOURCE_TYPE)).findFirst().orElseThrow();
+        // Dataset, Dataset, Study
+        assertThat(resourceType.values()).extracting(v -> v.value(), v -> v.count())
+                .containsExactly(org.assertj.core.groups.Tuple.tuple("Dataset", 2L), org.assertj.core.groups.Tuple.tuple("Study", 1L));
+        assertThat(resourceType.fdoCount()).isEqualTo(3);
+
+        // the result decides what is counted, and what no longer narrows anything down is gone
+        var datasets = facets.facets(null, List.of(new Filter(RESOURCE_TYPE, List.of("Dataset"), true)));
+        assertThat(datasets.sample()).isEqualTo(2);
+        assertThat(datasets.facets()).extracting(f -> f.infoType()).doesNotContain(RESOURCE_TYPE);
+
+        assertThat(facets.facets("analysis", List.of()).sample()).isEqualTo(1);
+        assertThat(facets.facets("chromatography", List.of()).facets()).isEmpty();
+    }
+
+    @Test
+    void summariesTellHowManyFdosPointAtAnFdo() {
+        var summaries = fdos.summaries(List.of(ELEMENTAL_ANALYSIS, NMR_SPECTROSCOPY));
+
+        // the elemental analysis points at the NMR spectroscopy, and nothing points at the analysis
+        assertThat(summaries).extracting(s -> s.pid(), s -> s.referencedBy())
+                .containsExactly(org.assertj.core.groups.Tuple.tuple(ELEMENTAL_ANALYSIS, 0L),
+                        org.assertj.core.groups.Tuple.tuple(NMR_SPECTROSCOPY, 1L));
     }
 
     @Test

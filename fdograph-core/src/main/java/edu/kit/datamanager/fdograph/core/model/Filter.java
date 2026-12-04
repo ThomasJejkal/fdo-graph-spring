@@ -11,14 +11,23 @@ import java.util.List;
  * has to equal it, which is what picking a value from a list means, and which the database answers from its index
  * instead of by looking at every value. A filter without {@code exact} is not exact, so requests written before it
  * existed keep working.
+ *
+ * <p>A filter with an info type and no values only asks for the FDO to have an attribute of that type, whatever its
+ * value.
  */
 public record Filter(String infoType, List<String> values, Boolean exact) {
 
     public Filter {
+        values = values == null ? List.of() : values;
         exact = exact != null && exact;
     }
 
     public Filter(String infoType, List<String> values) {
         this(infoType, values, false);
+    }
+
+    /** True for a filter that names an info type but no value. */
+    public boolean typeOnly() {
+        return infoType != null && values.isEmpty();
     }
 }

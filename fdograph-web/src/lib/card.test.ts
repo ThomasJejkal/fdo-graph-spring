@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardFacts, formatDay, hueOf, kindLabel, licenseName } from "./card";
+import { cardFacts, fdoLinks, formatDay, hasLinks, hueOf, kindLabel, licenseName } from "./card";
 import type { FdoAttribute, FdoSummary } from "./schemas";
 
 const attr = (infoType: string, infoTypeName: string | null, value: string, extra: Partial<FdoAttribute> = {}): FdoAttribute => ({
@@ -45,6 +45,7 @@ describe("card", () => {
     const fdo: FdoSummary = {
       pid: "21.T/1",
       title: "A dataset",
+      referencedBy: 0,
       attributes: [
         attr("21.T11148/contact", "contact", "https://orcid.org/0000-0001", { valueName: "Joshua Heck" }),
         attr("21.T11148/license", null, "https://creativecommons.org/licenses/by/4.0/"),
@@ -64,7 +65,7 @@ describe("card", () => {
   });
 
   it("leaves out what an FDO does not have", () => {
-    const facts = cardFacts({ pid: "21.T/1", title: "Bare", attributes: [attr("x/y", "other", "z")] });
+    const facts = cardFacts({ pid: "21.T/1", title: "Bare", referencedBy: 0, attributes: [attr("x/y", "other", "z")] });
     expect(facts).toEqual({ title: "Bare", attributes: 1 });
   });
 
@@ -72,8 +73,31 @@ describe("card", () => {
     const facts = cardFacts({
       pid: "21.T/1",
       title: "t",
+      referencedBy: 0,
       attributes: [attr("21.T/contact", "contact", "21.T/2", { fdo: true })],
     });
     expect(facts.contact).toBeUndefined();
+  });
+
+  it("counts the FDOs one points at once each, and the ones pointing at it", () => {
+    const fdo: FdoSummary = {
+      pid: "21.T/1",
+      title: "t",
+      referencedBy: 2,
+      attributes: [
+        attr("21.T/meta", "hasMetadata", "21.T/2", { fdo: true }),
+        attr("21.T/part", "isPartOf", "21.T/2", { fdo: true }),
+        attr("21.T/part", "isPartOf", "21.T/3", { fdo: true }),
+        attr("21.T/name", "name", "t"),
+      ],
+    };
+    expect(fdoLinks(fdo)).toEqual({ references: 2, referencedBy: 2 });
+    expect(hasLinks(fdoLinks(fdo))).toBe(true);
+  });
+
+  it("sees an FDO with no link in either direction as unlinked", () => {
+    const fdo: FdoSummary = { pid: "21.T/1", title: "t", referencedBy: 0, attributes: [attr("21.T/name", "name", "t")] };
+    expect(hasLinks(fdoLinks(fdo))).toBe(false);
+    expect(hasLinks(fdoLinks({ ...fdo, referencedBy: 1 }))).toBe(true);
   });
 });

@@ -1,13 +1,17 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { GitCompareArrows } from "lucide-react";
+import Link from "next/link";
 import { useMemo } from "react";
 import { api } from "@/lib/api";
+import { MAX_COMPARE } from "@/lib/compare";
 import { useWording } from "@/lib/expertise";
 import { parseFilters, serializeFilters } from "@/lib/filters";
 import { formatCount } from "@/lib/format";
-import { intParam, useUrlState } from "@/lib/useUrlState";
-import { FdoResults } from "./FdoResults";
+import { intParam, link, useUrlState } from "@/lib/useUrlState";
+import { FacetPanel } from "./FacetPanel";
+import { FdoResults, type Selection } from "./FdoResults";
 import { FilterBuilder } from "./FilterBuilder";
 import { Callout, CopyButton, Empty, ErrorBox, PageHeader, Pager, Spinner } from "./ui";
 import { ViewSwitch, useView } from "./ViewSwitch";
@@ -37,6 +41,15 @@ export function FinderPage() {
 
   const columns = [...new Set(filters.map((f) => f.infoType).filter((t): t is string => t !== null))];
 
+  // the picks are in the URL and stay when paging or narrowing the search, so FDOs of different pages can be compared
+  const picked = useMemo(() => url.getAll("pick").slice(0, MAX_COMPARE), [url.params]);
+  const setPicked = (next: string[]) => url.update({ pick: next });
+  const selection: Selection = {
+    selected: new Set(picked),
+    toggle: (pid) => setPicked(picked.includes(pid) ? picked.filter((p) => p !== pid) : [...picked, pid]),
+    full: picked.length >= MAX_COMPARE,
+  };
+
   return (
     <>
       <PageHeader
@@ -55,7 +68,17 @@ export function FinderPage() {
           onSearch={(next) => url.update({ s: next, skip: null })}
         />
 
-        <section aria-live="polite" className="space-y-4">
+        <div className={active ? "grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]" : ""}>
+        {active && (
+          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+            <FacetPanel
+              filters={filters}
+              search={search}
+              onChange={(next) => url.update({ f: serializeFilters(next), skip: null })}
+            />
+          </div>
+        )}
+        <section aria-live="polite" className="min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm">
               {count.data ? (
@@ -97,7 +120,13 @@ export function FinderPage() {
           )}
           {page.data && page.data.length > 0 && (
             <>
-              <FdoResults pids={page.data} view={view} columns={columns} />
+              <FdoResults
+                pids={page.data}
+                view={view}
+                columns={columns}
+                summarizeLinks
+                selection={view === "cards" || view === "table" ? selection : undefined}
+              />
               <Pager
                 skip={skip}
                 limit={PAGE}
@@ -109,7 +138,34 @@ export function FinderPage() {
             </>
           )}
         </section>
+        </div>
       </div>
+      {picked.length > 0 && (
+        <div
+          role="region"
+          aria-label="Selected FDOs"
+          className="card sticky bottom-4 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 border-brand-200 px-4 py-3 shadow-lg"
+        >
+          <p className="text-sm">
+            <strong className="tabular-nums">{picked.length}</strong> of {MAX_COMPARE} FDOs selected
+            {picked.length < 2 && <span className="text-muted"> · pick at least two to compare</span>}
+          </p>
+          <div className="flex items-center gap-2">
+            <button type="button" className="btn-ghost" onClick={() => setPicked([])}>
+              Clear
+            </button>
+            {picked.length >= 2 ? (
+              <Link href={link.compare(picked)} className="btn-primary">
+                <GitCompareArrows className="size-4" aria-hidden /> Compare
+              </Link>
+            ) : (
+              <span className="btn-primary pointer-events-none opacity-50" aria-disabled>
+                <GitCompareArrows className="size-4" aria-hidden /> Compare
+              </span>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }

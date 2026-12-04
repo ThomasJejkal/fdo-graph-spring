@@ -4,9 +4,11 @@ import java.util.List;
 
 import edu.kit.datamanager.fdograph.core.model.Filter;
 import edu.kit.datamanager.fdograph.core.model.Results.Count;
+import edu.kit.datamanager.fdograph.core.model.Results.Facets;
 import edu.kit.datamanager.fdograph.core.model.Results.FdoSummary;
 import edu.kit.datamanager.fdograph.core.model.Results.FdoValue;
 import edu.kit.datamanager.fdograph.core.model.Results.Page;
+import edu.kit.datamanager.fdograph.core.query.FacetService;
 import edu.kit.datamanager.fdograph.core.query.FdoService;
 import edu.kit.datamanager.fdograph.core.query.FilterService;
 import org.springframework.http.HttpStatus;
@@ -27,7 +29,8 @@ public class FdoController {
 
     /**
      * Every filter has to hold; a filter holds if the FDO carries any of its values, under its
-     * info type or one the info type subsumes. A missing info type matches any.
+     * info type or one the info type subsumes. A missing info type matches any. A filter with an info type and
+     * no values holds if the FDO has an attribute of the type, whatever its value.
      */
     public record FilterRequest(List<Filter> filters) {
 
@@ -38,10 +41,12 @@ public class FdoController {
 
     private final FilterService filters;
     private final FdoService fdos;
+    private final FacetService facets;
 
-    public FdoController(FilterService filters, FdoService fdos) {
+    public FdoController(FilterService filters, FdoService fdos, FacetService facets) {
         this.filters = filters;
         this.fdos = fdos;
+        this.facets = facets;
     }
 
     /**
@@ -113,10 +118,22 @@ public class FdoController {
         return fdos.byInfoType(infoType, q, Limits.checkSkip(skip), Limits.checkLimit(limit));
     }
 
+    /**
+     * What the FDOs of a filter, or of a fulltext search narrowed down by it, have to narrow down by: for info types
+     * with few different values, the most common values and how many FDOs have them. It is counted for the first
+     * 1,000 FDOs of the result only, which {@code complete} tells. Takes the same body and {@code q} as the filter.
+     */
+    @PostMapping("/facets")
+    public Facets facets(@RequestBody FilterRequest request, @RequestParam(required = false) String q) {
+        check(request);
+        return facets.facets(q == null ? null : Limits.text(q), request.filters());
+    }
+
     private static void check(FilterRequest request) {
         for (Filter filter : request.filters()) {
-            if (filter.values() == null || filter.values().isEmpty()) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "a filter needs at least one value");
+            if (filter.infoType() == null && filter.values().isEmpty()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "a filter needs at least one value, or an info type");
             }
         }
     }

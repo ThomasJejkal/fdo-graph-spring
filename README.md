@@ -70,7 +70,8 @@ A PID contains a slash, so it travels as a query parameter. `limit` defaults to 
 | `GET /search/info-types?q=`                           | info types by fulltext score                                        |
 | `POST /fdos/filter?q=`                                | PIDs; body `{"filters":[{"infoType":..,"values":[..],"exact":..}]}`; with `q`, a fulltext search narrowed down by the filters, best match first |
 | `POST /fdos/filter/count?q=`                          | `{count, exact}`, capped at 100,000 (10,000 with `q`; `exact: false` then) |
-| `GET /fdos/summary?pid=&pid=`                         | title and attributes of up to 200 FDOs, in the order of the PIDs    |
+| `POST /fdos/facets?q=`                                | same body as the filter; per info type with ≤ 50 distinct values, its most common values and how many of the first 1,000 found FDOs have them, plus `sample` and `complete` |
+| `GET /fdos/summary?pid=&pid=`                         | title and attributes of up to 200 FDOs, in the order of the PIDs, and `referencedBy`, the number of FDOs pointing at each (counted up to 100) |
 | `GET /fdos/by-info-type?infoType=&q=`                 | a page of FDO, info type, value rows                                |
 | `GET /fdos/backlinks?value=&infoType=`                | PIDs of the FDOs pointing at a value, e.g., another FDO             |
 | `GET /fdos/rdf?pid=&pid=`                             | the FDOs as RDF, the first `limit` FDOs if no `pid` given           |
@@ -88,6 +89,7 @@ A PID contains a slash, so it travels as a query parameter. `limit` defaults to 
 In a filter, a missing `infoType` matches a value of any type, and a predicate such as `schema:dateCreated`
 matches every info type it subsumes. A value is matched by `contains`, ignoring case, unless `exact` is set, which
 uses the value index and is the fast way to filter by a value picked from `/info-types/values`.
+A filter with an `infoType` and no `values` holds for FDOs having any attribute of that type, whatever its value.
 With `q` on the filter endpoints, the fulltext index (names, alternative names and descriptions) is asked first for
 its best 10,000 FDOs, and the filters are checked for those only.
 
@@ -100,7 +102,12 @@ that picks info types and values from lists, people and organizations, an info t
 and an interoperability advisor. Results show as cards, table, graph or raw JSON, and the Guided, Standard and
 Expert switch in the header sets the default view and the wording. A switch next to it turns on dark mode (it
 follows the system setting at first). Graphs are laid out in layers without overlap, nodes can be dragged, and a
-click opens an FDO. Every table can be downloaded as CSV, and a search, with its filters, can be shared as a link.
+click opens an FDO. In the finder, a "Narrow down by" panel lists the values of info types with few values (counted
+for the first 1,000 found FDOs) and adds a condition per click, a condition can take an info type with any value,
+and cards and table rows mark the FDOs linked to other FDOs, which show a graph in their details. Cards and table rows have a checkbox: up to 10 selected FDOs (also across
+pages) can be compared as a graph. Its central node holds the attributes all of them share, an info type with
+different values points to a node that lists the values and how many FDOs have each, and info types only some FDOs
+have hang off the center by a dashed line, naming the FDOs. Every table can be downloaded as CSV, and a search, with its filters, can be shared as a link.
 
 ```
 cd fdograph-web

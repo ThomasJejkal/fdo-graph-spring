@@ -110,8 +110,37 @@ public final class Results {
     public record FdoAttribute(String infoType, String infoTypeName, String value, String valueName, boolean fdo) {
     }
 
-    /** An FDO with all its attributes and a title picked from them. */
-    public record FdoSummary(String pid, String title, List<FdoAttribute> attributes) {
+    /**
+     * An FDO with all its attributes and a title picked from them.
+     *
+     * @param referencedBy number of FDOs with an attribute pointing at this one, counted up to a cap, so the number
+     *                     is a lower bound if it reaches the cap. An FDO that references others or is referenced has
+     *                     a graph of links.
+     */
+    public record FdoSummary(String pid, String title, List<FdoAttribute> attributes, long referencedBy) {
+    }
+
+    /** A value of an info type, and how many of the FDOs of a {@link Facets} sample carry it. */
+    public record FacetValue(String value, String name, long count) {
+    }
+
+    /**
+     * One info type to narrow a result down by.
+     *
+     * @param fdoCount number of FDOs of the sample that have an attribute of the type
+     * @param more number of further values of the type that are not listed
+     * @param values the most common values, most common first
+     */
+    public record Facet(String infoType, String infoTypeName, long fdoCount, long more, List<FacetValue> values) {
+    }
+
+    /**
+     * The values FDOs of a result have, for the info types that take few different values.
+     *
+     * @param sample number of FDOs the counts are made of
+     * @param complete false if the result is bigger than the sample, so the counts are of its first FDOs only
+     */
+    public record Facets(long sample, boolean complete, List<Facet> facets) {
     }
 
     /**

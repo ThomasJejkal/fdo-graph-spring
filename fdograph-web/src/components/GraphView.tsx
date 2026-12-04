@@ -27,12 +27,23 @@ export interface VizNode {
   kind: string;
   /** Scales the node, e.g., the number of FDOs using an info type. */
   weight?: number;
+  /** Makes the node a box with the label as its title and one line per row. */
+  rows?: VizRow[];
+}
+
+export interface VizRow {
+  text: string;
+  /** Shown at the right end of the line, e.g., a count. */
+  note?: string;
+  /** Shown on hover, instead of the text. */
+  title?: string;
 }
 
 export interface VizEdge {
   source: string;
   target: string;
   label?: string | null;
+  dashed?: boolean;
 }
 
 type Direction = "TB" | "LR";
@@ -43,12 +54,51 @@ const COLORS: Record<string, string> = {
   property: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700 dark:bg-amber-900/40 dark:text-amber-100",
   fdo: "border-brand-200 bg-panel text-ink",
   referenced: "border-dashed border-muted/50 bg-soft text-muted",
+  values: "border-teal-300 bg-teal-50 text-teal-900 dark:border-teal-700 dark:bg-teal-900/40 dark:text-teal-100",
+  partial:
+    "border-dashed border-amber-400 bg-amber-50 text-amber-900 dark:border-amber-600 dark:bg-amber-900/40 dark:text-amber-100",
 };
 
-type Data = { label: string; kind: string; size: number; direction: Direction; clickable: boolean };
+type Data = {
+  label: string;
+  kind: string;
+  size: number;
+  direction: Direction;
+  clickable: boolean;
+  rows?: VizRow[];
+  width: number;
+};
 
 function VizNodeView({ data }: NodeProps<Node<Data>>) {
   const horizontal = data.direction === "LR";
+  if (data.rows) {
+    return (
+      <div
+        className={clsx(
+          "rounded-lg border px-2.5 py-1.5 text-xs shadow-sm",
+          data.clickable ? "cursor-pointer" : "cursor-grab",
+          COLORS[data.kind] ?? COLORS.fdo,
+        )}
+        style={{ width: data.width }}
+      >
+        <Handle type="target" position={horizontal ? Position.Left : Position.Top} className="!size-1 !border-0 !bg-muted" />
+        <p className="truncate font-semibold leading-[18px]" title={data.label}>
+          {data.label}
+        </p>
+        {data.rows.length > 0 && (
+          <ul className="mt-1">
+            {data.rows.map((row, i) => (
+              <li key={i} className="flex justify-between gap-2 leading-[18px]" title={row.title ?? row.text}>
+                <span className="truncate">{row.text}</span>
+                {row.note && <span className="shrink-0 tabular-nums opacity-75">{row.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <Handle type="source" position={horizontal ? Position.Right : Position.Bottom} className="!size-1 !border-0 !bg-muted" />
+      </div>
+    );
+  }
   return (
     <div
       className={clsx(
@@ -74,6 +124,19 @@ const NODE_HEIGHT = 36;
 const nodeWidth = (label: string, size: number) =>
   Math.min(NODE_MAX, 28 + Math.min(label.length, 34) * (6.4 + size * 0.5));
 
+const BOX_WIDTH = 270;
+const CENTER_WIDTH = 330;
+
+/** A box is as high as its lines: border and padding 14px, the title 18px, then 4px and 18px per row. */
+const boxHeight = (rows: number) => 32 + (rows > 0 ? 4 + rows * 18 : 0);
+
+function dimensions(node: VizNode, size: number): { width: number; height: number } {
+  if (node.rows) {
+    return { width: node.kind === "center" ? CENTER_WIDTH : BOX_WIDTH, height: boxHeight(node.rows.length) };
+  }
+  return { width: nodeWidth(node.label, size), height: NODE_HEIGHT + size * 3 };
+}
+
 /**
  * A layered layout: every edge points the same way, edges cross as little as possible and nodes never overlap.
  * Components that are not connected are placed side by side.
@@ -89,9 +152,9 @@ export function layout(
   graph.setDefaultEdgeLabel(() => ({}));
   const widths = new Map<string, number>();
   for (const node of nodes) {
-    const width = nodeWidth(node.label, sizes.get(node.id) ?? 0);
+    const { width, height } = dimensions(node, sizes.get(node.id) ?? 0);
     widths.set(node.id, width);
-    graph.setNode(node.id, { width, height: NODE_HEIGHT + (sizes.get(node.id) ?? 0) * 3 });
+    graph.setNode(node.id, { width, height });
   }
   const known = new Set(nodes.map((n) => n.id));
   const seen = new Set<string>();
@@ -140,6 +203,8 @@ function Flow({
         size: sizes.get(node.id) ?? 0,
         direction,
         clickable: onSelect !== undefined && node.kind !== "center",
+        rows: node.rows,
+        width: dimensions(node, sizes.get(node.id) ?? 0).width,
       },
     }));
     const known = new Set(nodes.map((n) => n.id));
@@ -152,7 +217,7 @@ function Flow({
         type: "smoothstep",
         label: e.label ? shorten(e.label.replace(/^.*[:#/]/, ""), 24) : undefined,
         markerEnd: { type: MarkerType.ArrowClosed, width: 14, height: 14, color: "#94a3b8" },
-        style: { stroke: "#94a3b8" },
+        style: { stroke: "#94a3b8", strokeDasharray: e.dashed ? "5 4" : undefined },
         labelStyle: { fontSize: 10, fill: "var(--color-muted)" },
         labelBgStyle: { fill: "var(--color-surface)" },
       }));
@@ -189,13 +254,16 @@ export function GraphView({
   edges,
   onSelect,
   height = 460,
+  initialDirection = "TB",
 }: {
   nodes: VizNode[];
   edges: VizEdge[];
   onSelect?: (id: string) => void;
   height?: number;
+  /** Wide nodes read better one below the other, i.e., left to right. */
+  initialDirection?: Direction;
 }) {
-  const [direction, setDirection] = useState<Direction>("TB");
+  const [direction, setDirection] = useState<Direction>(initialDirection);
   const [round, setRound] = useState(0);
   // a new key starts the view afresh, which also undoes what was dragged around
   const key = `${direction}|${round}|${nodes.map((n) => n.id).join(",")}|${edges.length}`;

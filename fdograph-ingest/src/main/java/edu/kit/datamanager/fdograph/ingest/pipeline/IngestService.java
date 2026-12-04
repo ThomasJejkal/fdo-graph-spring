@@ -106,9 +106,48 @@ public class IngestService {
      */
     private Scaler.ScaledFdos prepareFdos(int scale) {
         var pids = readFdoPids();
-        var stores = gatherFdoData(pids);
+        var gathered = gatherFdoData(pids);
+        var stores = new Stores(canonicalLinks(pids, gathered.records()), gathered.infoTypes(), gathered.values());
         log.info("Read {} FDOs", pids.size());
         return Scaler.scaleFdos(pids, stores.records(), Enriching.enrichFdos(pids, stores), scale);
+    }
+
+    /**
+     * Handles are case-insensitive, so a record may point at {@code 21.T1/abc} while the PID list names the FDO
+     * {@code 21.T1/ABC}. The graph tells values apart by their exact text, so such a link would end at a second node
+     * that is no FDO. Values that equal the PID of an FDO but for the case are therefore replaced by the PID as listed.
+     * A value that is a listed PID as it is stays, and of two listed PIDs differing only in case the first one wins.
+     *
+     * @param pids    The listed FDO PIDs.
+     * @param records The records by PID.
+     *
+     * @return The records, with the links to FDOs spelled as the PID list does.
+     */
+    static Map<String, List<Attr>> canonicalLinks(List<String> pids, Map<String, List<Attr>> records) {
+        var listed = new LinkedHashSet<>(pids);
+        var byCase = new LinkedHashMap<String, String>();
+        for (String pid : pids) {
+            byCase.putIfAbsent(pid.toUpperCase(java.util.Locale.ROOT), pid);
+        }
+        int changed = 0;
+        var result = new LinkedHashMap<String, List<Attr>>();
+        for (var entry : records.entrySet()) {
+            var attrs = new ArrayList<Attr>();
+            for (Attr attr : entry.getValue()) {
+                var canonical = listed.contains(attr.value()) ? null : byCase.get(attr.value().toUpperCase(java.util.Locale.ROOT));
+                if (canonical == null) {
+                    attrs.add(attr);
+                } else {
+                    attrs.add(new Attr(attr.infoType(), canonical));
+                    changed++;
+                }
+            }
+            result.put(entry.getKey(), attrs);
+        }
+        if (changed > 0) {
+            log.info("Spelled {} links to FDOs as the PID list does", changed);
+        }
+        return result;
     }
 
     /**

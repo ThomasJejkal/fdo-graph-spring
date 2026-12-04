@@ -23,6 +23,9 @@ import edu.kit.datamanager.fdograph.core.model.Results.Match;
 import edu.kit.datamanager.fdograph.core.model.Results.MappingRow;
 import edu.kit.datamanager.fdograph.core.model.Results.ValueRow;
 import edu.kit.datamanager.fdograph.core.model.Results.Count;
+import edu.kit.datamanager.fdograph.core.model.Results.Facet;
+import edu.kit.datamanager.fdograph.core.model.Results.FacetValue;
+import edu.kit.datamanager.fdograph.core.model.Results.Facets;
 import edu.kit.datamanager.fdograph.core.model.Results.Entity;
 import edu.kit.datamanager.fdograph.core.model.Results.EntityDetail;
 import edu.kit.datamanager.fdograph.core.model.Results.FdoAttribute;
@@ -36,6 +39,7 @@ import edu.kit.datamanager.fdograph.core.model.Results.Overview;
 import edu.kit.datamanager.fdograph.core.model.Results.Page;
 import edu.kit.datamanager.fdograph.core.model.Results.Role;
 import edu.kit.datamanager.fdograph.core.query.EntityService;
+import edu.kit.datamanager.fdograph.core.query.FacetService;
 import edu.kit.datamanager.fdograph.core.query.FdoService;
 import edu.kit.datamanager.fdograph.core.query.FilterService;
 import edu.kit.datamanager.fdograph.core.query.InfoTypeService;
@@ -78,6 +82,9 @@ class ControllerTest {
 
     @MockitoBean
     FdoService fdos;
+
+    @MockitoBean
+    FacetService facets;
 
     @MockitoBean
     EntityService entities;
@@ -166,9 +173,9 @@ class ControllerTest {
     }
 
     @Test
-    void aFilterWithoutValuesIsRefused() throws Exception {
+    void aFilterWithoutValuesAndWithoutInfoTypeIsRefused() throws Exception {
         mvc.perform(post("/fdos/filter").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"filters\": [{\"infoType\": \"x\", \"values\": []}]}"))
+                .content("{\"filters\": [{\"infoType\": null, \"values\": []}]}"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -242,6 +249,54 @@ class ControllerTest {
     }
 
     @Test
+    void aFilterMayNameAnInfoTypeWithoutValues() throws Exception {
+        when(filters.filterFdos(anyList(), eq(0L), anyLong())).thenReturn(List.of(PID));
+
+        mvc.perform(post("/fdos/filter").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"filters\": [{\"infoType\": \"21.T1/license\"}]}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0]").value(PID));
+        mvc.perform(post("/fdos/filter").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"filters\": [{\"infoType\": \"21.T1/license\", \"values\": []}]}"))
+                .andExpect(status().isOk());
+        // neither a type nor a value says nothing
+        mvc.perform(post("/fdos/filter").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"filters\": [{\"values\": []}]}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/fdos/filter/count").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"filters\": [{}]}"))
+                .andExpect(status().isBadRequest());
+
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<List<Filter>> captor = ArgumentCaptor.forClass(List.class);
+        verify(filters, org.mockito.Mockito.times(2)).filterFdos(captor.capture(), eq(0L), anyLong());
+        org.assertj.core.api.Assertions.assertThat(captor.getValue())
+                .containsExactly(new Filter("21.T1/license", List.of()));
+        org.assertj.core.api.Assertions.assertThat(captor.getValue().getFirst().typeOnly()).isTrue();
+    }
+
+    @Test
+    void facetsTakeTheSameBodyAndTextAsTheFilter() throws Exception {
+        when(facets.facets(isNull(), anyList())).thenReturn(new Facets(2, true, List.of(
+                new Facet("21.T1/license", "license", 2, 0, List.of(new FacetValue("MIT", null, 2))))));
+        when(facets.facets(eq("spectro*"), anyList())).thenReturn(new Facets(1_000, false, List.of()));
+
+        mvc.perform(post("/fdos/facets").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"filters\": [{\"infoType\": \"21.T1/type\", \"values\": [\"Dataset\"], \"exact\": true}]}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sample").value(2))
+                .andExpect(jsonPath("$.complete").value(true))
+                .andExpect(jsonPath("$.facets[0].infoType").value("21.T1/license"))
+                .andExpect(jsonPath("$.facets[0].values[0].value").value("MIT"))
+                .andExpect(jsonPath("$.facets[0].values[0].count").value(2));
+        mvc.perform(post("/fdos/facets").param("q", "spectro*").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.complete").value(false));
+        mvc.perform(post("/fdos/facets").param("q", " ").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void aBlankTextIsRefusedOnTheFilterEndpoints() throws Exception {
         mvc.perform(post("/fdos/filter").param("q", " ").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
@@ -253,11 +308,12 @@ class ControllerTest {
     void fdoSummariesComeInTheOrderOfThePids() throws Exception {
         when(fdos.summaries(List.of(PID, "21.T1/b"))).thenReturn(List.of(new FdoSummary(PID, "elemental analysis",
                 List.of(new FdoAttribute("21.T1/name", "name", "elemental analysis", null, false),
-                        new FdoAttribute("21.T1/meta", "hasMetadata", "21.T1/b", null, true)))));
+                        new FdoAttribute("21.T1/meta", "hasMetadata", "21.T1/b", null, true)), 3)));
 
         mvc.perform(get("/fdos/summary").param("pid", PID).param("pid", "21.T1/b"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("elemental analysis"))
+                .andExpect(jsonPath("$[0].referencedBy").value(3))
                 .andExpect(jsonPath("$[0].attributes[1].fdo").value(true));
         mvc.perform(get("/fdos/summary")).andExpect(status().isBadRequest());
         var tooMany = get("/fdos/summary");

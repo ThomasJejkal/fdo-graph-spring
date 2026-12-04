@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, type FilterSpec } from "@/lib/api";
 import { useWording } from "@/lib/expertise";
-import { addValue, removeValue } from "@/lib/filters";
+import { addType, addValue, isTypeOnly, removeFilter, removeValue } from "@/lib/filters";
 import { label, shorten } from "@/lib/format";
 import { InfoTypePicker } from "./InfoTypePicker";
 import { ValuePicker } from "./ValuePicker";
@@ -25,11 +25,25 @@ function Chips({ filters, onChange }: { filters: FilterSpec[]; onChange: (filter
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Active conditions">
       {filters.map((filter, index) => (
-        <li key={`${filter.infoType}-${filter.exact}`} className="flex flex-wrap items-center gap-1 rounded-xl border border-brand-100 bg-brand-50/60 py-1 pl-3 pr-1.5 text-sm">
+        <li key={`${filter.infoType}-${filter.exact}-${isTypeOnly(filter)}`} className="flex flex-wrap items-center gap-1 rounded-xl border border-brand-100 bg-brand-50/60 py-1 pl-3 pr-1.5 text-sm">
           <span className="font-medium">
             <TypeName pid={filter.infoType} />
           </span>
-          <span className="text-muted">{filter.exact ? "is" : "contains"}</span>
+          {isTypeOnly(filter) ? (
+            <span className="chip bg-panel">
+              has any value
+              <button
+                type="button"
+                aria-label="Remove this condition"
+                className="rounded-full p-0.5 hover:bg-brand-100"
+                onClick={() => onChange(removeFilter(filters, index))}
+              >
+                <X className="size-3" aria-hidden />
+              </button>
+            </span>
+          ) : (
+            <span className="text-muted">{filter.exact ? "is" : "contains"}</span>
+          )}
           {filter.values.map((value, i) => (
             <span key={value} className="flex items-center gap-1">
               {i > 0 && <span className="text-xs text-muted">or</span>}
@@ -110,13 +124,14 @@ export function FilterBuilder({
             : wording({ standard: "Add another condition", guided: "Narrow it down further" })}
         </p>
         {draft === null ? (
-          <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center">
+          <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-start">
             <div>
               <p className="label mb-1.5">1. What kind of information?</p>
               <InfoTypePicker onPick={(pid, name) => setDraft({ pid, name })} />
             </div>
 
-            <span className="hidden text-sm text-muted md:block">or</span>
+            {/* the label above an input is 1rem plus 0.375rem of margin, an input is 2.375rem high, this text 1.25rem */}
+            <span className="hidden pt-[1.94rem] text-sm text-muted md:block">or</span>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -148,19 +163,37 @@ export function FilterBuilder({
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <p className="label">
-                2. Which <span className="normal-case text-ink">{draft.name}</span>?
+                2. Which <span className="normal-case text-ink">{draft.name}</span>? <span className="normal-case text-muted">(optional)</span>
               </p>
               <button type="button" className="text-xs font-medium text-brand-600 hover:underline" onClick={() => setDraft(null)}>
                 Pick another info type
               </button>
             </div>
-            <ValuePicker
-              infoType={draft.pid!}
-              onPick={(value, exact) => {
-                finish(draft.pid, value, exact);
-                setDraft(null);
-              }}
-            />
+            <div className="flex flex-wrap items-start gap-2">
+              <div className="min-w-64 flex-1">
+                <ValuePicker
+                  infoType={draft.pid!}
+                  onPick={(value, exact) => {
+                    finish(draft.pid, value, exact);
+                    setDraft(null);
+                  }}
+                />
+              </div>
+              <button
+                type="button"
+                className="btn-ghost"
+                title="Keep the FDOs that have this info type, whatever its value"
+                onClick={() => {
+                  onChange(addType(filters, draft.pid!));
+                  setDraft(null);
+                }}
+              >
+                Any value
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-muted">
+              Pick a value, or take “Any value” to find the FDOs that have this information at all.
+            </p>
           </div>
         )}
       </div>

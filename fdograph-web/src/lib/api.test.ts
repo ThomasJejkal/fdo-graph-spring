@@ -24,6 +24,22 @@ describe("api", () => {
     expect(JSON.parse(init.body)).toEqual({ filters });
   });
 
+  it("asks for facets with the filters and the text, and parses them", async () => {
+    const fetchMock = respond({
+      sample: 2,
+      complete: true,
+      facets: [{ infoType: "t", infoTypeName: null, fdoCount: 2, more: 0, values: [{ value: "MIT", name: null, count: 2 }] }],
+    });
+    const filters = [{ infoType: "t", values: [], exact: false }];
+    const result = await api.facets(filters, "spectro");
+
+    expect(result.facets[0]!.values[0]!.count).toBe(2);
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe("/api/graph/fdos/facets?q=spectro");
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(init.body)).toEqual({ filters });
+  });
+
   it("repeats a parameter for each PID and encodes them", async () => {
     const fetchMock = respond([]);
     await api.summaries(["21.T/a", "21.T/b"]);

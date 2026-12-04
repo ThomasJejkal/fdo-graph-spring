@@ -66,6 +66,23 @@ export function cardFacts(fdo: FdoSummary): CardFacts {
   };
 }
 
+export interface FdoLinks {
+  /** FDOs this one points at. */
+  references: number;
+  /** FDOs pointing at this one, a lower bound if it is at the cap of the API. */
+  referencedBy: number;
+}
+
+/** The links of an FDO to others, which are what its graph view shows; with none, that view is empty. */
+export function fdoLinks(fdo: FdoSummary): FdoLinks {
+  return {
+    references: new Set(fdo.attributes.filter((a) => a.fdo).map((a) => a.value)).size,
+    referencedBy: fdo.referencedBy,
+  };
+}
+
+export const hasLinks = (links: FdoLinks): boolean => links.references > 0 || links.referencedBy > 0;
+
 /** A stable hue (0-359) for a value, so equal values always get the same color. */
 export function hueOf(text: string): number {
   let hash = 2166136261;

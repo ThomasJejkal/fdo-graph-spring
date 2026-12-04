@@ -68,8 +68,25 @@ export const fdoSummary = z.object({
   pid: z.string(),
   title: z.string(),
   attributes: z.array(fdoAttribute),
+  /** How many FDOs point at this one, counted up to a cap. */
+  referencedBy: z.number(),
 });
 export type FdoSummary = z.infer<typeof fdoSummary>;
+
+export const facetValue = z.object({ value: z.string(), name: text, count: z.number() });
+export type FacetValue = z.infer<typeof facetValue>;
+
+export const facet = z.object({
+  infoType: z.string(),
+  infoTypeName: text,
+  fdoCount: z.number(),
+  more: z.number(),
+  values: z.array(facetValue),
+});
+export type Facet = z.infer<typeof facet>;
+
+export const facets = z.object({ sample: z.number(), complete: z.boolean(), facets: z.array(facet) });
+export type Facets = z.infer<typeof facets>;
 
 export const entity = z.object({
   id: z.string(),

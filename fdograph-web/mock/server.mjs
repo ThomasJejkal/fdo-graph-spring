@@ -96,8 +96,43 @@ const matchesFilter = (f, filter) =>
   f.attributes.some(
     (a) =>
       (filter.infoType === null || filter.infoType === undefined || a.infoType === filter.infoType) &&
-      filter.values.some((v) => (filter.exact ? a.value === v : a.value.toLowerCase().includes(v.toLowerCase()))),
+      ((filter.values ?? []).length === 0 ||
+        filter.values.some((v) => (filter.exact ? a.value === v : a.value.toLowerCase().includes(v.toLowerCase())))),
   );
+
+const referrersOf = (pid) => fdos.filter((f) => f.attributes.some((a) => a.fdo && a.value === pid)).length;
+const publicFdo = ({ person, ...f }) => ({ ...f, referencedBy: referrersOf(f.pid) });
+
+// the values of the few-valued info types over the first 1000 FDOs, like FacetService
+const facetsOf = (pids) => {
+  const sample = pids.slice(0, 1000).map((pid) => fdos.find((f) => f.pid === pid));
+  const byType = new Map();
+  for (const f of sample) {
+    for (const a of f.attributes) {
+      if (a.fdo) continue;
+      const t = byType.get(a.infoType) ?? { name: a.infoTypeName, values: new Map() };
+      const v = t.values.get(a.value) ?? { value: a.value, name: a.valueName, fdos: new Set() };
+      v.fdos.add(f.pid);
+      t.values.set(a.value, v);
+      byType.set(a.infoType, t);
+    }
+  }
+  const facets = [];
+  for (const [infoType, t] of byType) {
+    if (t.values.size > 50) continue;
+    const values = [...t.values.values()]
+      .map((v) => ({ value: v.value, name: v.name, count: v.fdos.size }))
+      .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+    if (values.length === 1 && values[0].count >= sample.length) continue;
+    facets.push({
+      infoType, infoTypeName: t.name,
+      fdoCount: Math.min(sample.length, values.reduce((n, v) => n + v.count, 0)),
+      more: Math.max(0, values.length - 8), values: values.slice(0, 8),
+    });
+  }
+  facets.sort((a, b) => b.fdoCount - a.fdoCount || a.infoType.localeCompare(b.infoType));
+  return { sample: sample.length, complete: pids.length <= 1000, facets };
+};
 const filtered = (filters) => fdos.filter((f) => filters.every((x) => matchesFilter(f, x))).map((f) => f.pid).sort();
 
 // a stand-in for the fulltext index: words of the query in the title, best match (most words) first
@@ -158,7 +193,8 @@ const routes = {
   },
   "POST /fdos/filter": ({ q, skip = "0", limit = "25" }, body) => searched(q, body.filters).slice(+skip, +skip + +limit),
   "POST /fdos/filter/count": ({ q }, body) => ({ count: searched(q, body.filters).length, exact: true }),
-  "GET /fdos/summary": (_, __, all) => (all.pid ?? []).map((pid) => fdos.find((f) => f.pid === pid)).filter(Boolean).map(({ person, ...f }) => f),
+  "POST /fdos/facets": ({ q }, body) => facetsOf(searched(q, body.filters)),
+  "GET /fdos/summary": (_, __, all) => (all.pid ?? []).map((pid) => fdos.find((f) => f.pid === pid)).filter(Boolean).map(publicFdo),
   "GET /fdos/backlinks": ({ value }) => fdos.filter((f) => f.attributes.some((a) => a.value === value)).map((f) => f.pid),
   "GET /fdos/by-info-type": ({ infoType, q, skip = "0", limit = "25" }) => {
     let rows = fdos.flatMap((f) => f.attributes.filter((a) => a.infoType === infoType).map((a) => ({ pid: f.pid, infoType, value: a.value, valueName: a.valueName })));

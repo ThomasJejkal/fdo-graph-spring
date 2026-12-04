@@ -16,10 +16,11 @@ public class FilterService {
     public static final long COUNT_CAP = 100_000;
 
     /**
-     * Finds the FDOs satisfying all filters, ending in the column {@code candidate}. A filter holds for an FDO if one
-     * of the filter's values is the value of an attribute of the FDO, under the filter's info type or one it subsumes.
+     * Finds the FDOs satisfying all filters that have values, ending in the column {@code candidate}. A filter holds
+     * for an FDO if one of the filter's values is the value of an attribute of the FDO, under the filter's info type
+     * or one it subsumes.
      */
-    private static final String MATCH_FILTERS = """
+    private static final String MATCH_VALUED_FILTERS = """
             UNWIND $filters AS filter
                         // Gather all attributes satisfying a particular filter
                         CALL (filter) {
@@ -74,6 +75,53 @@ public class FilterService {
                         )
             """;
 
+    /** A query over filters, ending in a WHERE clause that more conditions can be appended to with AND. */
+    private record Match(String cypher, Map<String, Object> parameters) {
+
+        Match with(String name, Object value) {
+            var all = new java.util.HashMap<>(parameters);
+            all.put(name, value);
+            return new Match(cypher, all);
+        }
+    }
+
+    /**
+     * The query for FDOs satisfying all filters, which must not be empty. Filters with values go through the
+     * values, which is how the database finds the FDOs of a value fast. A filter with an info type only has no value
+     * to start from, as it holds for every attribute of the type, which can be most of the graph. It is checked
+     * on each FDO found instead, or, if there is nothing else, is where the search starts.
+     */
+    private static Match match(List<Filter> filters) {
+        var valued = filters.stream().filter(filter -> !filter.typeOnly()).toList();
+        var types = filters.stream().filter(Filter::typeOnly).map(Filter::infoType).distinct().toList();
+        var parameters = new java.util.HashMap<String, Object>();
+        var cypher = new StringBuilder();
+        int checked = 0;
+        if (valued.isEmpty()) {
+            cypher.append("""
+                    MATCH (:InfoType { pid: $type0 }) -[:SUBSUMES*0..1]-> (:InfoType)
+                          <-[:HAS_TYPE]- (:Attribute) <-[:HAS_ATTR]- (candidate:FDO)
+                    WHERE true
+                    """);
+            checked = 1;
+        } else {
+            cypher.append(MATCH_VALUED_FILTERS);
+            parameters.put("filters", parameters(valued));
+        }
+        for (int i = 0; i < types.size(); i++) {
+            parameters.put("type" + i, types.get(i));
+            if (i >= checked) {
+                cypher.append("""
+                        AND EXISTS {
+                            (candidate) -[:HAS_ATTR]-> (:Attribute) -[:HAS_TYPE]-> (:InfoType)
+                                <-[:SUBSUMES*0..1]- (:InfoType { pid: $type%d })
+                        }
+                        """.formatted(i));
+            }
+        }
+        return new Match(cypher.toString(), parameters);
+    }
+
     /** A fulltext search is looked at up to this many FDOs, the best match first. */
     public static final long SEARCH_CAP = 10_000;
 
@@ -95,10 +143,11 @@ public class FilterService {
         if (filters.isEmpty() || hits.isEmpty()) {
             return new Ranked(hits, capped);
         }
-        var satisfying = new java.util.HashSet<>(collectResults(graph.query(MATCH_FILTERS + """
+        var match = match(filters).with("within", hits);
+        var satisfying = new java.util.HashSet<>(collectResults(graph.query(match.cypher() + """
                 AND candidate.pid IN $within
                 RETURN DISTINCT candidate.pid AS pid
-                """, Map.of("filters", parameters(filters), "within", hits))));
+                """, match.parameters())));
         return new Ranked(hits.stream().filter(satisfying::contains).toList(), capped);
     }
 
@@ -151,7 +200,8 @@ public class FilterService {
      *  an info_type, i.e., the type to match, which is optional, and a value to match, which is mandatory. An object is returned if it
      *  satisfies all provided filters. If no info_type is provided, all attributes are checked for having the provided value. Matching the
      *  values is done case-insensitive and using CONTAINS, such that also partly matching values will succeed, unless the
-     *  filter asks for an exact match.
+     *  filter asks for an exact match. A filter with an info type and no values holds for the FDOs having any attribute of
+     *  that type.
      *
      * @param filters A list of filters.
      * @param skip The start index.
@@ -163,13 +213,14 @@ public class FilterService {
         if (filters.isEmpty()) {
             return allFdos(skip, limit);
         }
-        return collectResults(graph.query(MATCH_FILTERS + """
+        var match = match(filters).with("limit", limit).with("skip", skip);
+        return collectResults(graph.query(match.cypher() + """
                 // Return distinct FDO identifiers
                 RETURN DISTINCT candidate.pid AS pid
                 ORDER BY pid
                 SKIP $skip
                 LIMIT $limit
-                """, Map.of("filters", parameters(filters), "limit", limit, "skip", skip)));
+                """, match.parameters()));
     }
 
     /**
@@ -184,11 +235,12 @@ public class FilterService {
             var rows = graph.query("MATCH (fdo:FDO) RETURN count(fdo) AS n");
             return new Count(((Number) rows.getFirst().get("n")).longValue(), true);
         }
-        var rows = graph.query(MATCH_FILTERS + """
+        var match = match(filters).with("cap", COUNT_CAP + 1);
+        var rows = graph.query(match.cypher() + """
                 WITH DISTINCT candidate
                 LIMIT $cap
                 RETURN count(candidate) AS n
-                """, Map.of("filters", parameters(filters), "cap", COUNT_CAP + 1));
+                """, match.parameters());
         long n = ((Number) rows.getFirst().get("n")).longValue();
         return n > COUNT_CAP ? new Count(COUNT_CAP, false) : new Count(n, true);
     }

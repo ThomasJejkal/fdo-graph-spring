@@ -41,6 +41,7 @@ export function intParam(value: string, fallback: number, min = 0): number {
 
 export const link = {
   fdo: (pid: string) => `/fdos/detail?pid=${encodeURIComponent(pid)}`,
+  compare: (pids: string[]) => `/fdos/compare?${pids.map((p) => `pid=${encodeURIComponent(p)}`).join("&")}`,
   infoType: (pid: string) => `/info-types/detail?pid=${encodeURIComponent(pid)}`,
   entity: (id: string) => `/people/detail?id=${encodeURIComponent(id)}`,
   find: (filters: { infoType: string | null; values: string[]; exact: boolean }[]) =>

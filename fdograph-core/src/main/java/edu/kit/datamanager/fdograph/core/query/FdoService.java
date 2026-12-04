@@ -21,6 +21,9 @@ public class FdoService {
     /** The names of info types that tell what an FDO is called, the first one found wins. */
     private static final List<String> TITLE_SUFFIXES = List.of("name", "title", "label");
 
+    /** Referrers are counted up to this many, as it is only of interest if there are any, and roughly how many. */
+    static final long REFERRER_CAP = 100;
+
     private final Neo4jGraph graph;
 
     public FdoService(Neo4jGraph graph) {
@@ -54,8 +57,30 @@ public class FdoService {
                         (String) row.get("value"), (String) row.get("value_name"), (Boolean) row.get("fdo")));
             }
         }
+        var referrers = referrers(distinct);
         return distinct.stream().filter(attributes::containsKey)
-                .map(pid -> new FdoSummary(pid, title(pid, attributes.get(pid)), attributes.get(pid))).toList();
+                .map(pid -> new FdoSummary(pid, title(pid, attributes.get(pid)), attributes.get(pid),
+                        referrers.getOrDefault(pid, 0L)))
+                .toList();
+    }
+
+    /** The number of FDOs pointing at each of the FDOs, up to {@link #REFERRER_CAP}. */
+    private Map<String, Long> referrers(List<String> pids) {
+        var counts = new java.util.HashMap<String, Long>();
+        for (var row : graph.query("""
+                UNWIND $pids AS pid
+                MATCH (fdo:Value:FDO { raw_value: pid })
+                CALL (fdo) {
+                    MATCH (fdo) <-[:HAS_VALUE]- (:Attribute) <-[:HAS_ATTR]- (referrer:FDO)
+                    WITH DISTINCT referrer
+                    LIMIT $cap
+                    RETURN count(referrer) AS n
+                }
+                RETURN pid, n
+                """, Map.of("pids", pids, "cap", REFERRER_CAP))) {
+            counts.put((String) row.get("pid"), ((Number) row.get("n")).longValue());
+        }
+        return counts;
     }
 
     /** The first name-like attribute's value, else the PID. */

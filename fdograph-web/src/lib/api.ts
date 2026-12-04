@@ -89,6 +89,9 @@ export const api = {
     request(z.array(z.string()), "/fdos/filter", { q, skip, limit }, body(filters), signal),
   countFdos: (filters: FilterSpec[], q = "", signal?: AbortSignal) =>
     request(s.count, "/fdos/filter/count", { q }, body(filters), signal),
+  /** The values the FDOs of a result have, for the info types with few values; counted for its first FDOs only. */
+  facets: (filters: FilterSpec[], q = "", signal?: AbortSignal) =>
+    request(s.facets, "/fdos/facets", { q }, body(filters), signal),
   summaries: (pids: string[], signal?: AbortSignal) =>
     pids.length === 0
       ? Promise.resolve([] as s.FdoSummary[])
