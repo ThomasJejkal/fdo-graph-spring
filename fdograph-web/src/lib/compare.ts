@@ -1,16 +1,17 @@
 import type { VizEdge, VizNode, VizRow } from "@/components/GraphView";
 import { label } from "./format";
-import type { FdoSummary } from "./schemas";
+import type { FdoAttribute, FdoSummary } from "./schemas";
 
 /** The most FDOs that are compared at once; more would make the graph unreadable. */
 export const MAX_COMPARE = 10;
-const MAX_SHARED_ROWS = 30;
 const MAX_VALUE_ROWS = 15;
 
 /** A value of an info type, with the FDOs (by their number, starting at 1) that have it. */
 export interface CompareValue {
   value: string;
   text: string;
+  /** One of the attributes that has the value, to show it like the details page does. */
+  attribute: FdoAttribute;
   fdos: number[];
 }
 
@@ -22,7 +23,7 @@ export interface CompareType {
 
 export interface Comparison {
   /** Info type and value that every one of the FDOs has. */
-  shared: { infoType: string; name: string; value: string; text: string }[];
+  shared: { infoType: string; name: string; value: string; text: string; attribute: FdoAttribute }[];
   /** Info types every FDO has, but with values that are not the same for all of them. */
   differing: CompareType[];
   /** Info types only some of the FDOs have. */
@@ -45,7 +46,7 @@ export function compare(fdos: FdoSummary[]): Comparison {
         types.set(a.infoType, type);
       }
       type.holders.add(number);
-      const value = type.values.get(a.value) ?? { value: a.value, text: a.valueName ?? a.value, fdos: [] };
+      const value = type.values.get(a.value) ?? { value: a.value, text: a.valueName ?? a.value, attribute: a, fdos: [] };
       if (!value.fdos.includes(number)) value.fdos.push(number);
       type.values.set(a.value, value);
     }
@@ -58,7 +59,13 @@ export function compare(fdos: FdoSummary[]): Comparison {
     const rest: CompareValue[] = [];
     for (const value of type.values.values()) {
       if (value.fdos.length === fdos.length) {
-        result.shared.push({ infoType, name: type.name, value: value.value, text: value.text });
+        result.shared.push({
+          infoType,
+          name: type.name,
+          value: value.value,
+          text: value.text,
+          attribute: value.attribute,
+        });
       } else {
         rest.push(value);
       }
@@ -75,6 +82,17 @@ export function compare(fdos: FdoSummary[]): Comparison {
   return result;
 }
 
+/** The shared pairs grouped by info type, each with the attributes that carry the shared values. */
+export function sharedByType(shared: Comparison["shared"]): { infoType: string; name: string; attributes: FdoAttribute[] }[] {
+  const types = new Map<string, { infoType: string; name: string; attributes: FdoAttribute[] }>();
+  for (const s of shared) {
+    const type = types.get(s.infoType) ?? { infoType: s.infoType, name: s.name, attributes: [] };
+    type.attributes.push(s.attribute);
+    types.set(s.infoType, type);
+  }
+  return [...types.values()];
+}
+
 /** "#1, #3", or the first few and how many more. */
 export function fdoNote(fdos: number[]): string {
   const shown = fdos
@@ -89,21 +107,24 @@ function capped(rows: VizRow[], max: number): VizRow[] {
 }
 
 /**
- * The comparison as a graph: the shared pairs in the central node; an info type with different values points at a
+ * The comparison as a graph: the central node stands for what is shared (the page lists it as rows); an info type with different values points at a
  * node that lists the values and in how many FDOs each occurs; an info type only some FDOs have hangs off the
  * center by a dashed edge and tells which FDOs have which value.
  */
 export function comparisonGraph(comparison: Comparison, count: number): { nodes: VizNode[]; edges: VizEdge[] } {
-  const shared: VizRow[] = comparison.shared.map((s) => ({ text: `${s.name}: ${s.text}`, title: `${s.name}: ${s.value}` }));
   const nodes: VizNode[] = [
     {
       id: "center",
       kind: "center",
       label: `Shared by all ${count} FDOs`,
-      rows:
-        shared.length === 0
-          ? [{ text: "No attribute has the same value in all of them" }]
-          : capped(shared, MAX_SHARED_ROWS),
+      rows: [
+        {
+          text:
+            comparison.shared.length === 0
+              ? "No attribute has the same value in all of them"
+              : `${comparison.shared.length} shared ${comparison.shared.length === 1 ? "value" : "values"}, listed above`,
+        },
+      ],
     },
   ];
   const edges: VizEdge[] = [];

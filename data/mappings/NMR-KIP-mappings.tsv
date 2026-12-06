@@ -1,0 +1,36 @@
+#curie_map:
+#   hdl: https://hdl.handle.net/
+#   schema: https://schema.org/
+#   orcid: https://orcid.org/
+#   semapv: https://w3id.org/semapv/vocab/
+#   provo: http://www.w3.org/ns/prov#
+#mapping_set_id: none
+#mapping_set_description: "Manually curated alignment of the unregistered attribute types from the NMR use case."
+#license: https://creativecommons.org/licenses/by/4.0/
+#mapping_date: '2026-12-05'
+#mapping_tool: Manual
+#creator_id:
+#  - orcid:0000-0003-2804-688X
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	author_id	mapping_date
+hdl:21.T11969/8710d753ad10f371189b	landingPageLocation	skos:broadMatch	schema:url	URL	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/8710d753ad10f371189b	landingPageLocation	skos:exactMatch	hdl:21.T11969/8710d753ad10f371189b	landingPageLocation	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/a753134738da82809fc1	hadPrimarySource	skos:exactMatch	provo:hadPrimarySource	hadPrimarySource	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/e117a4a29bfd07438c1e	email-address	skos:exactMatch	schema:email	email	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/6f0d1c34a6ab5d67049f	chemicalFormula	skos:exactMatch	schema:chemicalComposition	chemicalComposition	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11969/d15381199a44a16dc88d	compound	skos:broadMatch	schema:MolecularEntity	MolecularEntity	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/edff7f2829db22e260a3	media-type-IANA-application	skos:narrowMatch	schema:encodingFormat	 encodingFormat	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/ffaeaa3111e146004a99	name	skos:exactMatch	schema:name	name	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/38aeffa1ecd11525758d	vocabularyDomain	skos:broadMatch	schema:url	URL	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/43fd02fd11bca92e7b37	DataCite-Language	skos:narrowMatch	schema:Language	Language	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11969/b736c3898dd1f6603e2c	resourceType	skos:exactMatch	schema:additionalType	additionalType	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/c83481d4bf467110e7c9	genericObjectType	skos:broaderMatch	schema:encodingFormat	 encodingFormat	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+hdl:21.T11148/007fb75612859ed30aa0	containerizedMIMEType	skos:narrowMatch	schema:encodingFormat	 encodingFormat	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-05
+
+
+
+
+
+
+
+
+

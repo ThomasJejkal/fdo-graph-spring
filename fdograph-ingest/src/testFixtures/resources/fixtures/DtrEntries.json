@@ -1,0 +1,10 @@
+{
+  "21.T11148/b9b76f887845e32d29f7": {
+    "name": "HelmholtzKIP",
+    "description": "Draft Kernel Information Profile based on the RDA recommendations used within the Helmholtz Metadata Incubator Platform (HMC)."
+  },
+  "21.T11148/ca9fd0b2414177b79ac2": {
+    "name": "application/json",
+    "description": "(registered by RFC4627; last updated 2017-12-15)"
+  }
+}

@@ -1,5 +1,6 @@
 package edu.kit.datamanager.fdograph.ingest.enrich;
 
+import java.time.Duration;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -39,6 +40,12 @@ public class Ror implements ValueEnricher {
     public Ror(HttpFetcher http, String api) {
         this.http = http;
         this.api = api;
+    }
+
+    /** ROR publishes a new data release every few weeks, and most organizations stay as they are. */
+    @Override
+    public Duration ttl() {
+        return Duration.ofDays(30);
     }
 
     @Override

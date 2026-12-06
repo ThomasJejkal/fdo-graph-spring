@@ -1,22 +1,103 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { GitCompareArrows } from "lucide-react";
+import { Heart } from "lucide-react";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { api } from "@/lib/api";
-import { MAX_COMPARE } from "@/lib/compare";
 import { useWording } from "@/lib/expertise";
+import { useFavorites } from "@/lib/favorites";
+import { MAX_FAVORITES } from "@/lib/favoritesStore";
 import { parseFilters, serializeFilters } from "@/lib/filters";
 import { formatCount } from "@/lib/format";
-import { intParam, link, useUrlState } from "@/lib/useUrlState";
+import { intParam, useUrlState } from "@/lib/useUrlState";
 import { FacetPanel } from "./FacetPanel";
-import { FdoResults, type Selection } from "./FdoResults";
+import { FdoResults } from "./FdoResults";
 import { FilterBuilder } from "./FilterBuilder";
 import { Callout, CopyButton, Empty, ErrorBox, PageHeader, Pager, Spinner } from "./ui";
 import { ViewSwitch, useView } from "./ViewSwitch";
 
 const PAGE = 24;
+const CHUNK = 1000;
+
+/** Adds the FDOs of a search to the favorites, up to what still fits; it tells how it went. */
+function FavoriteAll({
+  filters,
+  search,
+  total,
+  exact,
+}: {
+  filters: Parameters<typeof api.filterFdos>[0];
+  search: string;
+  total: number;
+  exact: boolean;
+}) {
+  const favorites = useFavorites();
+  const [state, setState] = useState<"idle" | "confirm" | "working">("idle");
+  const [message, setMessage] = useState<string | null>(null);
+  const room = Math.max(0, MAX_FAVORITES - favorites.pids.length);
+  const wanted = Math.min(total, room);
+
+  const run = async () => {
+    setState("working");
+    setMessage(null);
+    try {
+      const found: string[] = [];
+      while (found.length < wanted) {
+        const chunk = await api.filterFdos(filters, search, found.length, Math.min(CHUNK, wanted - found.length));
+        found.push(...chunk);
+        if (chunk.length === 0) break;
+      }
+      const result = favorites.add(found);
+      const parts = [`${result.added.toLocaleString("en")} added`];
+      if (result.already > 0) parts.push(`${result.already.toLocaleString("en")} were favorites already`);
+      if (result.rejected > 0 || total > found.length) parts.push("the list is full, so not all fit");
+      setMessage(parts.join("; ") + ".");
+    } catch (error) {
+      setMessage(`Could not add them: ${error instanceof Error ? error.message : "unknown error"}`);
+    } finally {
+      setState("idle");
+    }
+  };
+
+  const countText = `${total.toLocaleString("en")}${exact ? "" : "+"}`;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {state === "confirm" ? (
+        <>
+          <span className="text-sm">
+            Add {room >= total ? `all ${countText}` : `the first ${room.toLocaleString("en")} of ${countText}`} to the favorites?
+          </span>
+          <button type="button" className="btn-primary" onClick={() => void run()}>
+            Add
+          </button>
+          <button type="button" className="btn-ghost" onClick={() => setState("idle")}>
+            Cancel
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="btn-ghost"
+          disabled={state === "working" || total === 0 || room === 0}
+          onClick={() => setState("confirm")}
+          title={room === 0 ? "The favorites are full" : "Add every FDO that matches this search"}
+        >
+          <Heart className="size-4 text-rose-500" aria-hidden />
+          {state === "working" ? "Adding…" : `Favorite all ${countText}`}
+        </button>
+      )}
+      {message && (
+        <span role="status" className="text-sm text-muted">
+          {message}{" "}
+          <Link href="/favorites" className="text-brand-600 hover:underline">
+            Open favorites
+          </Link>
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function FinderPage() {
   const url = useUrlState();
@@ -40,15 +121,6 @@ export function FinderPage() {
   });
 
   const columns = [...new Set(filters.map((f) => f.infoType).filter((t): t is string => t !== null))];
-
-  // the picks are in the URL and stay when paging or narrowing the search, so FDOs of different pages can be compared
-  const picked = useMemo(() => url.getAll("pick").slice(0, MAX_COMPARE), [url.params]);
-  const setPicked = (next: string[]) => url.update({ pick: next });
-  const selection: Selection = {
-    selected: new Set(picked),
-    toggle: (pid) => setPicked(picked.includes(pid) ? picked.filter((p) => p !== pid) : [...picked, pid]),
-    full: picked.length >= MAX_COMPARE,
-  };
 
   return (
     <>
@@ -94,6 +166,9 @@ export function FinderPage() {
               ) : null}
             </p>
             <div className="flex items-center gap-2">
+              {active && count.data && count.data.count > 0 && (
+                  <FavoriteAll filters={filters} search={search} total={count.data.count} exact={count.data.exact} />
+              )}
               {active && (
                 <CopyButton text={() => window.location.href} label="Copy a link to this search">
                   Copy link
@@ -102,6 +177,7 @@ export function FinderPage() {
               <ViewSwitch view={view} onChange={setView} />
             </div>
           </div>
+
 
           {count.data && !count.data.exact && (
             <Callout tone="amber">
@@ -125,7 +201,6 @@ export function FinderPage() {
                 view={view}
                 columns={columns}
                 summarizeLinks
-                selection={view === "cards" || view === "table" ? selection : undefined}
               />
               <Pager
                 skip={skip}
@@ -140,32 +215,6 @@ export function FinderPage() {
         </section>
         </div>
       </div>
-      {picked.length > 0 && (
-        <div
-          role="region"
-          aria-label="Selected FDOs"
-          className="card sticky bottom-4 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 border-brand-200 px-4 py-3 shadow-lg"
-        >
-          <p className="text-sm">
-            <strong className="tabular-nums">{picked.length}</strong> of {MAX_COMPARE} FDOs selected
-            {picked.length < 2 && <span className="text-muted"> · pick at least two to compare</span>}
-          </p>
-          <div className="flex items-center gap-2">
-            <button type="button" className="btn-ghost" onClick={() => setPicked([])}>
-              Clear
-            </button>
-            {picked.length >= 2 ? (
-              <Link href={link.compare(picked)} className="btn-primary">
-                <GitCompareArrows className="size-4" aria-hidden /> Compare
-              </Link>
-            ) : (
-              <span className="btn-primary pointer-events-none opacity-50" aria-disabled>
-                <GitCompareArrows className="size-4" aria-hidden /> Compare
-              </span>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }

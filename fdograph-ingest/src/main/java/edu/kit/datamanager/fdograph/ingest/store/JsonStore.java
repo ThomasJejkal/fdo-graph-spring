@@ -11,39 +11,47 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * A SQLite file with one {@code (term, json)} table: what was fetched, so a rerun fetches only
- * what is missing. The values are JSON text, so the cache can be inspected with any SQLite tool.
+ * A SQLite file with one {@code (term, json, created_at)} table: what was fetched, so a rerun fetches only
+ * what is missing or has expired. The values are JSON text, so the cache can be inspected with any SQLite tool.
+ *
+ * <p>How long an entry is good for is decided when it is read, not when it is written, so the lifetime of the
+ * entries already stored changes with the TTL the caller passes.
  */
 public final class JsonStore implements AutoCloseable {
     private static final Logger log = LoggerFactory.getLogger(JsonStore.class);
 
-    private final Connection connection;
-    private final int ttl;
+    /** The lifetime of an entry if the caller does not say. */
+    public static final Duration DEFAULT_TTL = Duration.ofHours(24);
 
-    /***
-     * Create a new JSON store with a default ttl of 24 hours stored at the provided path.
+    private final Connection connection;
+    private final long ttlSeconds;
+
+    /**
+     * Opens the store at the path, with {@link #DEFAULT_TTL}.
      *
      * @param file File path of the JSON store.
      */
     public JsonStore(Path file) {
-        this(file, 24);
+        this(file, DEFAULT_TTL);
     }
 
-    /***
-     * Create a new JSON store with a provided ttl stored at the provided path.
+    /**
+     * Opens the store at the path.
      *
      * @param file File path of the JSON store.
-     * @param ttlHours The time to live for each cache entry in hours (1 &lt;= ttlHours &lt;= 720)
+     * @param ttl  How long an entry is used after it was fetched, as of whole seconds; missing, zero or negative
+     *             falls back to {@link #DEFAULT_TTL}.
      */
-    public JsonStore(Path file, int ttlHours ) {
-        ttl = Math.min(Math.max(1,ttlHours), 720);
-        log.info("Creating new JSON store at {} with TTL of {} hours.", file, ttlHours);
+    public JsonStore(Path file, Duration ttl) {
+        this.ttlSeconds = lifetime(ttl).toSeconds();
+        log.debug("Opening JSON store at {} with a TTL of {}", file, lifetime(ttl));
         try {
             Files.createDirectories(file.toAbsolutePath().getParent());
             connection = DriverManager.getConnection("jdbc:sqlite:" + file.toAbsolutePath());
@@ -60,8 +68,14 @@ public final class JsonStore implements AutoCloseable {
         }
     }
 
+    /** The TTL to use for a requested one: that one if it is a positive time, else the default. */
+    public static Duration lifetime(Duration requested) {
+        return requested == null || requested.isZero() || requested.isNegative()
+                || requested.toSeconds() < 1 ? DEFAULT_TTL : requested;
+    }
+
     /**
-     * The JSON of the terms the store holds; the others are left out. Loading from cache also
+     * The JSON of the terms the store holds and that are not older than the TTL; the others are left out.
      */
     public synchronized Map<String, String> load(Collection<String> terms) {
         var wanted = Set.copyOf(terms);
@@ -72,7 +86,7 @@ public final class JsonStore implements AutoCloseable {
         FROM store
         WHERE created_at >= datetime('now', ?)
         """)) {
-            statement.setString(1, "-" + ttl + " hours");
+            statement.setString(1, "-" + ttlSeconds + " seconds");
 
             try (var rows = statement.executeQuery()) {
                 while (rows.next()) {
@@ -90,10 +104,9 @@ public final class JsonStore implements AutoCloseable {
     }
 
     public synchronized void put(String term, String json) {
-        try (var statement = connection.prepareStatement("INSERT OR REPLACE INTO store (term, json) VALUES (?, ?)")) {
+        try (var statement = connection.prepareStatement("INSERT OR REPLACE INTO store (term, json, created_at) VALUES (?, ?, CURRENT_TIMESTAMP)")) {
             statement.setString(1, term);
             statement.setString(2, json);
-            // TODO add ttl
             statement.executeUpdate();
         } catch (SQLException e) {
             throw new IllegalStateException(e);

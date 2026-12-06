@@ -36,7 +36,8 @@ class EnrichingTest {
 
     @Test
     void enrichersAreDiscoveredByName() {
-        assertThat(Fixtures.enrichers()).extracting(ValueEnricher::name).containsExactly("OntologyTerms", "Orcids", "Ror");
+        assertThat(Fixtures.enrichers()).extracting(ValueEnricher::name).containsExactly("Compounds", "DtrEntries", "Licenses", "OntologyTerms", "Orcids", "Ror",
+                "UnescoThesaurus");
     }
 
     @Test
@@ -83,6 +84,40 @@ class EnrichingTest {
         assertThat(term.name()).isEqualTo("13C nuclear magnetic resonance spectroscopy");
         assertThat(term.altNames()).contains("13C NMR");
         assertThat(term.altNames().subList(0, 2)).containsExactly("13C NMR spectroscopy", "13C NMR");
+    }
+
+    @Test
+    void enrichesLicensesAndRegistryEntries() {
+        var license = Enriching.enrichValue("https://spdx.org/licenses/CC-BY-SA-4.0.json", stores);
+        assertThat(license.name()).isEqualTo("Creative Commons Attribution Share Alike 4.0 International");
+        assertThat(license.altNames()).containsExactly("CC-BY-SA-4.0", "CC BY-SA 4.0");
+
+        var topic = Enriching.enrichValue("http://vocabularies.unesco.org/thesaurus/concept1557", stores);
+        assertThat(topic.name()).isEqualTo("Remote sensing");
+        assertThat(topic.altNames()).containsExactly("Telemetry", "Sensors");
+        assertThat(topic.description()).startsWith("An advanced system of information gathering");
+
+        var profile = Enriching.enrichValue("21.T11148/b9b76f887845e32d29f7", stores);
+        assertThat(profile.name()).isEqualTo("HelmholtzKIP");
+        assertThat(profile.description()).startsWith("Draft Kernel Information Profile");
+
+        var compound = Enriching.enrichValue("{\"21.T11969/6c4d3deac9a49b65886a\": 232.4, \"21.T11969/f9cb9b53273ce0da7739\": \"https://pubchem.ncbi.nlm.nih.gov/compound/1108\"}", stores);
+        assertThat(compound.name()).isEqualTo("Sterone-ring (232.4 g/mol)");
+        assertThat(compound.description()).endsWith("(PubChem: https://pubchem.ncbi.nlm.nih.gov/compound/1108)");
+    }
+
+    @Test
+    void everyEnricherSaysHowLongItsEntriesLive() {
+        var ttls = new java.util.HashMap<String, java.time.Duration>();
+        for (var enricher : Fixtures.enrichers()) {
+            ttls.put(enricher.name(), enricher.ttl());
+        }
+
+        assertThat(ttls.values()).allSatisfy(ttl -> assertThat(ttl).isPositive());
+        assertThat(ttls).containsEntry("DtrEntries", java.time.Duration.ofDays(7))
+                .containsEntry("Orcids", java.time.Duration.ofDays(14))
+                .containsEntry("Ror", java.time.Duration.ofDays(30))
+                .containsEntry("UnescoThesaurus", java.time.Duration.ofDays(90));
     }
 
     @Test

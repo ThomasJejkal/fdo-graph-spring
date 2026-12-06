@@ -2,6 +2,7 @@ package edu.kit.datamanager.fdograph.ingest.enrich;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,6 +26,12 @@ public class OntologyTerms implements ValueEnricher {
 
     public OntologyTerms(HttpFetcher http) {
         this.http = http;
+    }
+
+    /** OBO ontologies are released about monthly, and a term''s label or definition seldom changes. */
+    @Override
+    public Duration ttl() {
+        return Duration.ofDays(30);
     }
 
     @Override

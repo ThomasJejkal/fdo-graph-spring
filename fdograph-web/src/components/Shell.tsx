@@ -1,16 +1,18 @@
 "use client";
 
-import { Boxes, GitCompareArrows, Home, Moon, Search, Sun, Users, Waypoints } from "lucide-react";
+import { Boxes, GitCompareArrows, Heart, Home, Moon, Search, Sun, Users, Waypoints } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import clsx from "clsx";
 import { EXPERTISE, useExpertise, type Expertise } from "@/lib/expertise";
+import { useFavorites } from "@/lib/favorites";
 import { useTheme } from "@/lib/theme";
 
 const NAV = [
   { href: "/", label: "Overview", icon: Home },
   { href: "/fdos", label: "Find FDOs", icon: Search },
+  { href: "/favorites", label: "Favorites", icon: Heart },
   { href: "/people", label: "People & organizations", icon: Users },
   { href: "/info-types", label: "Info types", icon: Boxes },
   { href: "/interoperability", label: "Interoperability", icon: GitCompareArrows },
@@ -60,6 +62,7 @@ function ThemeToggle() {
 
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const favorites = useFavorites();
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-line bg-panel/85 backdrop-blur">
@@ -72,7 +75,15 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <nav aria-label="Main" className="order-3 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto">
             {NAV.map(({ href, label, icon: Icon }) => {
-              const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+              // comparing is done from the favorites, so it belongs to them
+              const active =
+                href === "/"
+                  ? pathname === "/"
+                  : href === "/favorites"
+                    ? pathname.startsWith("/favorites") || pathname.startsWith("/fdos/compare")
+                    : href === "/fdos"
+                      ? pathname.startsWith("/fdos") && !pathname.startsWith("/fdos/compare")
+                      : pathname.startsWith(href);
               return (
                 <Link
                   key={href}
@@ -85,6 +96,11 @@ export function Shell({ children }: { children: ReactNode }) {
                 >
                   <Icon className="size-4" aria-hidden />
                   {label}
+                  {href === "/favorites" && favorites.pids.length > 0 && (
+                    <span className="rounded-full bg-brand-100 px-1.5 text-xs tabular-nums text-brand-700">
+                      {favorites.pids.length.toLocaleString("en")}
+                    </span>
+                  )}
                 </Link>
               );
             })}

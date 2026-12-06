@@ -1,6 +1,7 @@
 package edu.kit.datamanager.fdograph.ingest.enrich;
 
 import java.net.URI;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -24,6 +25,12 @@ public class Orcids implements ValueEnricher {
 
     public Orcids(HttpFetcher http) {
         this.http = http;
+    }
+
+    /** Names rarely change, employments now and then; the record is edited by the person themselves. */
+    @Override
+    public Duration ttl() {
+        return Duration.ofDays(14);
     }
 
     @Override

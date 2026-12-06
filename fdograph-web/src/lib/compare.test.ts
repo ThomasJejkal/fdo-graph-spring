@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compare, comparisonGraph, fdoNote } from "@/lib/compare";
+import { compare, comparisonGraph, fdoNote, sharedByType } from "@/lib/compare";
 import type { FdoSummary } from "@/lib/schemas";
 
 const attr = (infoType: string, value: string, name: string | null = null) => ({
@@ -59,7 +59,7 @@ describe("comparison graph", () => {
 
   it("has a central node with the shared pairs and one node per info type that differs or is partial", () => {
     expect(nodes.map((n) => n.id)).toEqual(["center", "differing:creator", "differing:type", "partial:note"]);
-    expect(nodes[0]!.rows!.map((r) => r.text)).toEqual(["license: CC0"]);
+    expect(nodes[0]!.rows!.map((r) => r.text)).toEqual(["1 shared value, listed above"]);
   });
 
   it("tells for each value in how many FDOs it occurs", () => {
@@ -80,18 +80,23 @@ describe("comparison graph", () => {
     const graph = comparisonGraph(compare([fdo("a", attr("t", "x")), fdo("b", attr("t", "y"))]), 2);
     expect(graph.nodes[0]!.rows![0]!.text).toMatch(/No attribute/);
   });
-
-  it("cuts long lists", () => {
-    const many = fdo("a", ...Array.from({ length: 40 }, (_, i) => attr(`t${i}`, "v")));
-    const rows = comparisonGraph(compare([many, many]), 2).nodes[0]!.rows!;
-    expect(rows).toHaveLength(31);
-    expect(rows[30]!.text).toBe("… and 10 more");
-  });
 });
 
 describe("fdoNote", () => {
   it("shortens a long list of FDOs", () => {
     expect(fdoNote([1, 3])).toBe("#1, #3");
     expect(fdoNote([1, 2, 3, 4, 5, 6])).toBe("#1, #2, #3, #4 +2");
+  });
+});
+
+describe("sharedByType", () => {
+  it("groups the shared values by info type and keeps the attribute for rendering", () => {
+    const x = fdo("a", attr("keyword", "x", "Keyword"), attr("keyword", "y", "Keyword"), attr("license", "CC0", "License"));
+    const y = fdo("b", attr("keyword", "x", "Keyword"), attr("keyword", "y", "Keyword"), attr("license", "CC0", "License"));
+    const rows = sharedByType(compare([x, y]).shared);
+    expect(rows.map((r) => [r.name, r.attributes.map((a) => a.value)])).toEqual([
+      ["Keyword", ["x", "y"]],
+      ["License", ["CC0"]],
+    ]);
   });
 });

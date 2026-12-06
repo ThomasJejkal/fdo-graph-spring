@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import { api } from "@/lib/api";
 import { useExpertise } from "@/lib/expertise";
 import { useUrlState, link } from "@/lib/useUrlState";
+import { FavoriteButton } from "./FavoriteButton";
 import { FdoResults, ValueText, typeLabel } from "./FdoResults";
 import { GraphView, type VizEdge, type VizNode } from "./GraphView";
 import { CopyButton, Empty, ErrorBox, ExportCsv, Mono, PageHeader, Skeleton } from "./ui";
@@ -120,7 +121,12 @@ export function FdoDetailPage() {
             <CopyButton text={fdo.pid} label="Copy PID" className="rounded p-1 hover:bg-soft" />
           </span>
         }
-        actions={<ViewSwitch view={view} onChange={setView} allowed={["table", "graph", "raw"]} />}
+        actions={
+          <div className="flex items-center gap-2">
+            <FavoriteButton pid={fdo.pid} title={fdo.title} withText />
+            <ViewSwitch view={view} onChange={setView} allowed={["table", "graph", "raw"]} />
+          </div>
+        }
       />
       <div className="space-y-6">
         {view === "table" && <Attributes fdo={fdo} />}

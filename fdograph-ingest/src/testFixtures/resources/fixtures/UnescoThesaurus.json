@@ -1,0 +1,7 @@
+{
+  "http://vocabularies.unesco.org/thesaurus/concept1557": {
+    "prefLabel": "Remote sensing",
+    "altLabels": ["Telemetry", "Sensors"],
+    "scopeNote": "An advanced system of information gathering to monitor and forecast developments on the surface of the earth and identify an area's natural resources by looking at the world from aircraft, balloons, or satellites and evaluating the data gathered."
+  }
+}

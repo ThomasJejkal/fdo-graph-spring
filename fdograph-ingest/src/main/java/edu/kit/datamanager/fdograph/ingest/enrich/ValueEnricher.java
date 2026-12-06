@@ -1,10 +1,12 @@
 package edu.kit.datamanager.fdograph.ingest.enrich;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
 import edu.kit.datamanager.fdograph.core.model.Link;
 import edu.kit.datamanager.fdograph.core.model.Props;
+import edu.kit.datamanager.fdograph.ingest.store.JsonStore;
 
 /**
  * Enriches the {@code :Value} nodes. A plugin decides on the value alone: {@link #matches} says
@@ -20,6 +22,17 @@ public interface ValueEnricher {
 
     default int threads() {
         return 4;
+    }
+
+    /**
+     * How long a fetched entry is used before it is fetched again, by how often the source changes what it tells
+     * about a value. An entry lives in the enricher's store from when it was fetched, and the TTL is applied
+     * when the store is read, so changing it here affects the entries already stored.
+     *
+     * @return A positive duration; the default is 24 hours, which is also what a missing or non-positive one means.
+     */
+    default Duration ttl() {
+        return JsonStore.DEFAULT_TTL;
     }
 
     /**

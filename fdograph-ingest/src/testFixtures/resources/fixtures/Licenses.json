@@ -1,0 +1,16 @@
+{
+  "https://spdx.org/licenses/CC-BY-SA-4.0.json": {
+    "source": "spdx",
+    "licenseId": "CC-BY-SA-4.0",
+    "name": "Creative Commons Attribution Share Alike 4.0 International",
+    "description": "Others may share and adapt the work, also commercially, if the creator is credited and adaptations are shared under the same license. SPDX license CC-BY-SA-4.0. FSF free/libre.",
+    "altNames": ["CC BY-SA 4.0"]
+  },
+  "https://spdx.org/licenses/AGPL-3.0.json": {
+    "source": "spdx",
+    "licenseId": "AGPL-3.0",
+    "name": "GNU Affero General Public License v3.0",
+    "description": "SPDX license AGPL-3.0. OSI approved. FSF free/libre. Deprecated SPDX identifier.",
+    "altNames": []
+  }
+}

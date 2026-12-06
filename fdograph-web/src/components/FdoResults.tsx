@@ -7,17 +7,46 @@ import { useRouter } from "next/navigation";
 import { useMemo, type CSSProperties } from "react";
 import clsx from "clsx";
 import { api } from "@/lib/api";
+import { molarMassText, parseCompound } from "@/lib/compound";
 import { cardFacts, fdoLinks, hasLinks, hueOf, kindLabel } from "@/lib/card";
 import { type ViewMode } from "@/lib/expertise";
 import { isUrl, label, orcidShort, plural, shorten } from "@/lib/format";
 import type { FdoAttribute, FdoSummary } from "@/lib/schemas";
 import { link } from "@/lib/useUrlState";
+import { FavoriteButton } from "./FavoriteButton";
 import { GraphView, type VizEdge, type VizNode } from "./GraphView";
 import { Badge, Empty, ErrorBox, ExportCsv, Mono, Skeleton } from "./ui";
+import { parseDate } from "@/lib/dates";
+import { PidPreview } from "./pid-preview";
+import {OrcidIcon} from "@/lib/orcid";
 
-/** Shows a value as what it is: a link to an FDO, a person, an external URL, or text. */
+/** An external link that opens in a new tab. */
+function UrlLink({ href, text, max = 60 }: { href: string; text: string; max?: number }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className="inline-flex items-center gap-1 text-brand-600 hover:underline"
+    >
+      {shorten(text, max)}
+      <ExternalLink className="size-3 shrink-0" aria-hidden />
+    </a>
+  );
+}
+
+/** Shows a value as what it is: a date, a link to an FDO, a person, an external URL, a JSON object, or text. */
 export function ValueText({ attribute }: { attribute: FdoAttribute }) {
   const text = attribute.valueName ?? attribute.value;
+  const dateVal = parseDate(text);
+
+  if (dateVal) {
+    return (
+      <span title={dateVal.iso === text.trim() ? undefined : text}>
+        <PidPreview value={dateVal.iso} renderer="DateType" levelOfSubcomponents={0} emphasize={false} />
+      </span>
+    );
+  }
   if (attribute.fdo) {
     return (
       <Link href={link.fdo(attribute.value)} className="text-brand-600 hover:underline">
@@ -27,25 +56,110 @@ export function ValueText({ attribute }: { attribute: FdoAttribute }) {
   }
   if (/^https?:\/\/(orcid|ror)\.org\//.test(attribute.value)) {
     return (
-      <Link href={link.entity(attribute.value)} className="text-brand-600 hover:underline">
-        {attribute.valueName ?? orcidShort(attribute.value)}
-      </Link>
+    <Link href={attribute.value ?? ""} target={"_blank"} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
+      {attribute.valueName ?? orcidShort(attribute.value)}  <OrcidIcon className="size-4" aria-hidden />
+    </Link>
     );
   }
   if (isUrl(attribute.value)) {
+    return <UrlLink href={attribute.value} text={text} />;
+  }
+  const compound = parseCompound(attribute.value);
+  if (compound) {
+    const name = attribute.valueName ?? (compound.molarMass === undefined ? "Compound" : molarMassText(compound.molarMass));
     return (
-      <a
-        href={attribute.value}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="inline-flex items-center gap-1 text-brand-600 hover:underline"
-      >
-        {shorten(text, 60)}
-        <ExternalLink className="size-3 shrink-0" aria-hidden />
-      </a>
+      <span className="inline-flex flex-wrap items-center gap-x-2" title={attribute.value}>
+        <span>{shorten(name, 120)}</span>
+        {compound.links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-0.5 text-xs text-brand-600 hover:underline"
+          >
+            {l.source}
+            <ExternalLink className="size-3 shrink-0" aria-hidden />
+          </a>
+        ))}
+      </span>
     );
   }
-  return <span>{shorten(text, 120)}</span>;
+  // an enriched value, e.g., a profile or data type PID, is shown by its name; the PID is on hover
+  if (attribute.valueName) {
+    return <span title={attribute.value}>{shorten(attribute.valueName, 120)}</span>;
+  }
+  return <ObjectValue value={attribute.value} />;
+}
+
+/** The JSON object or array a value holds, if it holds one. */
+function parseJsonObject(value: string): object | undefined {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return undefined;
+  // records of the Python project hold single-quoted "JSON"
+  for (const candidate of [trimmed, trimmed.replace(/'/g, '"')]) {
+    try {
+      const data: unknown = JSON.parse(candidate);
+      if (data !== null && typeof data === "object") return data;
+    } catch {
+      // try the next reading
+    }
+  }
+  return undefined;
+}
+
+/** Values that are JSON objects: one pointing to a URL via `id` (e.g. `pidIssuer`) is a link, else shown as JSON. */
+function ObjectValue({ value }: { value: string }) {
+  const data = parseJsonObject(value);
+  if (!data) return <span>{shorten(value, 120)}</span>;
+  const id = (data as { id?: unknown }).id;
+  if (typeof id === "string" && /^https?:\/\//i.test(id)) {
+    return <UrlLink href={id} text={id} />;
+  }
+  if (isCompact(data)) {
+    return <code className="break-all font-mono text-xs">{JSON.stringify(data)}</code>;
+  }
+  return (
+    <div className="w-full min-w-0 max-h-64 overflow-auto rounded-md bg-soft p-2 font-mono text-xs">
+      <JsonTree name="" data={data} depth={0} />
+    </div>
+  );
+}
+
+/** Small flat objects stay inline; anything bigger gets the collapsible tree. */
+function isCompact(data: object): boolean {
+  if (Array.isArray(data)) return data.length <= 4 && data.every((v) => v === null || typeof v !== "object") && JSON.stringify(data).length < 160;
+  const entries = Object.values(data);
+  return entries.length <= 4 && entries.every((v) => v === null || typeof v !== "object") && JSON.stringify(data).length < 160;
+}
+
+/** A JSON value as a tree whose objects and arrays collapse; only the top level starts open. */
+function JsonTree({ name, data, depth }: { name: string; data: unknown; depth: number }) {
+  const prefix = name === "" ? null : <span className="text-muted">{name}: </span>;
+  if (data === null || typeof data !== "object") {
+    return (
+      <div className="break-all">
+        {prefix}
+        {JSON.stringify(data)}
+      </div>
+    );
+  }
+  const entries: [string, unknown][] = Array.isArray(data)
+    ? data.map((item, i) => [String(i), item])
+    : Object.entries(data);
+  return (
+    <details open={depth === 0}>
+      <summary className="cursor-pointer select-none">
+        {prefix}
+        <span className="text-muted">{Array.isArray(data) ? `[${entries.length}]` : `{${entries.length}}`}</span>
+      </summary>
+      <div className="ml-3 border-l border-line pl-2">
+        {entries.map(([key, item]) => (
+          <JsonTree key={key} name={key} data={item} depth={depth + 1} />
+        ))}
+      </div>
+    </details>
+  );
 }
 
 export const typeLabel = (a: { infoType: string; infoTypeName: string | null }) => label(a.infoTypeName, a.infoType);
@@ -94,7 +208,7 @@ function LinkSummary({ fdos }: { fdos: FdoSummary[] }) {
   );
 }
 
-/** Lets the user pick FDOs among the results, e.g., to compare them. */
+/** Lets the user pick FDOs among the results, e.g., to compare or remove them. */
 export interface Selection {
   selected: ReadonlySet<string>;
   toggle: (pid: string) => void;
@@ -112,8 +226,8 @@ function Pick({ fdo, selection }: { fdo: FdoSummary; selection: Selection }) {
       checked={checked}
       disabled={disabled}
       onChange={() => selection.toggle(fdo.pid)}
-      aria-label={`Select ${fdo.title} to compare`}
-      title={disabled ? "The most FDOs that can be compared are selected" : "Select to compare"}
+      aria-label={`Select ${fdo.title}`}
+      title={disabled ? "The most FDOs that can be selected at once are selected" : "Select"}
     />
   );
 }
@@ -144,7 +258,10 @@ function Cards({ fdos, selection }: { fdos: FdoSummary[]; selection?: Selection 
                 ) : (
                   <span />
                 )}
-                {selection && <Pick fdo={fdo} selection={selection} />}
+                <span className="flex items-center gap-1">
+                  <FavoriteButton pid={fdo.pid} title={fdo.title} />
+                  {selection && <Pick fdo={fdo} selection={selection} />}
+                </span>
               </div>
               <Link href={link.fdo(fdo.pid)} className="line-clamp-2 block font-medium hover:text-brand-600" title={fdo.title}>
                 {fdo.title}
@@ -226,6 +343,9 @@ function Table({ fdos, columns, selection }: { fdos: FdoSummary[]; columns: stri
                 <span className="sr-only">Select</span>
               </th>
             )}
+            <th className="w-8 px-3 py-2 font-medium">
+              <span className="sr-only">Favorite</span>
+            </th>
             <th className="px-3 py-2 font-medium">Title</th>
             <th className="px-3 py-2 font-medium">PID</th>
             <th className="px-3 py-2 font-medium">Links</th>
@@ -247,6 +367,9 @@ function Table({ fdos, columns, selection }: { fdos: FdoSummary[]; columns: stri
                   <Pick fdo={fdo} selection={selection} />
                 </td>
               )}
+              <td className="px-3 py-1.5">
+                <FavoriteButton pid={fdo.pid} title={fdo.title} />
+              </td>
               <td className="max-w-xs px-3 py-2 font-medium">
                 <Link href={link.fdo(fdo.pid)} className="hover:text-brand-600">
                   {fdo.title}

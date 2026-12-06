@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -28,7 +29,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-/** The four steps: read the inputs, gather what the stores hold on them, enrich, write. */
+/**
+ * The four steps: read the inputs, gather what the stores hold on them, enrich, write. What is gathered stays in the
+ * stores for the TTL of its source, and a rerun fetches only what is missing or expired.
+ */
 @Service
 public class IngestService {
 
@@ -38,6 +42,10 @@ public class IngestService {
     static final String INFO_TYPES = "InfoTypes";
     /** The handle API takes the parallelism. */
     static final int RECORD_THREADS = 100;
+    /** The records are the data itself and what a rerun is for, so they are as fresh as the default. */
+    static final Duration RECORDS_TTL = Duration.ofHours(24);
+    /** A registered info type is edited now and then by its owners, rarely though. */
+    static final Duration INFO_TYPES_TTL = Duration.ofDays(7);
 
     public static final Set<String> TARGETS = Set.of("clear", "fdos", "mappings");
     public static final List<String> DEFAULT_TARGETS = List.of("fdos", "mappings");
@@ -181,7 +189,7 @@ public class IngestService {
         //obtain map with pid and list of type-value-pairs as 2-element lists
         Map<String, Object> raw = gatherer.gather(RECORDS, fdoPids,
                 pid -> handleApi.fetchRecord(pid).stream().map(a -> List.of(a.infoType(), a.value())).toList(),
-                RECORD_THREADS);
+                RECORD_THREADS, RECORDS_TTL);
         var records = new LinkedHashMap<String, List<Attr>>();
         var types = new LinkedHashSet<String>();
         var values = new LinkedHashSet<String>();
@@ -214,7 +222,7 @@ public class IngestService {
     @SuppressWarnings("unchecked")
     private Map<String, Map<String, Object>> gatherInfoTypes(Set<String> types) {
         var entries = new LinkedHashMap<String, Map<String, Object>>();
-        gatherer.gather(INFO_TYPES, types, handleApi::fetchInfoType, 4)
+        gatherer.gather(INFO_TYPES, types, handleApi::fetchInfoType, 4, INFO_TYPES_TTL)
                 .forEach((term, entry) -> entries.put(term, (Map<String, Object>) entry));
         return entries;
     }
@@ -282,7 +290,7 @@ public class IngestService {
             //Gather all values claimed by the current enricher and store the result, together with the information
             //which enricher claimed, to the store. Later on, the same enricher will be used to apply the enrichment
             //using the fetched information.
-            gatherer.gather(enricher.name(), claimed, enricher::fetch, enricher.threads())
+            gatherer.gather(enricher.name(), claimed, enricher::fetch, enricher.threads(), enricher.ttl())
                     .forEach((value, entry) -> {
                         var valueEntry = new ValueEntry(enricher, (Map<String, Object>) entry);
                         gathered.put(value, valueEntry);

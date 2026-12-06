@@ -11,6 +11,7 @@
     "mock": "node mock/server.mjs"
   },
   "dependencies": {
+    "@kit-data-manager/react-pid-component": "^0.5.0",
     "@dagrejs/dagre": "^3.1.4",
     "@tanstack/react-query": "^5.108.4",
     "@xyflow/react": "^12.9.2",
