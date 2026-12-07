@@ -10,7 +10,7 @@ import { useExpertise } from "@/lib/expertise";
 import { useUrlState, link } from "@/lib/useUrlState";
 import { FavoriteButton } from "./FavoriteButton";
 import { FdoResults, ValueText, typeLabel } from "./FdoResults";
-import { GraphView, type VizEdge, type VizNode } from "./GraphView";
+import { GraphViewLoader, type VizEdge, type VizNode } from "./GraphViewLoader";
 import { CopyButton, Empty, ErrorBox, ExportCsv, Mono, PageHeader, Skeleton } from "./ui";
 import { ViewSwitch, useView } from "./ViewSwitch";
 import type { FdoSummary } from "@/lib/schemas";
@@ -84,7 +84,7 @@ function Around({ fdo, referrers }: { fdo: FdoSummary; referrers: string[] }) {
   if (edges.length === 0) {
     return <Empty title="Not linked to other FDOs">This FDO neither references nor is referenced by another one.</Empty>;
   }
-  return <GraphView nodes={nodes} edges={edges} height={380} onSelect={(pid) => router.push(link.fdo(pid))} />;
+  return <GraphViewLoader nodes={nodes} edges={edges} height={380} onSelect={(pid) => router.push(link.fdo(pid))} />;
 }
 
 export function FdoDetailPage() {

@@ -63,6 +63,7 @@ export function Combobox({
         role="combobox"
         aria-label={label}
         aria-expanded={open}
+        aria-haspopup="listbox"
         aria-controls={`${id}-list`}
         aria-activedescendant={open && options[active] ? `${id}-${active}` : undefined}
         aria-autocomplete="list"

@@ -51,7 +51,9 @@ function FavoriteAll({
       const result = favorites.add(found);
       const parts = [`${result.added.toLocaleString("en")} added`];
       if (result.already > 0) parts.push(`${result.already.toLocaleString("en")} were favorites already`);
-      if (result.rejected > 0 || total > found.length) parts.push("the list is full, so not all fit");
+      // the two cases that keep a favorite out are told apart: a search that only yields a few, and a full list
+      if (found.length < wanted) parts.push("the search returned no more to add");
+      if (result.rejected > 0) parts.push("the list is full, so the rest did not fit");
       setMessage(parts.join("; ") + ".");
     } catch (error) {
       setMessage(`Could not add them: ${error instanceof Error ? error.message : "unknown error"}`);

@@ -1,19 +1,19 @@
 # FDO Graph, Spring Boot edition
 
-A Java 21 / Spring Boot 4 implementation of the [Python `fdo-graph`](../README.md): a Neo4j graph of
+A Java 21 / Spring Boot 4 implementation of the [`fdo-graph`](../README.md): a Neo4j graph of
 FAIR Digital Objects with SSSOM mappings, an ingest CLI, queries and an RDF export. The evaluation
 tooling of the Python project is not part of this port.
 
-Licensed under the [Apache License 2.0](LICENSE). The SSSOM files are read by an own small parser
-(`SssomReader`) rather than `sssom-java`, which is GPL-3.0.
+Licensed under the [Apache License 2.0](LICENSE).
 
 ## Modules
 
-| Module            | What it is                                                                            |
-|-------------------|---------------------------------------------------------------------------------------|
-| `fdograph-core`   | graph schema, Cypher writer, query and RDF services, model (a library)                |
-| `fdograph-ingest` | the ingest CLI: read, gather, enrich, write; also the test fixtures (`testFixtures`)  |
-| `fdograph-api`    | the read-only REST service, with content-negotiated RDF export                        |
+| Module            | What it is                                                                           |
+|-------------------|--------------------------------------------------------------------------------------|
+| `fdograph-core`   | graph schema, Cypher writer, query and RDF services, model (a library)               |
+| `fdograph-ingest` | the ingest CLI: read, gather, enrich, write; also the test fixtures (`testFixtures`) |
+| `fdograph-api`    | the read-only REST service, with content-negotiated RDF export                       |
+| `fdograph-web`    | The next.js Web UI                                                                   | 
 
 All Cypher is plain strings over the Neo4j `Driver`; there are no Spring Data repositories or entities.
 
@@ -38,9 +38,8 @@ daemon is reachable. Everything else runs without Docker.
 | `NEO4J_DATABASE`     | `neo4j`                | database to read and write                               |
 | `FDOGRAPH_DATA_DIR`  | `../data`              | holds `fdo_pids/*.txt` and `mappings/*.tsv` (ingest only) |
 
-The data directory is the one of the Python project. Fetched responses are cached below it in
-`stores-java/`, one SQLite file per source (`fdograph.ingest.stores-dir` overrides this). The Python caches
-are pickled and cannot be shared.
+The data directory is `data/`. Fetched responses are cached below it in
+`stores-java/`, one SQLite file per source (`fdograph.ingest.stores-dir` overrides this).
 
 ## Ingest
 

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import {useTheme} from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 
 const PidComponent = dynamic(
     () => import("@kit-data-manager/react-pid-component").then((m) => m.PidComponent),

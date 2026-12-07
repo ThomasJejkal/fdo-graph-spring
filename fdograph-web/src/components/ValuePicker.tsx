@@ -47,9 +47,9 @@ export function ValuePicker({
       empty="This info type has no values"
       options={options}
       onSelect={(option) => {
+        // the option itself carries the value to commit, so it cannot drift from what was clicked
         const contains = option.id.startsWith("c:");
-        const value = (data ?? []).find((v) => `v:${v.value}` === option.id)?.value ?? free;
-        onPick(value, !contains);
+        onPick(option.id.slice(2), !contains);
         setText("");
       }}
     />
