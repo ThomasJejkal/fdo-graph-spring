@@ -1,0 +1,21 @@
+#curie_map:
+#   hdl: https://hdl.handle.net/
+#   schema: https://schema.org/
+#   orcid: https://orcid.org/
+#   semapv: https://w3id.org/semapv/vocab/
+#   provo: http://www.w3.org/ns/prov#
+#mapping_set_id: none
+#mapping_set_description: "Manually curated alignment of the unregistered attribute types from the CREEP use case."
+#license: https://creativecommons.org/licenses/by/4.0/
+#mapping_date: '2026-12-09'
+#mapping_tool: Manual
+#creator_id:
+#  - orcid:0000-0003-2804-688X
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	author_id	mapping_date
+hdl:21.T11969/793ff5c33c3aeb32907a	keyword	skos:exactMatch	schema:keyword	keyword	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-09
+hdl:21.T11969/bd3e9fb9b606d2198c9e	name	skos:exactMatch	hdl:21.T11148/ffaeaa3111e146004a99	name	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	2026-12-09
+hdl:21.T11969/29f92bd203dd3eaa5a1f	dateCreated	skos:exactMatch	hdl:21.T11148/29f92bd203dd3eaa5a1f	dateCreated	semapv:ManualMappingCuration	https://orcid.org/0000-0003-2804-688X	026-12-09
+
+
+
+

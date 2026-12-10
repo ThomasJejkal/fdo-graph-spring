@@ -42,8 +42,8 @@ public class IngestService {
     static final String INFO_TYPES = "InfoTypes";
     /** The handle API takes the parallelism. */
     static final int RECORD_THREADS = 100;
-    /** The records are the data itself and what a rerun is for, so they are as fresh as the default. */
-    static final Duration RECORDS_TTL = Duration.ofHours(24);
+    /** The records are the data itself. */
+    static final Duration RECORDS_TTL = Duration.ofDays(7);
     /** A registered info type is edited now and then by its owners, rarely though. */
     static final Duration INFO_TYPES_TTL = Duration.ofDays(7);
 

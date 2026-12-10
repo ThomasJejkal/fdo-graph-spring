@@ -130,7 +130,7 @@ public class Licenses implements ValueEnricher {
         }
         var altNames = new ArrayList<String>();
         altNames.add((String) entry.get("licenseId"));
-        altNames.addAll(OntologyTerms.asStrings(entry.get("altNames")));
+        altNames.addAll(OBOOntologyTerms.asStrings(entry.get("altNames")));
         return Props.of((String) entry.get("name"), altNames, (String) entry.get("description"));
     }
 

@@ -15,7 +15,7 @@ import edu.kit.datamanager.fdograph.core.model.Mapping;
 import edu.kit.datamanager.fdograph.ingest.enrich.Compounds;
 import edu.kit.datamanager.fdograph.ingest.enrich.DtrEntries;
 import edu.kit.datamanager.fdograph.ingest.enrich.Licenses;
-import edu.kit.datamanager.fdograph.ingest.enrich.OntologyTerms;
+import edu.kit.datamanager.fdograph.ingest.enrich.OBOOntologyTerms;
 import edu.kit.datamanager.fdograph.ingest.enrich.Orcids;
 import edu.kit.datamanager.fdograph.ingest.enrich.Ror;
 import edu.kit.datamanager.fdograph.ingest.enrich.UnescoThesaurus;
@@ -58,7 +58,7 @@ public final class Fixtures {
 
     /** The enrichers as the pipeline sees them, sorted by name; none of the tests fetch with them. */
     public static List<ValueEnricher> enrichers() {
-        return List.of(new Compounds(null), new DtrEntries(null), new Licenses(null), new OntologyTerms(null), new Orcids(null),
+        return List.of(new Compounds(null), new DtrEntries(null), new Licenses(null), new OBOOntologyTerms(null), new Orcids(null),
                 new Ror(null), new UnescoThesaurus(null)).stream()
                 .sorted(Comparator.comparing(ValueEnricher::name))
                 .toList();

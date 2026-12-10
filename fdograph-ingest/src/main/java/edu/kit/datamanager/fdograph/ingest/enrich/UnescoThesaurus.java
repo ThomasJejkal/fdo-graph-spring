@@ -99,7 +99,7 @@ public class UnescoThesaurus implements ValueEnricher {
         if (entry == null) {
             return Props.EMPTY;
         }
-        return Props.of((String) entry.get("prefLabel"), OntologyTerms.asStrings(entry.get("altLabels")),
+        return Props.of((String) entry.get("prefLabel"), OBOOntologyTerms.asStrings(entry.get("altLabels")),
                 (String) entry.get("scopeNote"));
     }
 

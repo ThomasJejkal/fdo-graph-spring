@@ -1,8 +1,11 @@
 import { z } from "zod";
 import * as s from "./schemas";
 
-/** The browser only talks to the Next.js app, which forwards /api/graph/* to the Spring service (see next.config.ts). */
-const BASE = "/api/graph";
+/**
+ * The browser only talks to the Next.js app, which forwards /api/graph/* to the Spring service (see next.config.ts).
+ * fetch does not get the basePath that next/link adds, so it is added here.
+ */
+const BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/graph`;
 
 export class ApiError extends Error {
   constructor(

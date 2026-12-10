@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class EnricherParsingTest {
 
     private final Orcids orcids = new Orcids(null);
-    private final OntologyTerms terms = new OntologyTerms(null);
+    private final OBOOntologyTerms terms = new OBOOntologyTerms(null);
     private final Ror ror = new Ror(null);
 
 

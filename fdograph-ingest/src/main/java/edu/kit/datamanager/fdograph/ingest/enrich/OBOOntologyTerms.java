@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 /** Labels, synonyms and definitions of ontology terms, resolved through the EBI OLS4. */
 @Component
-public class OntologyTerms implements ValueEnricher {
+public class OBOOntologyTerms implements ValueEnricher {
 
     /**
      * Ontology-term IRIs that OLS can resolve. Only OBO purls appear in the data today; add
@@ -24,7 +24,7 @@ public class OntologyTerms implements ValueEnricher {
 
     private final HttpFetcher http;
 
-    public OntologyTerms(HttpFetcher http) {
+    public OBOOntologyTerms(HttpFetcher http) {
         this.http = http;
     }
 

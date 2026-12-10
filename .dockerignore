@@ -1,0 +1,11 @@
+.git
+.gradle
+.idea
+**/build
+**/.gradle
+**/stores-java
+*.sqlite
+data
+fdograph-web
+neo4j
+.env

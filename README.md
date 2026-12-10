@@ -59,32 +59,32 @@ are pickled and cannot be shared.
 
 A cached entry is used until it is older than the TTL of its source, then fetched again on the next run. The TTL is applied when the cache is read, so changing it affects entries already stored. An enricher sets its own by overriding `ValueEnricher.ttl()`; the default, also used for a missing or non-positive value, is 24 hours.
 
-| Source | TTL | Why |
-|--------|-----|-----|
-| FDO records | 24 hours | the data itself, what a rerun is for |
-| Info types (DTR) | 7 days | edited by their owners, rarely |
-| `DtrEntries` | 7 days | edited in bursts while a profile is built |
-| `Orcids` | 14 days | names rarely change, employments now and then |
-| `Ror` | 30 days | data release every few weeks |
-| `OntologyTerms` | 30 days | OBO releases about monthly |
-| `Licenses` | 30 days | SPDX releases about quarterly |
-| `Compounds` | 30 days | PubChem and ChEBI change slowly |
-| `UnescoThesaurus` | 90 days | revised a few times a year |
+| Source             | TTL         | Why                                                                     |
+|--------------------|-------------|-------------------------------------------------------------------------|
+| FDO records        | 7 days | the data itself, but potentially many, so keep it low                   |
+| Info types (DTR)   | 7 days      | edited by their owners, rarely change                                   |
+| `DtrEntries`       | 7 days      | edited in bursts while a profile is built, otherwise same as Info types |
+| `Orcids`           | 14 days     | names rarely change, employments now and then                           |
+| `Ror`              | 30 days     | data release every few weeks                                            |
+| `OBOOntologyTerms` | 30 days     | OBO releases about monthly                                              |
+| `Licenses`         | 30 days     | SPDX releases about quarterly                                           |
+| `Compounds`        | 30 days     | PubChem and ChEBI change slowly                                         |
+| `UnescoThesaurus`  | 90 days     | revised a few times a year                                              |
 
 ### Value enrichers
 
 A value is enriched by the first enricher (sorted by name) that `matches` it; each is a `@Component` implementing
-`ValueEnricher`, with its own cache `stores-java/<name>.sqlite` and TTL.
+`ValueEnricher`, with its own cache `stores-java/<name>.sqlite` and TTL (see above).
 
-| Enricher        | Values                                                       | Source                                         |
-|-----------------|--------------------------------------------------------------|------------------------------------------------|
-| `Orcids`        | `https://orcid.org/…`                                        | ORCID API: name, employers (linked to ROR)     |
-| `Ror`           | `https://ror.org/…`                                          | ROR API: name, parent organizations            |
-| `OntologyTerms` | OBO purls                                                    | EBI OLS4: label, synonyms, definition          |
-| `Licenses`      | SPDX (`spdx.org/licenses/…`), Creative Commons and CDLA URLs | SPDX license JSON: name, description           |
-| `UnescoThesaurus` | `http://vocabularies.unesco.org/thesaurus/…` (topics)      | Skosmos REST API: English label, synonyms, scope note |
-| `DtrEntries`    | DTR PIDs such as `21.T11148/20dab4d8e6f07348d173`            | handle `?locatt=view:json`: `name`, `description` |
-| `Compounds`     | JSON objects of the Compound type `21.T11969/d15381199a44a16dc88d` | PubChem PUG REST and ChEBI API: name, description |
+| Enricher           | Values                                                       | Source                                         |
+|--------------------|--------------------------------------------------------------|------------------------------------------------|
+| `Orcids`           | `https://orcid.org/…`                                        | ORCID API: name, employers (linked to ROR)     |
+| `Ror`              | `https://ror.org/…`                                          | ROR API: name, parent organizations            |
+| `OBOOntologyTerms` | OBO purls                                                    | EBI OLS4: label, synonyms, definition          |
+| `Licenses`         | SPDX (`spdx.org/licenses/…`), Creative Commons and CDLA URLs | SPDX license JSON: name, description           |
+| `UnescoThesaurus`  | `http://vocabularies.unesco.org/thesaurus/…` (topics)      | Skosmos REST API: English label, synonyms, scope note |
+| `DtrEntries`       | DTR PIDs such as `21.T11148/20dab4d8e6f07348d173`            | handle `?locatt=view:json`: `name`, `description` |
+| `Compounds`        | JSON objects of the Compound type `21.T11969/d15381199a44a16dc88d` | PubChem PUG REST and ChEBI API: name, description |
 
 - `Licenses` maps Creative Commons (`creativecommons.org/licenses|publicdomain/…`) and CDLA (`cdla.dev/…`) URLs to
   their SPDX identifier, so `…/licenses/by/4.0/`, `…/by/4.0/deed.en` and `spdx.org/licenses/CC-BY-4.0.json` all get

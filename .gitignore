@@ -3,3 +3,5 @@ build/
 .idea/
 *.sqlite
 stores-java/
+.env
+neo4j/
