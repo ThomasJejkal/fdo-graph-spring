@@ -9,7 +9,7 @@ import { MAX_COMPARE, compare, comparisonGraph, sharedByType } from "@/lib/compa
 import { plural } from "@/lib/format";
 import { link, useUrlState } from "@/lib/useUrlState";
 import { ValueText } from "./FdoResults";
-import { GraphView } from "./GraphView";
+import { GraphViewLoader } from "./GraphViewLoader";
 import { Callout, Empty, ErrorBox, Mono, PageHeader, Skeleton } from "./ui";
 
 /** What all compared FDOs have in common, one info type per row with its values rendered as on the details page. */
@@ -63,7 +63,9 @@ export function ComparePage() {
     <>
       <PageHeader
         title="Compare FDOs"
-        lead="What all FDOs have in common is listed first, one info type per row. Below, the graph shows where they differ: an info type with different values has a node of its own, with the number of FDOs that have each. Info types that only some FDOs have hang off the center with a dashed line and tell which FDOs have them."
+        lead="What all FDOs have in common is listed first, one info type per row. Below, the graph shows where they differ:
+        an info type with different values has a node of its own, with the number of FDOs that have each.
+        Info types that only some FDOs have hang off the center with a dashed line and tell which FDOs have them."
         actions={
           <Link
             href="/favorites"
@@ -108,7 +110,7 @@ export function ComparePage() {
           </ol>
           <SharedRows shared={comparison.shared} />
           <h2 className="font-semibold">Differences</h2>
-          <GraphView nodes={graph.nodes} edges={graph.edges} height={760} initialDirection="LR" />
+          <GraphViewLoader nodes={graph.nodes} edges={graph.edges} height={760} initialDirection="LR" />
         </div>
       )}
     </>

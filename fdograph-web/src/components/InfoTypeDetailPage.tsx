@@ -13,10 +13,10 @@ import { formatFull, label, percent, shorten } from "@/lib/format";
 import { useDebounced } from "@/lib/useDebounced";
 import { intParam, link, useUrlState } from "@/lib/useUrlState";
 import { FdoResults, KindBadge } from "./FdoResults";
-import { GraphView, type VizEdge, type VizNode } from "./GraphView";
+import { GraphViewLoader, type VizEdge, type VizNode } from "./GraphViewLoader";
 import { Callout, Empty, ErrorBox, ExportCsv, Mono, PageHeader, Pager, Skeleton } from "./ui";
 import { ViewSwitch, useView } from "./ViewSwitch";
-import {OrcidIcon} from "@/lib/orcid";
+import { OrcidIcon } from "@/lib/orcid";
 
 const PAGE = 24;
 
@@ -78,7 +78,7 @@ function Neighborhood({ pid }: { pid: string }) {
           comparable with others.
         </Empty>
       ) : (
-        <GraphView nodes={nodes} edges={edges} onSelect={(id) => router.push(link.infoType(id))} />
+        <GraphViewLoader nodes={nodes} edges={edges} onSelect={(id) => router.push(link.infoType(id))} />
       )}
       {data?.truncated && <Callout tone="amber">Showing the nearest {data.nodes.length} info types only.</Callout>}
     </div>

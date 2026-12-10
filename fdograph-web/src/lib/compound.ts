@@ -1,6 +1,7 @@
 const MOLAR_MASS = "21.T11969/6c4d3deac9a49b65886a";
 const PUBCHEM_URL = "21.T11969/f9cb9b53273ce0da7739";
 const CHEBI_URL = "21.T11969/2d73f89f4c5b50db60b4";
+import { parseJson } from "./json";
 
 const PUBCHEM = /^https?:\/\/pubchem\.ncbi\.nlm\.nih\.gov\/compound\/\d+$/;
 const CHEBI = /^https?:\/\/purl\.obolibrary\.org\/obo\/CHEBI_(\d+)$/;
@@ -11,18 +12,7 @@ export type Compound = { molarMass: number | undefined; links: CompoundLink[] };
 
 /** Reads a value of the Compound type: a JSON object with a molar mass and/or the URLs of PubChem and ChEBI. */
 export function parseCompound(value: string): Compound | undefined {
-  const trimmed = value.trim();
-  if (!trimmed.startsWith("{")) return undefined;
-  let data: unknown;
-  // records of the Python project hold single-quoted "JSON"
-  for (const candidate of [trimmed, trimmed.replace(/'/g, '"')]) {
-    try {
-      data = JSON.parse(candidate);
-      break;
-    } catch {
-      // try the next reading
-    }
-  }
+  const data = parseJson(value);
   if (data === null || typeof data !== "object" || Array.isArray(data)) return undefined;
   const object = data as Record<string, unknown>;
   if (!(MOLAR_MASS in object) && !(PUBCHEM_URL in object) && !(CHEBI_URL in object)) return undefined;

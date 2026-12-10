@@ -8,17 +8,18 @@ import { useMemo, type CSSProperties } from "react";
 import clsx from "clsx";
 import { api } from "@/lib/api";
 import { molarMassText, parseCompound } from "@/lib/compound";
+import { parseJson } from "@/lib/json";
 import { cardFacts, fdoLinks, hasLinks, hueOf, kindLabel } from "@/lib/card";
 import { type ViewMode } from "@/lib/expertise";
 import { isUrl, label, orcidShort, plural, shorten } from "@/lib/format";
 import type { FdoAttribute, FdoSummary } from "@/lib/schemas";
 import { link } from "@/lib/useUrlState";
 import { FavoriteButton } from "./FavoriteButton";
-import { GraphView, type VizEdge, type VizNode } from "./GraphView";
+import { GraphViewLoader, type VizEdge, type VizNode } from "./GraphViewLoader";
 import { Badge, Empty, ErrorBox, ExportCsv, Mono, Skeleton } from "./ui";
 import { parseDate } from "@/lib/dates";
 import { PidPreview } from "./pid-preview";
-import {OrcidIcon} from "@/lib/orcid";
+import { OrcidIcon } from "@/lib/orcid";
 
 /** An external link that opens in a new tab. */
 function UrlLink({ href, text, max = 60 }: { href: string; text: string; max?: number }) {
@@ -94,18 +95,8 @@ export function ValueText({ attribute }: { attribute: FdoAttribute }) {
 
 /** The JSON object or array a value holds, if it holds one. */
 function parseJsonObject(value: string): object | undefined {
-  const trimmed = value.trim();
-  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return undefined;
-  // records of the Python project hold single-quoted "JSON"
-  for (const candidate of [trimmed, trimmed.replace(/'/g, '"')]) {
-    try {
-      const data: unknown = JSON.parse(candidate);
-      if (data !== null && typeof data === "object") return data;
-    } catch {
-      // try the next reading
-    }
-  }
-  return undefined;
+  const data = parseJson(value);
+  return data !== null && typeof data === "object" ? data : undefined;
 }
 
 /** Values that are JSON objects: one pointing to a URL via `id` (e.g. `pidIssuer`) is a link, else shown as JSON. */
@@ -424,7 +415,7 @@ function FdoGraph({ fdos }: { fdos: FdoSummary[] }) {
       </Empty>
     );
   }
-  return <GraphView nodes={nodes} edges={edges} onSelect={(pid) => router.push(link.fdo(pid))} />;
+  return <GraphViewLoader nodes={nodes} edges={edges} onSelect={(pid) => router.push(link.fdo(pid))} />;
 }
 
 export function FdoResults({

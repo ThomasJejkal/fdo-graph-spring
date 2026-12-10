@@ -240,7 +240,6 @@ function Flow({
       nodesConnectable={false}
       nodesDraggable
       onNodeClick={onSelect ? (_, node) => onSelect(node.id) : undefined}
-      proOptions={{ hideAttribution: true }}
       aria-label="Graph"
     >
       <Background gap={20} color="var(--color-line)" />
